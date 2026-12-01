@@ -3,410 +3,658 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Vouchra — Three-Way Match & Debit Note Desk</title>
-  <meta name="description" content="Interactive 3-way vendor bill, goods received note, and purchase contract reconciliation desk.">
+  <title>Vouchra — Live AI Audit Workspace</title>
   <link rel="icon" type="image/svg+xml" href="assets/img/logo-mark.svg?v=2">
-  <link rel="stylesheet" href="assets/vouchra.css">
+  <link rel="stylesheet" href="assets/vouchra.css?v=3">
   <style>
-    .desk-wrapper {
-      padding: 48px 0 80px;
-      min-height: 85vh;
+    body { background: #F4F5F7; }
+    .app-shell {
+      display: grid;
+      grid-template-columns: 256px 1fr;
+      min-height: 100vh;
     }
 
-    .desk-header-bar {
+    /* Persistent Obsidian Sidebar */
+    .app-sidebar {
+      background: #090D16;
+      color: #E2E8F0;
+      padding: 24px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+      position: sticky;
+      top: 0;
+      height: 100vh;
+    }
+
+    .sidebar-brand {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-bottom: 24px;
-      border-bottom: var(--grid-line-dark);
-      margin-bottom: 28px;
-      flex-wrap: wrap;
-      gap: 16px;
+      padding: 4px 10px 22px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 18px;
     }
 
-    .specimen-banner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 16px 20px;
-      background: var(--canvas-subtle);
-      border: 1px solid var(--ink-border);
-      border-left: 4px solid var(--swiss-red);
-      margin-bottom: 28px;
-      font-size: 13.5px;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .desk-grid {
-      display: grid;
-      grid-template-columns: 300px 1fr;
-      border: var(--grid-line-dark);
-    }
-
-    .desk-sidebar {
-      padding: 24px;
-      border-right: var(--grid-line-dark);
-      background: var(--canvas-subtle);
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .queue-card {
-      padding: 16px;
-      border: var(--grid-line-dark);
-      background: #FFFFFF;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      cursor: pointer;
-      position: relative;
-    }
-
-    .queue-card.active {
-      border: 2px solid var(--ink);
-      box-shadow: 4px 4px 0px #0A0A0A;
-    }
-
-    .desk-main-panel {
-      padding: 36px 32px;
-      display: flex;
-      flex-direction: column;
-      gap: 28px;
-    }
-
-    .packet-kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      border: var(--grid-line-dark);
-      background: var(--canvas-subtle);
-    }
-
-    .kpi-cell {
-      padding: 18px 20px;
+    .sidebar-nav {
       display: flex;
       flex-direction: column;
       gap: 4px;
     }
 
-    .kpi-cell:not(:last-child) {
-      border-right: var(--grid-line-dark);
+    .sidebar-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 12px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #94A3B8;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+      transition: all 0.16s ease;
     }
 
-    .items-table-wrap {
-      border: var(--grid-line-dark);
+    .sidebar-link:hover {
+      background: rgba(255, 255, 255, 0.05);
+      color: #FFFFFF;
+    }
+
+    .sidebar-link.active {
+      background: rgba(6, 182, 212, 0.14);
+      color: #22D3EE;
+    }
+
+    .sidebar-pill {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #CBD5E1;
+    }
+
+    .sidebar-link.active .sidebar-pill {
+      background: rgba(34, 211, 238, 0.2);
+      color: #22D3EE;
+    }
+
+    .sidebar-footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .workspace-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .db-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      color: #34D399;
+      margin-top: 6px;
+    }
+
+    .db-status-pill::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #34D399;
+    }
+
+    /* Main Workspace Area */
+    .app-main {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .app-topbar {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .app-content {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      max-width: 1360px;
+      width: 100%;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .kpi-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .kpi-label {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .kpi-value {
+      font-family: var(--font-mono);
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-top: 6px;
+      letter-spacing: -0.03em;
+    }
+
+    /* Split Queue + Inspector */
+    .desk-split {
+      display: grid;
+      grid-template-columns: 330px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .panel-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .panel-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .filter-chips {
+      display: flex;
+      gap: 6px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      background: #FAFAFB;
+      flex-wrap: wrap;
+    }
+
+    .filter-chip {
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--ink-secondary);
+      cursor: pointer;
+    }
+
+    .filter-chip.active {
+      background: var(--obsidian);
+      color: #FFFFFF;
+      border-color: var(--obsidian);
+    }
+
+    .queue-list {
+      display: flex;
+      flex-direction: column;
+      max-height: 540px;
+      overflow-y: auto;
+    }
+
+    .queue-item {
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      transition: background 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .queue-item:hover { background: #F8FAFC; }
+    .queue-item.active {
+      background: #ECFEFF;
+      border-left: 3px solid var(--brand);
+    }
+
+    .status-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .status-tag.flagged { background: #FFF1F2; color: #E11D48; }
+    .status-tag.resolved { background: #ECFDF5; color: #059669; }
+    .status-tag.cleared { background: #ECFEFF; color: #0E7490; }
+
+    .inspector-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .table-wrap {
+      border: 1px solid var(--border);
+      border-radius: 12px;
       overflow-x: auto;
     }
 
-    .swiss-table {
+    table.audit-table {
       width: 100%;
       border-collapse: collapse;
       font-size: 13px;
     }
 
-    .swiss-table th {
-      padding: 12px 16px;
-      background: var(--canvas-subtle);
-      border-bottom: var(--grid-line-dark);
+    table.audit-table th {
+      text-align: left;
+      padding: 11px 14px;
+      background: #F8FAFC;
+      border-bottom: 1px solid var(--border);
       font-family: var(--font-mono);
-      font-size: 11px;
+      font-size: 10.5px;
+      color: var(--ink-muted);
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--ink);
+    }
+
+    table.audit-table td {
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Upload Zone */
+    .upload-dropzone {
+      border: 2px dashed rgba(8, 145, 178, 0.4);
+      background: linear-gradient(180deg, #ECFEFF 0%, #FFFFFF 100%);
+      border-radius: 18px;
+      padding: 40px 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      transition: all 0.2s ease;
+    }
+
+    .upload-dropzone.drag-over {
+      border-color: var(--brand);
+      background: #CFFAFE;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      width: 100%;
+      max-width: 520px;
       text-align: left;
     }
 
-    .swiss-table td {
-      padding: 14px 16px;
-      border-bottom: var(--grid-line);
-      color: var(--ink);
+    .dash-input {
+      width: 100%;
+      padding: 10px 13px;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      background: #FFFFFF;
     }
 
-    @media (max-width: 900px) {
-      .desk-grid {
-        grid-template-columns: 1fr;
+    .ocr-progress {
+      width: 100%;
+      max-width: 520px;
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      text-align: left;
+    }
+
+    .ocr-track {
+      height: 7px;
+      background: #E2E8F0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .ocr-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--brand), #22D3EE);
+      transition: width 0.35s ease;
+    }
+
+    .view-section { display: none; flex-direction: column; gap: 22px; }
+    .view-section.active { display: flex; }
+
+    .mobile-sidebar-btn {
+      display: none;
+      background: #FFFFFF;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 7px 10px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 1024px) {
+      .app-shell { grid-template-columns: 1fr; }
+      .app-sidebar {
+        position: fixed;
+        left: 0; top: 0; bottom: 0;
+        width: 260px;
+        z-index: 200;
+        transform: translateX(-100%);
+        transition: transform 0.28s ease;
       }
-      .desk-sidebar {
-        border-right: none;
-        border-bottom: var(--grid-line-dark);
-      }
-      .packet-kpi-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-      .kpi-cell:nth-child(2) {
-        border-right: none;
-      }
-      .kpi-cell:nth-child(-n+2) {
-        border-bottom: var(--grid-line-dark);
-      }
+      .app-sidebar.open { transform: translateX(0); }
+      .mobile-sidebar-btn { display: inline-flex; }
+      .kpi-grid { grid-template-columns: 1fr 1fr; }
+      .desk-split { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 600px) {
-      .desk-main-panel {
-        padding: 20px 16px;
-      }
-      .upload-hero-container {
-        padding: 24px 16px;
-      }
-      .upload-btn-group {
-        flex-direction: column;
-        width: 100%;
-      }
-      .upload-btn-group button {
-        width: 100%;
-      }
-      .packet-kpi-grid {
-        grid-template-columns: 1fr;
-      }
-      .kpi-cell {
-        border-right: none !important;
-        border-bottom: var(--grid-line-dark);
-      }
-      .kpi-cell:last-child {
-        border-bottom: none;
-      }
+      .app-content { padding: 16px; }
+      .kpi-grid, .form-row-2 { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <div class="scroll-progress-line"></div>
-
-  <!-- Header -->
-  <header class="site-header">
-    <div class="header-inner container">
-      <div class="brand-cell">
-        <a href="index.html">
-          <img src="assets/img/logo.svg?v=2" alt="Vouchra" class="brand-logo">
-        </a>
-      </div>
-
-      <nav class="nav-matrix">
-        <a href="index.html" class="nav-item">Platform</a>
-        <a href="dashboard.html" class="nav-item active">Audit Desk</a>
-        <a href="pricing.html" class="nav-item">Pricing</a>
-        <a href="about.html" class="nav-item">Leadership</a>
-        <a href="security.html" class="nav-item">Security</a>
-      </nav>
-
-      <div class="header-actions">
-        <button id="btn-signout" class="btn-swiss-secondary auth-only" style="border:none; padding: 6px 12px; display:none;">Sign Out</button>
-        <a href="index.html" class="btn-swiss-primary">
-          <span>&larr; Exit to Platform</span>
-        </a>
-      </div>
-
-      <button class="mobile-hamburger" aria-label="Open Navigation">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
-      </button>
-    </div>
-  </header>
-
-  <!-- Mobile Drawer -->
-  <div class="drawer-backdrop"></div>
-  <aside class="mobile-drawer">
-    <div>
-      <div class="drawer-top">
-        <img src="assets/img/logo.svg?v=2" alt="Vouchra" style="height: 24px;">
-        <button class="drawer-close" aria-label="Close Menu" style="background:none; border:none; font-size:26px; cursor:pointer;">&times;</button>
-      </div>
-      <nav class="drawer-nav">
-        <a href="index.html"><span>[ 01 ] PLATFORM</span> &rarr;</a>
-        <a href="dashboard.html"><span>[ 02 ] AUDIT DESK</span> &rarr;</a>
-        <a href="pricing.html"><span>[ 03 ] PRICING</span> &rarr;</a>
-        <a href="about.html"><span>[ 04 ] LEADERSHIP</span> &rarr;</a>
-      </nav>
-    </div>
-  </aside>
-
-  <!-- Main Desk Content -->
-  <main class="desk-wrapper">
-    <div class="container">
-      <!-- Title Bar -->
-      <div class="desk-header-bar">
-        <div>
-          <div class="grid-index">[ 02 / RECONCILIATION QUEUE ]</div>
-          <h1 style="font-size: 32px; text-transform: uppercase;">
-            Vendor Audit Desk &bull; <span id="user-greeting" style="font-size: 20px; font-weight: 700; color: var(--ink-secondary);">Guest Specimen Reviewer</span>
-          </h1>
+  <div class="app-shell">
+    <!-- Persistent Obsidian Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div>
+        <div class="sidebar-brand">
+          <a href="index.html">
+            <img src="assets/img/logo-white.svg?v=2" alt="Vouchra" style="height: 24px;">
+          </a>
         </div>
 
-        <div>
-          <button id="btn-open-upload-modal" class="btn-swiss-primary" onclick="document.getElementById('upload-zone-section').scrollIntoView({behavior:'smooth'})">
-            <span>+ Ingest Document Packet</span>
+        <nav class="sidebar-nav">
+          <button class="sidebar-link active" data-view="queue">
+            <span>Audit Queue</span>
+            <span class="sidebar-pill" id="nav-count-packets">4</span>
           </button>
-        </div>
-      </div>
-
-      <!-- Specimen Banner (Guest Mode) -->
-      <div id="guest-specimen-banner" class="specimen-banner">
-        <div>
-          <strong style="color: var(--swiss-red);">[ SPECIMEN CASE FILE ]</strong> You are reviewing live sample vendor packet <strong>#VCH-8821</strong> (Flour Mills of Nigeria vs. FoodCo Store #04).
-        </div>
-        <div>
-          <a href="signup.html" class="btn-swiss-primary" style="padding: 6px 14px; font-size: 11px;">Open Your Company Workspace [ &rarr; ]</a>
-        </div>
-      </div>
-
-      <!-- ==========================================================================
-           DEDICATED DOCUMENT UPLOAD ZONE (PROMINENT ON PAGE)
-           ========================================================================== -->
-      <div id="upload-zone-section" class="upload-hero-container">
-        <input type="file" id="file-doc-input" style="display:none;" multiple accept=".pdf,.png,.jpg,.jpeg">
-        
-        <div class="upload-icon-box">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
-        </div>
-
-        <div style="display:flex; flex-direction:column; gap:4px;">
-          <h3 class="upload-title">Ingest Vendor Invoices &amp; Physical Waybills</h3>
-          <p class="upload-sub">
-            Drag and drop supplier invoice PDFs, smartphone photos of signed gate delivery notes (GRN), or procurement contracts here.
-          </p>
-        </div>
-
-        <div class="upload-chips-row">
-          <span class="upload-chip">[ SUPPLIER INVOICE PDF ]</span>
-          <span class="upload-chip">[ GATE GRN STAMP PHOTO ]</span>
-          <span class="upload-chip">[ PURCHASE CONTRACT PO ]</span>
-        </div>
-
-        <div class="upload-btn-group">
-          <button id="btn-run-sample-upload" class="btn-swiss-primary" style="background:var(--swiss-red); border-color:var(--swiss-red);">
-            <span>⚡ Run Live Audit with Sample Packet</span>
+          <button class="sidebar-link" data-view="upload">
+            <span>Upload &amp; AI Scan</span>
+            <span class="sidebar-pill" style="background: rgba(6,182,212,0.2); color: #22D3EE;">AI</span>
           </button>
-          <button id="btn-browse-files" class="btn-swiss-secondary" onclick="document.getElementById('file-doc-input').click()">
-            <span>Browse Local Files...</span>
+          <button class="sidebar-link" data-view="debits">
+            <span>Debit Notes</span>
+            <span class="sidebar-pill" id="nav-count-debits">1</span>
           </button>
-        </div>
-
-        <!-- Animated OCR Extraction Progress Bar -->
-        <div id="ocr-progress-box" class="ocr-progress-box">
-          <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:11px;">
-            <span id="ocr-status-text" style="font-weight:700;">AZURE DOCUMENT AI: PARSING LINE ITEMS...</span>
-            <span id="ocr-percent-text" style="color:var(--swiss-red); font-weight:700;">45%</span>
-          </div>
-          <div class="ocr-progress-bar">
-            <div id="ocr-progress-fill" class="ocr-progress-fill"></div>
-          </div>
-        </div>
+          <button class="sidebar-link" data-view="vendors">
+            <span>Vendor Risk</span>
+            <span class="sidebar-pill">4</span>
+          </button>
+        </nav>
       </div>
 
-      <!-- Desk Grid -->
-      <div class="desk-grid">
-        <!-- Sidebar -->
-        <div class="desk-sidebar">
-          <div style="display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 12px; border-bottom: var(--grid-line-dark);">
-            <span class="mono" style="font-size: 11px; font-weight: 800; text-transform: uppercase;">Active Packets</span>
-            <span id="stats-total-packets" class="mono" style="font-size: 11px; color: var(--swiss-red); font-weight: 700;">1 PACKET</span>
-          </div>
+      <div class="sidebar-footer">
+        <div class="workspace-card">
+          <div style="font-size: 13px; font-weight: 700; color: #FFFFFF;" id="sidebar-user-name">Demo Auditor</div>
+          <div style="font-size: 11.5px; color: #94A3B8;" id="sidebar-company-name">FoodCo Nigeria Ltd</div>
+          <div class="db-status-pill" id="db-mode-badge">LOCAL SANDBOX</div>
+        </div>
+        <div style="display: flex; gap: 8px;">
+          <a href="index.html" class="sidebar-link" style="padding: 8px 10px; font-size: 12px;">&larr; Website</a>
+          <button id="btn-signout" class="sidebar-link" style="padding: 8px 10px; font-size: 12px; color: #FDA4AF;">Sign Out</button>
+        </div>
+      </div>
+    </aside>
 
-          <div class="queue-card active">
-            <div style="display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 11px;">
-              <strong>VCH-8821</strong>
-              <span style="color: var(--swiss-red); font-weight: 700;">FLAGGED</span>
-            </div>
-            <div style="font-size: 13.5px; font-weight: 800;">Flour Mills of Nig Plc</div>
-            <div style="font-size: 11.5px; color: var(--ink-muted);">FoodCo Store #04 (Ibadan)</div>
-            <div class="mono" style="font-size: 12px; font-weight: 800; color: var(--swiss-red); margin-top: 4px;">
-              -₦886,000 LEAKAGE
-            </div>
+    <!-- Main App Area -->
+    <div class="app-main">
+      <header class="app-topbar">
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <button class="mobile-sidebar-btn" id="btn-toggle-sidebar" aria-label="Toggle Menu">&#9776;</button>
+          <div>
+            <h1 style="font-size: 18px; letter-spacing: -0.02em;" id="topbar-view-title">3-Way Audit Queue</h1>
+            <span style="font-size: 12px; color: var(--ink-muted);">Real-time invoice, gate waybill &amp; PO reconciliation</span>
           </div>
         </div>
 
-        <!-- Main Panel -->
-        <div class="desk-main-panel">
-          <!-- Empty State (Shown only if user has 0 packets) -->
-          <div id="empty-ledger-state" style="display: none; flex-direction: column; align-items: center; justify-content: center; padding: 48px 20px; border: 2px dashed var(--ink-border); text-align: center;">
-            <div class="mono" style="font-size: 12px; font-weight: 800; color: var(--swiss-red); margin-bottom: 8px;">[ 0 PACKETS RECORDED ]</div>
-            <h3 style="font-size: 20px; text-transform: uppercase; margin-bottom: 6px;">Workspace Ready for First Vendor Packet</h3>
-            <p style="font-size: 13.5px; color: var(--ink-secondary); max-width: 440px; margin-bottom: 18px;">
-              Use the upload zone above or run the sample packet to verify the 3-way matching engine.
-            </p>
-            <button class="btn-swiss-primary" onclick="document.getElementById('btn-run-sample-upload').click()">
-              <span>⚡ Load Sample Vendor Packet</span>
-            </button>
-          </div>
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <input type="search" id="search-packets" class="dash-input" placeholder="Search vendor or ref..." style="width: 210px; padding: 8px 12px;">
+          <button class="btn-primary" id="btn-quick-upload" style="padding: 9px 16px; font-size: 12.5px;">+ New AI Scan</button>
+        </div>
+      </header>
 
-          <!-- Active Packet Detail View -->
-          <div id="packet-detail-view" style="display: flex; flex-direction: column; gap: 24px;">
-            <!-- KPI Strip -->
-            <div class="packet-kpi-grid">
-              <div class="kpi-cell">
-                <span class="mono" style="font-size: 10px; color: var(--ink-muted); text-transform: uppercase;">Vendor Corporate</span>
-                <span id="packet-vendor-name" style="font-size: 14.5px; font-weight: 800;">Flour Mills of Nigeria Plc</span>
+      <main class="app-content">
+        <!-- Live KPI Strip -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Total Audited</div>
+            <div class="kpi-value" id="kpi-total-invoiced">₦28.68M</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Overbilling Blocked</div>
+            <div class="kpi-value" style="color: var(--rose);" id="kpi-total-leakage">₦3.30M</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Active Packets</div>
+            <div class="kpi-value" id="kpi-packet-count">4</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Avg AI Confidence</div>
+            <div class="kpi-value" style="color: var(--brand);" id="kpi-confidence">99.7%</div>
+          </div>
+        </div>
+
+        <!-- VIEW 1: AUDIT QUEUE & INSPECTOR -->
+        <section class="view-section active" id="view-queue">
+          <div class="desk-split">
+            <!-- Left Queue -->
+            <div class="panel-card">
+              <div class="panel-head">
+                <strong style="font-size: 14px;">Reconciliation Queue</strong>
+                <span class="mono" style="font-size: 11px; color: var(--brand);" id="queue-count-label">4 PACKETS</span>
               </div>
-              <div class="kpi-cell">
-                <span class="mono" style="font-size: 10px; color: var(--ink-muted); text-transform: uppercase;">Receiving Unit</span>
-                <span id="packet-buyer-name" style="font-size: 14.5px; font-weight: 800;">FoodCo Store #04 (Ibadan)</span>
+              <div class="filter-chips">
+                <button class="filter-chip active" data-filter="all">All</button>
+                <button class="filter-chip" data-filter="flagged">Flagged</button>
+                <button class="filter-chip" data-filter="resolved">Resolved</button>
+                <button class="filter-chip" data-filter="cleared">Cleared</button>
               </div>
-              <div class="kpi-cell">
-                <span class="mono" style="font-size: 10px; color: var(--ink-muted); text-transform: uppercase;">Invoice &bull; GRN Ref</span>
-                <span class="mono" style="font-size: 12.5px; font-weight: 700;">
-                  <span id="packet-inv-no">FMN-99042</span> &bull; <span id="packet-waybill-no">GRN-4418</span>
-                </span>
-              </div>
-              <div class="kpi-cell" style="background: #FFFFFF;">
-                <span class="mono" style="font-size: 10px; color: var(--swiss-red); text-transform: uppercase; font-weight: 700;">Prevented Leakage</span>
-                <span id="packet-leakage" class="mono" style="font-size: 20px; font-weight: 900; color: var(--swiss-red);">₦886,000</span>
-              </div>
+              <div class="queue-list" id="packet-queue-list"></div>
             </div>
 
-            <!-- Exception Card -->
-            <div class="variance-action-card">
-              <div class="variance-badge">
-                <span id="packet-status-badge">■ ACTION REQUIRED: 2 MISMATCH EXCEPTIONS FLAGGED</span>
-              </div>
-              <div class="variance-headline">
-                Discrepancy Resolution & Automated Debit Note Generation
-              </div>
-              <div class="variance-breakdown">
-                <strong>1. Quantity Shortfall:</strong> Invoiced for 100 bags of Flour, but gate delivery waybill was signed for 92 bags (-8 bags short = ₦380,000 unreceived).<br>
-                <strong>2. Unit Price Escalation:</strong> Invoiced at ₦47,500/bag vs. agreed purchase contract PO-2026-8812 price of ₦42,000/bag (+₦5,500/bag overbilling = ₦506,000).
-              </div>
-              <div class="variance-footer">
-                <div class="mono" style="font-size: 12.5px;">
-                  Original Bill: <strong id="packet-total-inv">₦4,750,000</strong> &bull; 
-                  Approved Payout: <strong id="packet-total-app" style="color: var(--swiss-green);">₦3,864,000</strong>
+            <!-- Right Inspector -->
+            <div class="panel-card" id="packet-inspector">
+              <div class="panel-head">
+                <div>
+                  <div class="mono" style="font-size: 11px; color: var(--brand); font-weight: 700;" id="ins-code">VCH-8821</div>
+                  <h2 style="font-size: 20px;" id="ins-vendor">Flour Mills of Nigeria Plc</h2>
+                  <div style="font-size: 12.5px; color: var(--ink-muted);" id="ins-meta">FoodCo Store #04 &bull; INV: FMN-INV-99042 &bull; GRN: GRN-IB-4418</div>
                 </div>
-                <button id="btn-issue-debit-note" class="btn-swiss-primary" style="background: var(--swiss-red); border-color: var(--swiss-red);">
-                  <span>Issue Debit Note DN-8821 (-₦886,000) [ &rarr; ]</span>
-                </button>
+                <span class="status-tag flagged" id="ins-status">FLAGGED</span>
+              </div>
+
+              <div class="inspector-body">
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;">
+                  <div style="background: #F8FAFC; border: 1px solid var(--border); border-radius: 12px; padding: 14px;">
+                    <div class="kpi-label">Invoiced</div>
+                    <div class="mono" style="font-size: 18px; font-weight: 800; margin-top: 4px;" id="ins-invoiced">₦4,750,000</div>
+                  </div>
+                  <div style="background: #FFF1F2; border: 1px solid rgba(225,29,72,0.2); border-radius: 12px; padding: 14px;">
+                    <div class="kpi-label" style="color: var(--rose);">Blocked Variance</div>
+                    <div class="mono" style="font-size: 18px; font-weight: 800; color: var(--rose); margin-top: 4px;" id="ins-leakage">₦886,000</div>
+                  </div>
+                  <div style="background: #ECFDF5; border: 1px solid rgba(5,150,105,0.2); border-radius: 12px; padding: 14px;">
+                    <div class="kpi-label" style="color: var(--emerald);">Approved Payout</div>
+                    <div class="mono" style="font-size: 18px; font-weight: 800; color: var(--emerald); margin-top: 4px;" id="ins-approved">₦3,864,000</div>
+                  </div>
+                </div>
+
+                <div class="table-wrap">
+                  <table class="audit-table">
+                    <thead>
+                      <tr>
+                        <th>Line Item</th>
+                        <th>PO Qty</th>
+                        <th>Gate GRN</th>
+                        <th>Billed</th>
+                        <th>AI Variance Finding</th>
+                        <th style="text-align: right;">Blocked</th>
+                      </tr>
+                    </thead>
+                    <tbody id="ins-items-tbody"></tbody>
+                  </table>
+                </div>
+
+                <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding-top: 6px;">
+                  <div class="mono" style="font-size: 11.5px; color: var(--ink-muted);" id="ins-audit-note">
+                    AI Confidence: 99.8% &bull; Deterministic 3-Way Rule Check
+                  </div>
+                  <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <button class="btn-secondary" id="btn-print-packet" style="padding: 9px 16px; font-size: 12.5px;">Print / Save PDF</button>
+                    <button class="btn-primary" id="btn-issue-debit-note" style="background: var(--brand); border-color: var(--brand); padding: 9px 18px; font-size: 12.5px;">Issue Debit Note &rarr;</button>
+                  </div>
+                </div>
               </div>
             </div>
+          </div>
+        </section>
 
-            <!-- Items Table -->
-            <div class="items-table-wrap">
-              <table class="swiss-table">
+        <!-- VIEW 2: LIVE AI UPLOAD & SCAN -->
+        <section class="view-section" id="view-upload">
+          <div class="panel-card" style="padding: 28px;">
+            <div class="upload-dropzone" id="upload-dropzone">
+              <input type="file" id="file-doc-input" accept=".pdf,.png,.jpg,.jpeg" style="display: none;">
+              <div style="width: 52px; height: 52px; border-radius: 14px; background: var(--obsidian); color: #22D3EE; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px;">AI</div>
+              <div>
+                <h2 style="font-size: 22px; margin-bottom: 4px;">Upload Vendor Invoice or Gate Waybill</h2>
+                <p style="font-size: 14px; color: var(--ink-secondary); max-width: 500px;">
+                  Drop a real PDF or smartphone photo. Vouchra calls our server-side Gemini Vision AI endpoint, extracts line items, flags variances, and saves the packet to PostgreSQL.
+                </p>
+              </div>
+
+              <div class="form-row-2">
+                <div>
+                  <label style="font-size: 11.5px; font-weight: 700; color: var(--ink-secondary); display: block; margin-bottom: 4px;">Supplier Name (Optional)</label>
+                  <input type="text" id="input-vendor-hint" class="dash-input" placeholder="e.g. BUA Foods Plc">
+                </div>
+                <div>
+                  <label style="font-size: 11.5px; font-weight: 700; color: var(--ink-secondary); display: block; margin-bottom: 4px;">PO Reference (Optional)</label>
+                  <input type="text" id="input-po-ref" class="dash-input" placeholder="e.g. PO-2026-9910">
+                </div>
+              </div>
+
+              <div style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;">
+                <button class="btn-primary" id="btn-browse-file" style="background: var(--brand); border-color: var(--brand);">Select PDF / Image File</button>
+                <button class="btn-secondary" id="btn-run-sample">Run 1-Click Sample AI Audit</button>
+              </div>
+
+              <div class="ocr-progress" id="ocr-progress">
+                <div style="display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 11px; font-weight: 700;">
+                  <span id="ocr-status-label">UPLOADING DOCUMENT...</span>
+                  <span id="ocr-percent-label" style="color: var(--brand);">20%</span>
+                </div>
+                <div class="ocr-track"><div class="ocr-fill" id="ocr-fill"></div></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 3: DEBIT NOTES LEDGER -->
+        <section class="view-section" id="view-debits">
+          <div class="panel-card">
+            <div class="panel-head">
+              <div>
+                <h2 style="font-size: 18px;">Issued Debit Notes</h2>
+                <span style="font-size: 12.5px; color: var(--ink-muted);">Persisted vendor deductions ready for ERP settlement</span>
+              </div>
+              <button class="btn-secondary" id="btn-export-csv" style="padding: 8px 14px; font-size: 12px;">Export CSV</button>
+            </div>
+            <div class="table-wrap" style="border: none; border-radius: 0;">
+              <table class="audit-table">
                 <thead>
                   <tr>
-                    <th>Line Item Description</th>
-                    <th style="text-align: center;">PO Qty</th>
-                    <th style="text-align: center;">GRN Qty</th>
-                    <th style="text-align: center;">Inv Qty</th>
-                    <th>Variance Analysis</th>
-                    <th style="text-align: right;">Prevented Leakage</th>
+                    <th>Debit Note #</th>
+                    <th>Supplier</th>
+                    <th>Discrepancy Reason</th>
+                    <th>Status</th>
+                    <th style="text-align: right;">Deducted Amount</th>
                   </tr>
                 </thead>
-                <tbody id="items-tbody">
-                  <!-- Injected via matchdesk.js -->
-                </tbody>
+                <tbody id="debits-tbody"></tbody>
               </table>
             </div>
           </div>
-        </div>
-      </div>
-    </div>
-  </main>
+        </section>
 
-  <footer class="site-footer" style="padding: 24px 0;">
-    <div class="container footer-imprint-bottom">
-      <div>&copy; 2026 VOUCHRA TECHNOLOGIES LTD (CAC RC 1984210). SABO YABA, LAGOS, NIGERIA.</div>
-      <div>99.98% AZURE RECONCILIATION UPTIME</div>
+        <!-- VIEW 4: VENDOR RISK DIRECTORY -->
+        <section class="view-section" id="view-vendors">
+          <div class="panel-card">
+            <div class="panel-head">
+              <div>
+                <h2 style="font-size: 18px;">Vendor Overbilling Risk Directory</h2>
+                <span style="font-size: 12.5px; color: var(--ink-muted);">Live leakage metrics aggregated from your audit database</span>
+              </div>
+            </div>
+            <div class="table-wrap" style="border: none; border-radius: 0;">
+              <table class="audit-table">
+                <thead>
+                  <tr>
+                    <th>Vendor</th>
+                    <th>Packets Audited</th>
+                    <th>Total Billed</th>
+                    <th>Total Blocked</th>
+                    <th>Risk Score</th>
+                  </tr>
+                </thead>
+                <tbody id="vendors-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
     </div>
-  </footer>
+  </div>
 
-  <script src="assets/motion.js"></script>
-  <script src="assets/matchdesk.js"></script>
+  <!-- Supabase JS SDK v2 -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/config.js"></script>
+  <script src="assets/backend.js"></script>
+  <script src="assets/matchdesk.js?v=3"></script>
 </body>
 </html>

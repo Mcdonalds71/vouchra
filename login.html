@@ -3,112 +3,134 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sign In — Vouchra Audit Desk</title>
+  <title>Sign In — Vouchra AI Audit</title>
   <link rel="icon" type="image/svg+xml" href="assets/img/logo-mark.svg?v=2">
-  <link rel="stylesheet" href="assets/vouchra.css">
+  <link rel="stylesheet" href="assets/vouchra.css?v=3">
   <style>
-    .auth-page-wrap {
+    .auth-shell {
       min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .auth-brand-pane {
+      background: var(--obsidian);
+      color: #FFFFFF;
+      padding: 56px;
       display: flex;
       flex-direction: column;
-      justify-content: center;
+      justify-content: space-between;
+      background-image: radial-gradient(circle at 80% 20%, rgba(6, 182, 212, 0.22), transparent 55%);
+    }
+    .auth-form-pane {
+      background: var(--canvas);
+      display: flex;
       align-items: center;
-      padding: 60px 24px;
-      background: var(--canvas-subtle);
+      justify-content: center;
+      padding: 40px 24px;
     }
-
-    .auth-box {
+    .auth-card {
       width: 100%;
-      max-width: 440px;
+      max-width: 400px;
       background: #FFFFFF;
-      border: 2px solid var(--ink);
-      padding: 44px 36px;
-      box-shadow: 8px 8px 0px #0A0A0A;
-    }
-
-    .auth-header {
-      margin-bottom: 28px;
-      padding-bottom: 20px;
-      border-bottom: 2px solid var(--ink);
-    }
-
-    .form-group {
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 36px 32px;
+      box-shadow: var(--shadow-lg);
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      margin-bottom: 18px;
+      gap: 18px;
     }
-
-    .form-group label {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: var(--ink);
-    }
-
-    .form-group input {
-      padding: 10px 14px;
-      border: 1px solid var(--ink);
-      font-family: var(--font-grotesk);
+    .auth-label { display: block; font-size: 12px; font-weight: 700; color: var(--ink-secondary); margin-bottom: 6px; }
+    .auth-input {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      font-family: var(--font-sans);
       font-size: 14px;
-      outline: none;
-      border-radius: 0;
     }
-
-    .form-group input:focus {
-      border-color: var(--swiss-red);
+    .auth-input:focus { outline: none; border-color: var(--brand); }
+    .auth-err { color: var(--rose); font-size: 12.5px; font-weight: 600; display: none; }
+    @media (max-width: 900px) {
+      .auth-shell { grid-template-columns: 1fr; }
+      .auth-brand-pane { display: none; }
     }
   </style>
 </head>
 <body>
-  <div class="scroll-progress-line"></div>
-
-  <div class="auth-page-wrap">
-    <div class="auth-box">
-      <div class="auth-header">
-        <a href="index.html">
-          <img src="assets/img/logo.svg?v=2" alt="Vouchra" style="height: 28px; display: block; margin-bottom: 16px;">
-        </a>
-        <div class="grid-index">[ AUTHENTICATION DESK ]</div>
-        <h1 style="font-size: 24px; text-transform: uppercase;">Corporate Sign In</h1>
-        <p style="font-size: 13.5px; color: var(--ink-secondary); margin-top: 4px;">
-          Access your three-way invoice reconciliation workspace.
+  <div class="auth-shell">
+    <div class="auth-brand-pane">
+      <a href="index.html"><img src="assets/img/logo-white.svg?v=2" alt="Vouchra" style="height: 26px;"></a>
+      <div>
+        <span class="grid-index" style="background: rgba(6,182,212,0.18); color: #22D3EE;">ENTERPRISE AP DESK</span>
+        <h1 style="font-size: 40px; color: #FFFFFF; margin-bottom: 14px;">Welcome back to <span class="serif-accent" style="color: #22D3EE;">Vouchra.</span></h1>
+        <p style="color: #94A3B8; font-size: 15.5px; max-width: 400px;">
+          Sign in to review flagged vendor packets, run new AI waybill scans, and export Debit Notes.
         </p>
       </div>
-
-      <form id="login-form">
-        <div class="form-group">
-          <label>Work Email Address</label>
-          <input type="email" id="login-email" required value="chinedu@vouchra.com">
-        </div>
-
-        <div class="form-group" style="margin-bottom: 24px;">
-          <label>Password</label>
-          <input type="password" required value="••••••••••••">
-        </div>
-
-        <button type="submit" class="btn-swiss-primary" style="width: 100%; justify-content: center; padding: 12px;">
-          <span>Sign In to Audit Desk [ &rarr; ]</span>
-        </button>
-      </form>
-
-      <div style="margin-top: 24px; font-size: 12.5px; color: var(--ink-muted); text-align: center;">
-        Need an enterprise audit account? <a href="signup.html" style="color: var(--swiss-red); font-weight: 700;">Start Free Audit</a>
-      </div>
+      <div class="mono" style="font-size: 11px; color: #64748B;">VOUCHRA TECHNOLOGIES LTD &bull; CAC RC 1984210</div>
     </div>
 
-    <div style="margin-top: 24px; font-family: var(--font-mono); font-size: 11px; color: var(--ink-muted);">
-      &copy; 2026 VOUCHRA TECHNOLOGIES LTD (CAC RC 1984210). SABO YABA, LAGOS.
+    <div class="auth-form-pane">
+      <form class="auth-card" id="login-form">
+        <a href="index.html"><img src="assets/img/logo.svg?v=2" alt="Vouchra" style="height: 24px;"></a>
+        <div>
+          <h2 style="font-size: 24px; margin-bottom: 4px;">Sign In</h2>
+          <p style="font-size: 13.5px; color: var(--ink-muted);">Access your company's 3-way audit desk.</p>
+        </div>
+
+        <div class="auth-err" id="auth-err"></div>
+
+        <div>
+          <label class="auth-label" for="login-email">Work Email</label>
+          <input class="auth-input" id="login-email" type="email" required placeholder="finance@company.com">
+        </div>
+        <div>
+          <label class="auth-label" for="login-password">Password</label>
+          <input class="auth-input" id="login-password" type="password" required placeholder="••••••••">
+        </div>
+
+        <button type="submit" class="btn-primary" id="btn-submit" style="width: 100%; background: var(--brand); border-color: var(--brand);">
+          Sign In &rarr;
+        </button>
+
+        <button type="button" class="btn-secondary" id="btn-demo" style="width: 100%;">
+          Enter Instant Demo Workspace
+        </button>
+
+        <p style="font-size: 13px; color: var(--ink-muted); text-align: center;">
+          New to Vouchra? <a href="signup.html" style="color: var(--brand-dark); font-weight: 700;">Create Workspace</a>
+        </p>
+      </form>
     </div>
   </div>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/config.js"></script>
+  <script src="assets/backend.js"></script>
   <script>
-    document.getElementById('login-form').addEventListener('submit', (e) => {
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
       e.preventDefault();
-      localStorage.setItem('vouchra_auth_session', 'true');
-      localStorage.setItem('vouchra_user_name', 'Chinedu Okafor');
-      localStorage.setItem('vouchra_user_company', 'BUA FMCG Procurement');
+      const btn = document.getElementById('btn-submit');
+      const err = document.getElementById('auth-err');
+      err.style.display = 'none';
+      btn.textContent = 'Signing in...';
+      btn.disabled = true;
+      try {
+        await window.VouchraBackend.signIn({
+          email: document.getElementById('login-email').value.trim(),
+          password: document.getElementById('login-password').value
+        });
+        window.location.href = 'dashboard.html';
+      } catch (ex) {
+        err.textContent = ex.message || 'Invalid email or password.';
+        err.style.display = 'block';
+        btn.textContent = 'Sign In →';
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById('btn-demo').addEventListener('click', () => {
       window.location.href = 'dashboard.html';
     });
   </script>
