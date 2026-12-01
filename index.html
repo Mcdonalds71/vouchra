@@ -6,7 +6,7 @@
   <title>Vouchra — AI Three-Way Invoice &amp; Waybill Reconciliation</title>
   <meta name="description" content="Vouchra is the AI three-way vendor invoice, gate waybill, and purchase order audit platform for B2B retail and FMCG enterprises.">
   <link rel="icon" type="image/svg+xml" href="assets/img/logo-mark.svg?v=2">
-  <link rel="stylesheet" href="assets/vouchra.css?v=6">
+  <link rel="stylesheet" href="assets/vouchra.css?v=7">
 </head>
 <body>
   <div class="scroll-progress-line"></div>
@@ -86,12 +86,187 @@
           <div style="width: 36px;"></div>
         </div>
         <div class="hero-browser-viewport">
-          <div class="hero-scan-beam"></div>
-          <div class="hero-chart-ping"></div>
-          <img src="assets/img/dashboard-real-screenshot.png" alt="Vouchra Enterprise Audit Dashboard Screenshot" class="hero-mockup-img">
-          <div class="hero-micro-toast" id="hero-micro-toast">
-            <span class="micro-toast-dot" id="micro-toast-dot"></span>
-            <span class="mono" id="micro-toast-text" style="font-size: 11px;">VCH-8821 OCR complete &middot; 92/100 bags verified (99.8%)</span>
+          <div class="hm-shell hm-anim" id="hero-live-mockup">
+            <!-- Left Sidebar -->
+            <div class="hm-sidebar">
+              <div>
+                <div style="padding: 2px 6px 10px;">
+                  <img src="assets/img/logo.svg?v=2" alt="Vouchra" style="height: 19px; display: block;">
+                </div>
+                <div class="hm-ws-box">
+                  <div class="hm-ws-av">FC</div>
+                  <div>
+                    <div style="font-size: 11.5px; font-weight: 600; color: var(--ink);">FoodCo Nigeria Ltd</div>
+                    <div style="font-size: 10px; color: var(--ink-muted);">Enterprise AP Desk</div>
+                  </div>
+                </div>
+                <div class="mono" style="font-size: 9px; font-weight: 600; letter-spacing: 0.08em; color: var(--ink-muted); padding: 0 8px 5px;">WORKSPACE</div>
+                <div class="hm-nav-item active"><span>Overview</span></div>
+                <div class="hm-nav-item"><span>Reconciliations</span><span class="mono" style="font-size: 9.5px; background: rgba(17,18,20,0.06); padding: 1px 5px; border-radius: 3px;">4</span></div>
+                <div class="hm-nav-item"><span>Upload &amp; AI Scan</span></div>
+                <div class="hm-nav-item"><span>Debit Notes</span><span class="mono" style="font-size: 9.5px; background: rgba(17,18,20,0.06); padding: 1px 5px; border-radius: 3px;">1</span></div>
+                <div class="hm-nav-item"><span>Suppliers</span></div>
+              </div>
+              <div style="border-top: 1px solid var(--border); padding-top: 10px;">
+                <div class="mono" style="font-size: 9px; font-weight: 600; color: var(--emerald); background: var(--emerald-soft); padding: 5px 8px; border-radius: 5px; display: inline-flex; align-items: center; gap: 5px;">
+                  <span style="width: 5px; height: 5px; border-radius: 50%; background: var(--emerald);"></span> POSTGRES LIVE
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Main Dashboard Canvas -->
+            <div class="hm-main">
+              <div class="hm-topbar">
+                <div>
+                  <div style="font-size: 14px; font-weight: 600; color: var(--ink);">Overview</div>
+                  <div style="font-size: 10.5px; color: var(--ink-muted);">Real-time 3-way AP audit performance</div>
+                </div>
+                <div style="display: flex; align-items: center; gap: 8px;">
+                  <div style="background: #F4F3EE; border: 1px solid var(--border); border-radius: 5px; padding: 5px 10px; font-size: 11px; color: var(--ink-muted); width: 175px;">Search supplier, PO...</div>
+                  <div style="background: var(--charcoal); color: #FFFFFF; border-radius: 5px; padding: 6px 11px; font-size: 11px; font-weight: 500;">+ New AI Scan</div>
+                </div>
+              </div>
+
+              <div class="hm-body">
+                <!-- 4 Staggered KPI Cards with Growing Sparklines -->
+                <div class="hm-kpis">
+                  <div class="hm-card hm-stagger-1">
+                    <div class="hm-kpi-top"><span class="hm-kpi-lbl">Audited Volume</span><span class="hm-pill up">+18.4%</span></div>
+                    <div class="hm-kpi-mid">
+                      <span class="hm-kpi-val" data-hm-prefix="₦" data-hm-target="28.68" data-hm-suffix="M" data-hm-dec="2">₦28.68M</span>
+                      <svg width="46" height="20" viewBox="0 0 52 22"><path class="spark-draw" pathLength="1" d="M2 18 L14 14 L26 16 L38 8 L50 4" fill="none" stroke="#047857" stroke-width="1.9" stroke-linecap="round"/></svg>
+                    </div>
+                    <div class="hm-kpi-foot">4 active supplier packets</div>
+                  </div>
+
+                  <div class="hm-card top-rose hm-stagger-2">
+                    <div class="hm-kpi-top"><span class="hm-kpi-lbl">Leakage Blocked</span><span class="hm-pill warn">-11.5%</span></div>
+                    <div class="hm-kpi-mid">
+                      <span class="hm-kpi-val" style="color: var(--rose);" data-hm-prefix="₦" data-hm-target="3.30" data-hm-suffix="M" data-hm-dec="2">₦3.30M</span>
+                      <svg width="46" height="20" viewBox="0 0 52 22"><path class="spark-draw" pathLength="1" d="M2 16 L14 13 L26 15 L38 9 L50 5" fill="none" stroke="#B91C1C" stroke-width="1.9" stroke-linecap="round"/></svg>
+                    </div>
+                    <div class="hm-kpi-foot">Held before ERP payout</div>
+                  </div>
+
+                  <div class="hm-card top-teal hm-stagger-3">
+                    <div class="hm-kpi-top"><span class="hm-kpi-lbl">Net Approved</span><span class="hm-pill teal">Verified</span></div>
+                    <div class="hm-kpi-mid">
+                      <span class="hm-kpi-val" style="color: var(--brand);" data-hm-prefix="₦" data-hm-target="25.38" data-hm-suffix="M" data-hm-dec="2">₦25.38M</span>
+                      <svg width="46" height="20" viewBox="0 0 52 22"><path class="spark-draw" pathLength="1" d="M2 15 L14 14 L26 11 L38 9 L50 6" fill="none" stroke="#0E6B74" stroke-width="1.9" stroke-linecap="round"/></svg>
+                    </div>
+                    <div class="hm-kpi-foot">3-way PO &amp; GRN matched</div>
+                  </div>
+
+                  <div class="hm-card hm-stagger-4">
+                    <div class="hm-kpi-top"><span class="hm-kpi-lbl">OCR Accuracy</span><span class="hm-pill up">99.6%</span></div>
+                    <div class="hm-kpi-mid">
+                      <span class="hm-kpi-val" data-hm-prefix="" data-hm-target="11.8" data-hm-suffix="s" data-hm-dec="1">11.8s</span>
+                      <svg width="46" height="20" viewBox="0 0 52 22"><path class="spark-draw" pathLength="1" d="M2 13 L14 12 L26 11 L38 9 L50 7" fill="none" stroke="#111214" stroke-width="1.9" stroke-linecap="round"/></svg>
+                    </div>
+                    <div class="hm-kpi-foot">Avg 3-way match latency</div>
+                  </div>
+                </div>
+
+                <!-- Charts Row: Growing Volume Bars + Drawing Spline + Growing Stacked Bar -->
+                <div class="hm-charts">
+                  <div class="hm-panel hm-stagger-5">
+                    <div class="hm-panel-head">
+                      <div>
+                        <div style="font-size: 12.5px; font-weight: 600; color: var(--ink);">Prevented Overbilling Trend</div>
+                        <div style="font-size: 10.5px; color: var(--ink-muted);">Monthly supplier discrepancies blocked across docks</div>
+                      </div>
+                      <div class="mono" style="font-size: 9.5px; background: #F4F3EE; padding: 3px 8px; border-radius: 4px; font-weight: 600;">6M &middot; YTD</div>
+                    </div>
+                    <div style="padding: 14px 16px 10px;">
+                      <svg viewBox="0 0 640 196" style="width: 100%; height: 168px; display: block;">
+                        <defs>
+                          <linearGradient id="hmAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#0E6B74" stop-opacity="0.22"/>
+                            <stop offset="100%" stop-color="#0E6B74" stop-opacity="0.0"/>
+                          </linearGradient>
+                        </defs>
+                        <g font-family="JetBrains Mono, monospace" font-size="10" fill="#A1A1AA">
+                          <text x="0" y="24">₦40M</text><line x1="42" y1="20" x2="628" y2="20" stroke="#F1F0EB"/>
+                          <text x="0" y="67">₦30M</text><line x1="42" y1="63" x2="628" y2="63" stroke="#F1F0EB"/>
+                          <text x="0" y="110">₦20M</text><line x1="42" y1="106" x2="628" y2="106" stroke="#F1F0EB"/>
+                          <text x="0" y="153">₦10M</text><line x1="42" y1="149" x2="628" y2="149" stroke="#F1F0EB"/>
+                        </g>
+                        <!-- 7 Staggered Growing Bars -->
+                        <g>
+                          <rect class="chart-bar-grow" x="64" y="124" width="28" height="42" rx="4" fill="#F1F0EA"/>
+                          <rect class="chart-bar-grow" x="154" y="106" width="28" height="60" rx="4" fill="#F1F0EA"/>
+                          <rect class="chart-bar-grow" x="244" y="114" width="28" height="52" rx="4" fill="#F1F0EA"/>
+                          <rect class="chart-bar-grow" x="334" y="82" width="28" height="84" rx="4" fill="#F1F0EA"/>
+                          <rect class="chart-bar-grow" x="424" y="62" width="28" height="104" rx="4" fill="#F1F0EA"/>
+                          <rect class="chart-bar-grow" x="514" y="42" width="28" height="124" rx="4" fill="#F1F0EA"/>
+                          <rect class="chart-bar-grow" x="592" y="26" width="28" height="140" rx="4" fill="#E9F4F5"/>
+                        </g>
+                        <!-- Easing Gradient Area + Drawing Spline -->
+                        <path class="chart-area-fade" d="M78 124 L168 106 L258 114 L348 82 L438 62 L528 42 L606 26 L606 166 L78 166 Z" fill="url(#hmAreaGrad)"/>
+                        <path class="chart-spline-draw" pathLength="1" d="M78 124 L168 106 L258 114 L348 82 L438 62 L528 42 L606 26" fill="none" stroke="#0E6B74" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                        <!-- Peak Callout Pop -->
+                        <g class="chart-node-pop">
+                          <circle cx="606" cy="26" r="5" fill="#111214" stroke="#FFFFFF" stroke-width="2"/>
+                          <rect x="520" y="4" width="82" height="21" rx="4" fill="#111214"/>
+                          <text x="561" y="18" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#FFFFFF">₦36.5M</text>
+                        </g>
+                        <g font-family="JetBrains Mono, monospace" font-size="10" fill="#71717A" text-anchor="middle">
+                          <text x="78" y="186">JUN</text><text x="168" y="186">JUL</text><text x="258" y="186">AUG</text>
+                          <text x="348" y="186">SEP</text><text x="438" y="186">OCT</text><text x="528" y="186">NOV</text><text x="606" y="186">DEC</text>
+                        </g>
+                      </svg>
+                    </div>
+                  </div>
+
+                  <div class="hm-panel hm-stagger-6">
+                    <div class="hm-panel-head">
+                      <div>
+                        <div style="font-size: 12.5px; font-weight: 600; color: var(--ink);">Discrepancy Breakdown</div>
+                        <div style="font-size: 10.5px; color: var(--ink-muted);">Root causes of blocked overbilling</div>
+                      </div>
+                      <span class="mono" style="font-size: 10.5px; color: var(--ink-muted);">₦3.30M</span>
+                    </div>
+                    <div style="padding: 15px 16px; display: flex; flex-direction: column; justify-content: space-between; flex: 1; gap: 14px;">
+                      <div class="seg-grow" style="display: flex; height: 9px; border-radius: 99px; overflow: hidden; gap: 2px; background: #F4F3EE;">
+                        <div style="width: 62%; background: var(--brand);"></div>
+                        <div style="width: 26%; background: var(--charcoal);"></div>
+                        <div style="width: 9%; background: var(--rose);"></div>
+                        <div style="width: 3%; background: #A1A1AA;"></div>
+                      </div>
+                      <div style="display: flex; flex-direction: column; gap: 10px; font-size: 11.5px;">
+                        <div style="display: flex; justify-content: space-between;"><span style="color: var(--ink-secondary);">&#9632; Gate Quantity Shortfalls</span><span class="mono" style="font-weight: 600;">₦2.05M <span style="color:var(--ink-muted);">62%</span></span></div>
+                        <div style="display: flex; justify-content: space-between;"><span style="color: var(--ink-secondary);">&#9632; Unit Price Creep vs. PO</span><span class="mono" style="font-weight: 600;">₦858K <span style="color:var(--ink-muted);">26%</span></span></div>
+                        <div style="display: flex; justify-content: space-between;"><span style="color: var(--ink-secondary);">&#9632; Weighbridge Deficits</span><span class="mono" style="font-weight: 600;">₦297K <span style="color:var(--ink-muted);">9%</span></span></div>
+                        <div style="display: flex; justify-content: space-between;"><span style="color: var(--ink-secondary);">&#9632; Duplicate Bill Claims</span><span class="mono" style="font-weight: 600;">₦99K <span style="color:var(--ink-muted);">3%</span></span></div>
+                      </div>
+                      <div style="padding-top: 8px; border-top: 1px solid #F1F0EB; display: flex; justify-content: space-between; font-size: 10.5px; color: var(--ink-muted);">
+                        <span>Auto-Debit Recovery Rate</span><strong class="mono" style="color: var(--emerald);">100%</strong>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Recent Vendor Packets Preview Strip -->
+                <div class="hm-panel hm-stagger-7">
+                  <div style="padding: 11px 16px; display: grid; grid-template-columns: 90px 1.4fr 1fr 100px 95px 80px; align-items: center; gap: 8px; font-size: 11.5px; border-bottom: 1px solid var(--border);">
+                    <span class="mono" style="font-weight: 600; color: var(--brand);">VCH-8821</span>
+                    <span style="font-weight: 500; color: var(--ink);">Flour Mills of Nigeria Plc</span>
+                    <span class="mono" style="font-size: 10.5px; color: var(--ink-muted);">FMN-INV-99042</span>
+                    <span class="mono" style="text-align: right;">₦4,750,000</span>
+                    <span class="mono" style="text-align: right; color: var(--rose); font-weight: 600;">-₦886,000</span>
+                    <span style="text-align: right;"><span class="hm-pill warn">FLAGGED</span></span>
+                  </div>
+                  <div style="padding: 11px 16px; display: grid; grid-template-columns: 90px 1.4fr 1fr 100px 95px 80px; align-items: center; gap: 8px; font-size: 11.5px;">
+                    <span class="mono" style="font-weight: 600; color: var(--brand);">VCH-7104</span>
+                    <span style="font-weight: 500; color: var(--ink);">Dangote Sugar Refinery Plc</span>
+                    <span class="mono" style="font-size: 10.5px; color: var(--ink-muted);">DSR-INV-4401</span>
+                    <span class="mono" style="text-align: right;">₦15,600,000</span>
+                    <span class="mono" style="text-align: right; color: var(--rose); font-weight: 600;">-₦1,560,000</span>
+                    <span style="text-align: right;"><span class="hm-pill warn">FLAGGED</span></span>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -471,6 +646,6 @@
     </div>
   </footer>
 
-  <script src="assets/motion.js?v=6"></script>
+  <script src="assets/motion.js?v=7"></script>
 </body>
 </html>

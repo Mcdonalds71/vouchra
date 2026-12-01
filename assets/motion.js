@@ -381,29 +381,47 @@ function initHeroMetricsCountUp() {
   });
 }
 
-/* 8. Hero Mockup Continuous Micro-Interaction Loop */
+/* 8. Hero Mockup Load & Replay Micro-Interactions (Cards, Sparklines, & Graph) */
 function initHeroMicroLoop() {
-  const toast = document.getElementById('hero-micro-toast');
-  const dot = document.getElementById('micro-toast-dot');
-  const text = document.getElementById('micro-toast-text');
-  if (!toast || !dot || !text) return;
+  const mockup = document.getElementById('hero-live-mockup');
+  if (!mockup) return;
 
-  const events = [
-    { cls: '', msg: 'VCH-8821 OCR complete · 92/100 bags verified (99.8%)' },
-    { cls: 'warn', msg: 'Discrepancy held · -₦886,000 overbilling blocked' },
-    { cls: 'ok', msg: 'Debit Note DN-8821 issued · Synced to FoodCo ERP' },
-    { cls: 'warn', msg: 'VCH-7104 Dangote Sugar · -20 bags short (-₦1.56M)' }
-  ];
+  const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReduced) return;
 
-  let idx = 0;
+  function runMockupCounters() {
+    const nums = mockup.querySelectorAll('[data-hm-target]');
+    nums.forEach((el, i) => {
+      const prefix = el.dataset.hmPrefix || '';
+      const suffix = el.dataset.hmSuffix || '';
+      const dec = parseInt(el.dataset.hmDec || '0', 10);
+      const target = parseFloat(el.dataset.hmTarget || '0');
+      const delay = 240 + i * 80;
+      const duration = 1050;
+
+      el.textContent = `${prefix}${(0).toFixed(dec)}${suffix}`;
+
+      setTimeout(() => {
+        const start = performance.now();
+        function frame(now) {
+          const t = Math.min((now - start) / duration, 1);
+          const eased = t === 1 ? 1 : 1 - Math.pow(2, -10 * t);
+          el.textContent = `${prefix}${(target * eased).toFixed(dec)}${suffix}`;
+          if (t < 1) requestAnimationFrame(frame);
+        }
+        requestAnimationFrame(frame);
+      }, delay);
+    });
+  }
+
+  runMockupCounters();
+
+  // Gentle periodic replay while hero is in viewport
   setInterval(() => {
-    toast.classList.add('fading');
-    setTimeout(() => {
-      idx = (idx + 1) % events.length;
-      const ev = events[idx];
-      dot.className = `micro-toast-dot ${ev.cls}`.trim();
-      text.textContent = ev.msg;
-      toast.classList.remove('fading');
-    }, 360);
-  }, 3400);
+    if (window.scrollY > 520) return;
+    mockup.classList.remove('hm-anim');
+    void mockup.offsetWidth; // trigger clean reflow
+    mockup.classList.add('hm-anim');
+    runMockupCounters();
+  }, 9500);
 }

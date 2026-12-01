@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Vouchra — Enterprise Audit Workspace</title>
   <link rel="icon" type="image/svg+xml" href="assets/img/logo-mark.svg?v=2">
-  <link rel="stylesheet" href="assets/vouchra.css?v=6">
+  <link rel="stylesheet" href="assets/vouchra.css?v=7">
   <style>
     :root {
       --dash-gap: 20px;
@@ -669,54 +669,54 @@
       </header>
 
       <!-- VIEW 1: EXECUTIVE OVERVIEW -->
-      <section class="view-section active" id="view-overview">
+      <section class="view-section active hm-anim" id="view-overview">
         <div class="pro-pad">
           <!-- Strict 1-Line Pixel-Uniform KPI Row -->
           <div class="kpi-row">
-            <div class="kpi-card">
+            <div class="kpi-card hm-stagger-1">
               <div class="kpi-head">
                 <span class="kpi-label">Audited Volume</span>
                 <span class="kpi-delta up">+18.4%</span>
               </div>
               <div class="kpi-num-row">
                 <div class="kpi-num" id="ov-total-billed">₦28.68M</div>
-                <svg width="52" height="22" viewBox="0 0 52 22"><path d="M2 18 L14 14 L26 16 L38 8 L50 4" fill="none" stroke="#047857" stroke-width="1.8" stroke-linecap="round"/></svg>
+                <svg width="52" height="22" viewBox="0 0 52 22"><path class="spark-draw" pathLength="1" d="M2 18 L14 14 L26 16 L38 8 L50 4" fill="none" stroke="#047857" stroke-width="1.8" stroke-linecap="round"/></svg>
               </div>
               <div class="kpi-foot">4 active supplier packets</div>
             </div>
 
-            <div class="kpi-card accent-rose">
+            <div class="kpi-card accent-rose hm-stagger-2">
               <div class="kpi-head">
                 <span class="kpi-label">Leakage Blocked</span>
                 <span class="kpi-delta warn">-11.5%</span>
               </div>
               <div class="kpi-num-row">
                 <div class="kpi-num" style="color: var(--rose);" id="ov-total-blocked">₦3.30M</div>
-                <svg width="52" height="22" viewBox="0 0 52 22"><path d="M2 16 L14 13 L26 15 L38 9 L50 5" fill="none" stroke="#B91C1C" stroke-width="1.8" stroke-linecap="round"/></svg>
+                <svg width="52" height="22" viewBox="0 0 52 22"><path class="spark-draw" pathLength="1" d="M2 16 L14 13 L26 15 L38 9 L50 5" fill="none" stroke="#B91C1C" stroke-width="1.8" stroke-linecap="round"/></svg>
               </div>
               <div class="kpi-foot">Held before ERP payout</div>
             </div>
 
-            <div class="kpi-card accent-teal">
+            <div class="kpi-card accent-teal hm-stagger-3">
               <div class="kpi-head">
                 <span class="kpi-label">Net Approved</span>
                 <span class="kpi-delta teal">Verified</span>
               </div>
               <div class="kpi-num-row">
                 <div class="kpi-num" style="color: var(--brand);" id="ov-total-approved">₦25.38M</div>
-                <svg width="52" height="22" viewBox="0 0 52 22"><path d="M2 15 L14 14 L26 11 L38 9 L50 6" fill="none" stroke="#0E6B74" stroke-width="1.8" stroke-linecap="round"/></svg>
+                <svg width="52" height="22" viewBox="0 0 52 22"><path class="spark-draw" pathLength="1" d="M2 15 L14 14 L26 11 L38 9 L50 6" fill="none" stroke="#0E6B74" stroke-width="1.8" stroke-linecap="round"/></svg>
               </div>
               <div class="kpi-foot">3-way PO &amp; GRN matched</div>
             </div>
 
-            <div class="kpi-card">
+            <div class="kpi-card hm-stagger-4">
               <div class="kpi-head">
                 <span class="kpi-label">OCR Accuracy</span>
                 <span class="kpi-delta up">99.6%</span>
               </div>
               <div class="kpi-num-row">
                 <div class="kpi-num" id="ov-packet-count">11.8s</div>
-                <svg width="52" height="22" viewBox="0 0 52 22"><path d="M2 12 L14 11 L26 11 L38 9 L50 8" fill="none" stroke="#111214" stroke-width="1.8" stroke-linecap="round"/></svg>
+                <svg width="52" height="22" viewBox="0 0 52 22"><path class="spark-draw" pathLength="1" d="M2 12 L14 11 L26 11 L38 9 L50 8" fill="none" stroke="#111214" stroke-width="1.8" stroke-linecap="round"/></svg>
               </div>
               <div class="kpi-foot">Avg 3-way match latency</div>
             </div>
@@ -725,7 +725,7 @@
           <!-- Analytics Row -->
           <div class="analytics-grid">
             <!-- Hybrid Bar + Spline Area Chart -->
-            <div class="surface-card">
+            <div class="surface-card hm-stagger-5">
               <div class="card-header">
                 <div>
                   <div class="card-title">Prevented Overbilling Trend</div>
@@ -752,28 +752,23 @@
                     <text x="0" y="159">₦10M</text><line x1="42" y1="155" x2="628" y2="155" stroke="#F1F0EB"/>
                   </g>
                   <!-- Subtle Background Volume Bars -->
-                  <g fill="#F1F0EA">
-                    <rect x="64" y="128" width="28" height="44" rx="4"/>
-                    <rect x="154" y="110" width="28" height="62" rx="4"/>
-                    <rect x="244" y="118" width="28" height="54" rx="4"/>
-                    <rect x="334" y="84" width="28" height="88" rx="4"/>
-                    <rect x="424" y="64" width="28" height="108" rx="4"/>
-                    <rect x="514" y="44" width="28" height="128" rx="4"/>
-                    <rect x="592" y="26" width="28" height="146" rx="4" fill="#E9F4F5"/>
+                  <g>
+                    <rect class="chart-bar-grow" x="64" y="128" width="28" height="44" rx="4" fill="#F1F0EA"/>
+                    <rect class="chart-bar-grow" x="154" y="110" width="28" height="62" rx="4" fill="#F1F0EA"/>
+                    <rect class="chart-bar-grow" x="244" y="118" width="28" height="54" rx="4" fill="#F1F0EA"/>
+                    <rect class="chart-bar-grow" x="334" y="84" width="28" height="88" rx="4" fill="#F1F0EA"/>
+                    <rect class="chart-bar-grow" x="424" y="64" width="28" height="108" rx="4" fill="#F1F0EA"/>
+                    <rect class="chart-bar-grow" x="514" y="44" width="28" height="128" rx="4" fill="#F1F0EA"/>
+                    <rect class="chart-bar-grow" x="592" y="26" width="28" height="146" rx="4" fill="#E9F4F5"/>
                   </g>
                   <!-- Area + Crisp Deep Teal Spline -->
-                  <path d="M78 128 L168 110 L258 118 L348 84 L438 64 L528 44 L606 26 L606 172 L78 172 Z" fill="url(#ovGrad)"/>
-                  <path d="M78 128 L168 110 L258 118 L348 84 L438 64 L528 44 L606 26" fill="none" stroke="#0E6B74" stroke-width="2.2"/>
-                  <circle cx="78" cy="128" r="3.5" fill="#0E6B74"/>
-                  <circle cx="168" cy="110" r="3.5" fill="#0E6B74"/>
-                  <circle cx="258" cy="118" r="3.5" fill="#0E6B74"/>
-                  <circle cx="348" cy="84" r="3.5" fill="#0E6B74"/>
-                  <circle cx="438" cy="64" r="3.5" fill="#0E6B74"/>
-                  <circle cx="528" cy="44" r="3.5" fill="#0E6B74"/>
-                  <circle cx="606" cy="26" r="5" fill="#111214" stroke="#FFFFFF" stroke-width="2"/>
-                  <!-- Callout Badge on Peak -->
-                  <rect x="518" y="4" width="84" height="22" rx="4" fill="#111214"/>
-                  <text x="560" y="18" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#FFFFFF">₦36.5M</text>
+                  <path class="chart-area-fade" d="M78 128 L168 110 L258 118 L348 84 L438 64 L528 44 L606 26 L606 172 L78 172 Z" fill="url(#ovGrad)"/>
+                  <path class="chart-spline-draw" pathLength="1" d="M78 128 L168 110 L258 118 L348 84 L438 64 L528 44 L606 26" fill="none" stroke="#0E6B74" stroke-width="2.2" stroke-linecap="round"/>
+                  <g class="chart-node-pop">
+                    <circle cx="606" cy="26" r="5" fill="#111214" stroke="#FFFFFF" stroke-width="2"/>
+                    <rect x="518" y="4" width="84" height="22" rx="4" fill="#111214"/>
+                    <text x="560" y="18" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#FFFFFF">₦36.5M</text>
+                  </g>
                   <!-- X-Axis -->
                   <g font-family="JetBrains Mono, monospace" font-size="10" fill="#71717A" text-anchor="middle">
                     <text x="78" y="194">JUN</text><text x="168" y="194">JUL</text><text x="258" y="194">AUG</text>
@@ -784,7 +779,7 @@
             </div>
 
             <!-- Variance Breakdown Card -->
-            <div class="surface-card">
+            <div class="surface-card hm-stagger-6">
               <div class="card-header">
                 <div>
                   <div class="card-title">Discrepancy Breakdown</div>
@@ -795,7 +790,7 @@
               <div class="breakdown-body">
                 <!-- Single Stacked Summary Bar -->
                 <div>
-                  <div class="stacked-bar">
+                  <div class="stacked-bar seg-grow">
                     <div style="width: 62%; background: var(--brand);"></div>
                     <div style="width: 26%; background: var(--charcoal);"></div>
                     <div style="width: 9%; background: var(--rose);"></div>
