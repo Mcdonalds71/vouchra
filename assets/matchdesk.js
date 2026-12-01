@@ -1,36 +1,31 @@
 /* ==========================================================================
-   VOUCHRA FULL-STACK AUDIT DESK CONTROLLER
-   Multi-view SaaS workspace powered by VouchraBackend (Supabase + /api/analyze)
+   VOUCHRA EDITORIAL WORKSPACE CONTROLLER
+   Split-screen Document OCR Preview + 3-Way Reconciliation Ledger
+   Powered by VouchraBackend (Supabase Auth/Postgres/Storage + /api/analyze)
    ========================================================================== */
 
 let allPackets = [];
 let allDebitNotes = [];
 let activePacketId = null;
-let currentFilter = 'all';
-let searchQuery = '';
 
 const naira = (n) => `₦${Number(n || 0).toLocaleString()}`;
 
 document.addEventListener('DOMContentLoaded', async () => {
   await initWorkspace();
   bindNavigation();
-  bindFiltersAndSearch();
   bindUploadControls();
   bindActions();
 });
 
 async function initWorkspace() {
   const user = await window.VouchraBackend.getCurrentUser();
-  const userEl = document.getElementById('sidebar-user-name');
   const compEl = document.getElementById('sidebar-company-name');
+  const initEl = document.getElementById('user-initials');
   const dbBadge = document.getElementById('db-mode-badge');
 
   if (user) {
-    if (userEl) userEl.textContent = user.name;
     if (compEl) compEl.textContent = user.company;
-  } else {
-    if (userEl) userEl.textContent = 'Guest Reviewer';
-    if (compEl) compEl.textContent = 'Demo Workspace';
+    if (initEl) initEl.textContent = (user.company || 'VC').slice(0, 2).toUpperCase();
   }
 
   if (dbBadge) {
@@ -50,123 +45,117 @@ async function refreshData() {
     activePacketId = allPackets[0].id;
   }
 
-  renderKpis();
-  renderQueue();
-  renderInspector();
+  document.getElementById('nav-count-packets').textContent = String(allPackets.length);
+  document.getElementById('nav-count-debits').textContent = String(allDebitNotes.length);
+
+  const totalLeak = allPackets.reduce((s, p) => s + Number(p.leakage_prevented || 0), 0);
+  const leakEl = document.getElementById('kpi-total-leakage');
+  if (leakEl) leakEl.textContent = `${naira(totalLeak)} blocked`;
+
+  renderPacketPills();
+  renderReconciliationSplit();
   renderDebitNotes();
   renderVendors();
 }
 
-function renderKpis() {
-  const totalInv = allPackets.reduce((s, p) => s + Number(p.total_invoiced || 0), 0);
-  const totalLeak = allPackets.reduce((s, p) => s + Number(p.leakage_prevented || 0), 0);
-  const avgConf = allPackets.length
-    ? (allPackets.reduce((s, p) => s + Number(p.ai_confidence || 99.4), 0) / allPackets.length).toFixed(1)
-    : '99.5';
-
-  const fmtCompact = (v) => v >= 1000000 ? `₦${(v / 1000000).toFixed(2)}M` : naira(v);
-
-  document.getElementById('kpi-total-invoiced').textContent = fmtCompact(totalInv);
-  document.getElementById('kpi-total-leakage').textContent = fmtCompact(totalLeak);
-  document.getElementById('kpi-packet-count').textContent = String(allPackets.length);
-  document.getElementById('kpi-confidence').textContent = `${avgConf}%`;
-  document.getElementById('nav-count-packets').textContent = String(allPackets.length);
-  document.getElementById('nav-count-debits').textContent = String(allDebitNotes.length);
-}
-
-function renderQueue() {
-  const container = document.getElementById('packet-queue-list');
-  const countLabel = document.getElementById('queue-count-label');
+function renderPacketPills() {
+  const container = document.getElementById('packet-pills');
   if (!container) return;
 
-  const filtered = allPackets.filter(p => {
-    const matchesStatus = currentFilter === 'all' || p.status === currentFilter;
-    const q = searchQuery.toLowerCase();
-    const matchesSearch = !q ||
-      (p.vendor || '').toLowerCase().includes(q) ||
-      (p.packet_code || '').toLowerCase().includes(q) ||
-      (p.invoice_no || '').toLowerCase().includes(q);
-    return matchesStatus && matchesSearch;
-  });
-
-  if (countLabel) countLabel.textContent = `${filtered.length} PACKET${filtered.length === 1 ? '' : 'S'}`;
-
-  if (!filtered.length) {
-    container.innerHTML = `<div style="padding: 28px; text-align: center; color: var(--ink-muted); font-size: 13px;">No packets match this filter.</div>`;
-    return;
-  }
-
-  container.innerHTML = filtered.map(p => `
-    <div class="queue-item ${p.id === activePacketId ? 'active' : ''}" data-id="${p.id}">
-      <div style="display: flex; justify-content: space-between; align-items: center;">
-        <span class="mono" style="font-size: 11px; font-weight: 700;">${p.packet_code}</span>
-        <span class="status-tag ${p.status}">${p.status}</span>
-      </div>
-      <div style="font-size: 13.5px; font-weight: 700; color: var(--ink);">${p.vendor}</div>
-      <div style="display: flex; justify-content: space-between; font-size: 11.5px; color: var(--ink-muted);">
-        <span>${p.invoice_no}</span>
-        <span class="mono" style="font-weight: 700; color: ${p.leakage_prevented > 0 ? 'var(--rose)' : 'var(--emerald)'};">
-          ${p.leakage_prevented > 0 ? '-' + naira(p.leakage_prevented) : 'CLEAN'}
-        </span>
-      </div>
-    </div>
+  container.innerHTML = allPackets.map(p => `
+    <button class="pkt-pill ${p.id === activePacketId ? 'active' : ''}" data-id="${p.id}">
+      <span class="pkt-dot ${p.status}"></span>
+      <span class="mono">${p.packet_code}</span>
+      <span style="color: var(--ink-muted);">${p.vendor.split(' ').slice(0, 2).join(' ')}</span>
+    </button>
   `).join('');
 
-  container.querySelectorAll('.queue-item').forEach(el => {
-    el.addEventListener('click', () => {
-      activePacketId = el.dataset.id;
-      renderQueue();
-      renderInspector();
+  container.querySelectorAll('.pkt-pill').forEach(btn => {
+    btn.addEventListener('click', () => {
+      activePacketId = btn.dataset.id;
+      renderPacketPills();
+      renderReconciliationSplit();
     });
   });
 }
 
-function renderInspector() {
+function renderReconciliationSplit() {
   const pkt = allPackets.find(p => p.id === activePacketId) || allPackets[0];
   if (!pkt) return;
 
-  document.getElementById('ins-code').textContent = `${pkt.packet_code} · PO: ${pkt.po_no || 'PO-2026'}`;
-  document.getElementById('ins-vendor').textContent = pkt.vendor;
-  document.getElementById('ins-meta').textContent = `${pkt.buyer} · INV: ${pkt.invoice_no} · GRN: ${pkt.waybill_no}`;
-
-  const statusEl = document.getElementById('ins-status');
-  statusEl.textContent = pkt.status.toUpperCase();
-  statusEl.className = `status-tag ${pkt.status}`;
-
-  document.getElementById('ins-invoiced').textContent = naira(pkt.total_invoiced);
-  document.getElementById('ins-leakage').textContent = naira(pkt.leakage_prevented);
-  document.getElementById('ins-approved').textContent = naira(pkt.total_approved);
-  document.getElementById('ins-audit-note').textContent = `AI Confidence: ${pkt.ai_confidence || 99.4}% · Deterministic 3-Way Match`;
-
-  const tbody = document.getElementById('ins-items-tbody');
   const items = Array.isArray(pkt.items) ? pkt.items : [];
-  tbody.innerHTML = items.map(it => `
-    <tr>
-      <td style="font-weight: 700;">${it.description}</td>
-      <td class="mono">${it.poQty ?? '-'}</td>
-      <td class="mono">${it.grnQty ?? '-'}</td>
-      <td class="mono">${it.invQty ?? '-'}</td>
-      <td style="font-size: 12px; font-weight: 600; color: ${Number(it.leakage) > 0 ? 'var(--rose)' : 'var(--emerald)'};">${it.variance}</td>
-      <td class="mono" style="text-align: right; font-weight: 800; color: ${Number(it.leakage) > 0 ? 'var(--rose)' : 'var(--ink-muted)'};">${naira(it.leakage)}</td>
+
+  // Left Stone Document Viewer (Paper Waybill with OCR Boxes)
+  document.getElementById('doc-vendor').textContent = pkt.vendor;
+  document.getElementById('doc-buyer').textContent = pkt.buyer;
+  document.getElementById('doc-inv-code').textContent = pkt.invoice_no;
+  document.getElementById('doc-grn-code').textContent = pkt.waybill_no;
+  document.getElementById('doc-total-billed').textContent = naira(pkt.total_invoiced);
+
+  document.getElementById('doc-items-tbody').innerHTML = items.map(it => {
+    const lineTotal = (Number(it.invQty || 0) * Number(it.invPrice || 0)) || pkt.total_invoiced;
+    return `
+      <tr>
+        <td>${it.description}</td>
+        <td class="mono ocr-box">${it.poQty ?? '-'}</td>
+        <td class="mono ocr-box">${naira(it.invPrice || it.poPrice || 0)}</td>
+        <td class="mono" style="text-align: right;">${naira(lineTotal)}</td>
+      </tr>
+    `;
+  }).join('');
+
+  // Right White Financial Reconciliation Sheet
+  document.getElementById('ins-title').textContent = `Reconciliation · ${pkt.packet_code}`;
+  document.getElementById('ins-subtitle').textContent = `${pkt.vendor} · ${pkt.po_no || 'PO-2026'} · ${pkt.buyer}`;
+  document.getElementById('ins-approved-summary').innerHTML =
+    `Approved net payout: <strong class="mono" style="color: var(--ink);">${naira(pkt.total_approved)}</strong>`;
+  document.getElementById('ins-status-label').textContent = `STATUS: ${pkt.status.toUpperCase()}`;
+
+  const totalPoQty = items.reduce((s, i) => s + Number(i.poQty || 0), 0);
+  const totalGrnQty = items.reduce((s, i) => s + Number(i.grnQty || 0), 0);
+
+  document.getElementById('ins-items-tbody').innerHTML = items.map(it => {
+    const lineTotal = (Number(it.invQty || 0) * Number(it.invPrice || 0)) || pkt.total_invoiced;
+    const hasVar = Number(it.leakage || 0) > 0;
+    return `
+      <tr>
+        <td>
+          <div style="font-weight: 500;">${it.description}</div>
+          <div style="font-size: 11.5px; color: var(--ink-muted); margin-top: 2px;">${it.variance}</div>
+        </td>
+        <td class="mono">${it.poQty ?? '-'}</td>
+        <td class="mono" style="color: ${hasVar ? 'var(--rose)' : 'var(--ink)'};">${it.grnQty ?? '-'}</td>
+        <td class="mono" style="text-align: right;">${naira(lineTotal)}</td>
+        <td class="mono" style="text-align: right; color: ${hasVar ? 'var(--rose)' : 'var(--ink-muted)'};">
+          ${hasVar ? '-' + naira(it.leakage) : '₦0'}
+        </td>
+      </tr>
+    `;
+  }).join('') + `
+    <tr class="total-row">
+      <td>Total</td>
+      <td class="mono">${totalPoQty}</td>
+      <td class="mono">${totalGrnQty}</td>
+      <td class="mono" style="text-align: right;">${naira(pkt.total_invoiced)}</td>
+      <td class="mono" style="text-align: right; color: ${pkt.leakage_prevented > 0 ? 'var(--rose)' : 'var(--emerald)'};">
+        ${pkt.leakage_prevented > 0 ? '-' + naira(pkt.leakage_prevented) : '₦0'}
+      </td>
     </tr>
-  `).join('');
+  `;
 
   const debitBtn = document.getElementById('btn-issue-debit-note');
   if (pkt.status === 'resolved') {
-    debitBtn.textContent = '✓ Debit Note Issued';
+    debitBtn.textContent = 'Debit Note Issued ✓';
     debitBtn.disabled = true;
-    debitBtn.style.background = 'var(--emerald)';
-    debitBtn.style.borderColor = 'var(--emerald)';
+    debitBtn.style.opacity = '0.6';
   } else if (pkt.leakage_prevented <= 0) {
-    debitBtn.textContent = '✓ Cleared for Payout';
+    debitBtn.textContent = 'Cleared for Payout ✓';
     debitBtn.disabled = true;
-    debitBtn.style.background = 'var(--obsidian)';
-    debitBtn.style.borderColor = 'var(--obsidian)';
+    debitBtn.style.opacity = '0.6';
   } else {
-    debitBtn.textContent = `Issue Debit Note (-${naira(pkt.leakage_prevented)}) →`;
+    debitBtn.textContent = 'Issue Debit Note';
     debitBtn.disabled = false;
-    debitBtn.style.background = 'var(--brand)';
-    debitBtn.style.borderColor = 'var(--brand)';
+    debitBtn.style.opacity = '1';
   }
 }
 
@@ -179,11 +168,11 @@ function renderDebitNotes() {
   }
   tbody.innerHTML = allDebitNotes.map(dn => `
     <tr>
-      <td class="mono" style="font-weight: 700; color: var(--brand-dark);">${dn.debit_note_code}</td>
-      <td style="font-weight: 700;">${dn.vendor}</td>
+      <td class="mono" style="font-weight: 600; color: var(--brand);">${dn.debit_note_code}</td>
+      <td style="font-weight: 500;">${dn.vendor}</td>
       <td style="color: var(--ink-secondary);">${dn.reason}</td>
-      <td><span class="status-tag resolved">${dn.status}</span></td>
-      <td class="mono" style="text-align: right; font-weight: 800; color: var(--rose);">-${naira(dn.amount)}</td>
+      <td class="mono" style="font-size: 11.5px; color: var(--emerald); text-transform: uppercase;">${dn.status}</td>
+      <td class="mono" style="text-align: right; font-weight: 600; color: var(--rose);">-${naira(dn.amount)}</td>
     </tr>
   `).join('');
 }
@@ -202,14 +191,13 @@ function renderVendors() {
 
   tbody.innerHTML = Array.from(map.values()).map(v => {
     const pct = v.billed > 0 ? ((v.blocked / v.billed) * 100).toFixed(1) : '0.0';
-    const cls = Number(pct) > 5 ? 'flagged' : (Number(pct) > 0 ? 'cleared' : 'resolved');
     return `
       <tr>
-        <td style="font-weight: 700;">${v.vendor}</td>
+        <td style="font-weight: 500;">${v.vendor}</td>
         <td class="mono">${v.count}</td>
-        <td class="mono">${naira(v.billed)}</td>
-        <td class="mono" style="font-weight: 800; color: ${v.blocked > 0 ? 'var(--rose)' : 'var(--emerald)'};">${naira(v.blocked)}</td>
-        <td><span class="status-tag ${cls}">${pct}% VARIANCE</span></td>
+        <td class="mono" style="text-align: right;">${naira(v.billed)}</td>
+        <td class="mono" style="text-align: right; color: ${v.blocked > 0 ? 'var(--rose)' : 'var(--ink-muted)'};">${naira(v.blocked)}</td>
+        <td class="mono" style="text-align: right; color: ${Number(pct) > 0 ? 'var(--rose)' : 'var(--emerald)'};">${pct}%</td>
       </tr>
     `;
   }).join('');
@@ -217,64 +205,32 @@ function renderVendors() {
 
 function switchView(viewName) {
   document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
-  document.querySelectorAll('.sidebar-link[data-view]').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('[data-view]').forEach(b => b.classList.remove('active'));
 
-  const target = document.getElementById(`view-${viewName}`);
-  const btn = document.querySelector(`.sidebar-link[data-view="${viewName}"]`);
-  if (target) target.classList.add('active');
-  if (btn) btn.classList.add('active');
-
-  const titles = {
-    queue: '3-Way Audit Queue',
-    upload: 'Upload & Live AI Document Scan',
-    debits: 'Debit Notes Ledger',
-    vendors: 'Vendor Overbilling Risk'
-  };
-  document.getElementById('topbar-view-title').textContent = titles[viewName] || 'Audit Workspace';
-  document.getElementById('app-sidebar').classList.remove('open');
+  document.getElementById(`view-${viewName}`)?.classList.add('active');
+  document.querySelectorAll(`[data-view="${viewName}"]`).forEach(b => b.classList.add('active'));
 }
 
 function bindNavigation() {
-  document.querySelectorAll('.sidebar-link[data-view]').forEach(btn => {
+  document.querySelectorAll('[data-view]').forEach(btn => {
     btn.addEventListener('click', () => switchView(btn.dataset.view));
   });
   document.getElementById('btn-quick-upload')?.addEventListener('click', () => switchView('upload'));
-  document.getElementById('btn-toggle-sidebar')?.addEventListener('click', () => {
-    document.getElementById('app-sidebar').classList.toggle('open');
-  });
   document.getElementById('btn-signout')?.addEventListener('click', async () => {
     await window.VouchraBackend.signOut();
     window.location.href = 'index.html';
   });
 }
 
-function bindFiltersAndSearch() {
-  document.querySelectorAll('.filter-chip').forEach(chip => {
-    chip.addEventListener('click', () => {
-      document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
-      chip.classList.add('active');
-      currentFilter = chip.dataset.filter;
-      renderQueue();
-    });
-  });
-
-  document.getElementById('search-packets')?.addEventListener('input', (e) => {
-    searchQuery = e.target.value.trim();
-    renderQueue();
-  });
-}
-
 function bindUploadControls() {
   const dropzone = document.getElementById('upload-dropzone');
   const fileInput = document.getElementById('file-doc-input');
-  const browseBtn = document.getElementById('btn-browse-file');
-  const sampleBtn = document.getElementById('btn-run-sample');
 
-  browseBtn?.addEventListener('click', () => fileInput.click());
+  document.getElementById('btn-browse-file')?.addEventListener('click', () => fileInput.click());
   fileInput?.addEventListener('change', () => {
     if (fileInput.files.length > 0) runAiUpload(fileInput.files[0]);
   });
-  sampleBtn?.addEventListener('click', () => runAiUpload(null));
+  document.getElementById('btn-run-sample')?.addEventListener('click', () => runAiUpload(null));
 
   ['dragenter', 'dragover'].forEach(ev => {
     dropzone?.addEventListener(ev, (e) => { e.preventDefault(); dropzone.classList.add('drag-over'); });
@@ -296,7 +252,7 @@ async function runAiUpload(file) {
 
   box.style.display = 'flex';
   fill.style.width = '25%';
-  label.textContent = '1/3: SENDING DOCUMENT TO VISION AI ENGINE...';
+  label.textContent = '1/3: SENDING TO VISION AI...';
   pct.textContent = '25%';
 
   const vendorHint = document.getElementById('input-vendor-hint')?.value.trim() || '';
@@ -304,14 +260,14 @@ async function runAiUpload(file) {
 
   setTimeout(() => {
     fill.style.width = '68%';
-    label.textContent = '2/3: EXTRACTING LINE ITEMS & MATCHING PO RATES...';
+    label.textContent = '2/3: EXTRACTING QUANTITIES & PO RATES...';
     pct.textContent = '68%';
-  }, 500);
+  }, 450);
 
   const { packet } = await window.VouchraBackend.analyzeAndCreatePacket({ file, vendorHint, poRef });
 
   fill.style.width = '100%';
-  label.textContent = `3/3: SAVED PACKET ${packet.packet_code} TO DATABASE.`;
+  label.textContent = `3/3: SAVED ${packet.packet_code} TO WORKSPACE.`;
   pct.textContent = '100%';
 
   setTimeout(async () => {
@@ -320,7 +276,7 @@ async function runAiUpload(file) {
     activePacketId = packet.id;
     await refreshData();
     switchView('queue');
-  }, 700);
+  }, 650);
 }
 
 function bindActions() {
@@ -331,13 +287,11 @@ function bindActions() {
     await refreshData();
   });
 
-  document.getElementById('btn-print-packet')?.addEventListener('click', () => {
-    window.print();
-  });
+  document.getElementById('btn-print-packet')?.addEventListener('click', () => window.print());
 
   document.getElementById('btn-export-csv')?.addEventListener('click', () => {
     const rows = [
-      ['Debit Note', 'Vendor', 'Reason', 'Status', 'Amount (NGN)'],
+      ['Debit Note', 'Supplier', 'Reason', 'Status', 'Amount (NGN)'],
       ...allDebitNotes.map(d => [d.debit_note_code, d.vendor, d.reason, d.status, d.amount])
     ];
     const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
