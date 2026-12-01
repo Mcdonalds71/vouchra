@@ -6,7 +6,7 @@
    Zero neon glows, zero floating corner widgets, zero generic AI SaaS tropes.
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500;1,6..72,600&display=swap');
 
 :root {
   /* Editorial Surfaces */
@@ -310,13 +310,13 @@ h1, h2, h3, h4 {
    ========================================================================== */
 .hero-editorial {
   background: var(--stone);
-  padding: 84px 0 0;
+  padding: 40px 0 0;
   border-bottom: 1px solid var(--border);
 }
 
 .hero-header-stack {
-  max-width: 780px;
-  margin: 0 auto 56px;
+  max-width: 740px;
+  margin: 0 auto 30px;
   text-align: center;
   display: flex;
   flex-direction: column;
@@ -326,34 +326,35 @@ h1, h2, h3, h4 {
 .hero-kicker {
   font-family: var(--font-mono);
   font-size: 11px;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--brand);
-  margin-bottom: 20px;
+  margin-bottom: 12px;
 }
 
 .hero-display {
   font-family: var(--font-serif);
-  font-size: clamp(46px, 6.2vw, 80px);
-  font-weight: 400;
-  line-height: 1.02;
+  font-size: clamp(40px, 4.9vw, 64px);
+  font-weight: 600;
+  line-height: 1.04;
   letter-spacing: -0.03em;
   color: var(--ink);
-  margin-bottom: 22px;
+  margin-bottom: 14px;
 }
 
 .hero-display em {
   font-style: italic;
+  font-weight: 600;
   color: var(--brand);
 }
 
 .hero-lead {
-  font-size: 17.5px;
+  font-size: 16px;
   color: var(--ink-secondary);
-  line-height: 1.6;
-  max-width: 580px;
-  margin-bottom: 32px;
+  line-height: 1.52;
+  max-width: 520px;
+  margin-bottom: 22px;
 }
 
 .hero-cta-row {
