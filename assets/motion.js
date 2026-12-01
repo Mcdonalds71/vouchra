@@ -14,6 +14,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initHeroSpecimenSwitcher();
   initScrollReveals();
   initHeroMetricsCountUp();
+  initHeroMicroLoop();
 });
 
 /* 1. Scroll Progress Hairline */
@@ -378,4 +379,31 @@ function initHeroMetricsCountUp() {
 
     requestAnimationFrame(tick);
   });
+}
+
+/* 8. Hero Mockup Continuous Micro-Interaction Loop */
+function initHeroMicroLoop() {
+  const toast = document.getElementById('hero-micro-toast');
+  const dot = document.getElementById('micro-toast-dot');
+  const text = document.getElementById('micro-toast-text');
+  if (!toast || !dot || !text) return;
+
+  const events = [
+    { cls: '', msg: 'VCH-8821 OCR complete · 92/100 bags verified (99.8%)' },
+    { cls: 'warn', msg: 'Discrepancy held · -₦886,000 overbilling blocked' },
+    { cls: 'ok', msg: 'Debit Note DN-8821 issued · Synced to FoodCo ERP' },
+    { cls: 'warn', msg: 'VCH-7104 Dangote Sugar · -20 bags short (-₦1.56M)' }
+  ];
+
+  let idx = 0;
+  setInterval(() => {
+    toast.classList.add('fading');
+    setTimeout(() => {
+      idx = (idx + 1) % events.length;
+      const ev = events[idx];
+      dot.className = `micro-toast-dot ${ev.cls}`.trim();
+      text.textContent = ev.msg;
+      toast.classList.remove('fading');
+    }, 360);
+  }, 3400);
 }

@@ -5,19 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Vouchra — Enterprise Audit Workspace</title>
   <link rel="icon" type="image/svg+xml" href="assets/img/logo-mark.svg?v=2">
-  <link rel="stylesheet" href="assets/vouchra.css?v=5">
+  <link rel="stylesheet" href="assets/vouchra.css?v=6">
   <style>
-    body { background: #FAF9F6; }
+    :root {
+      --dash-gap: 20px;
+      --dash-pad: 20px;
+      --dash-radius: 10px;
+    }
+
+    body { background: #F7F6F2; }
 
     .pro-shell {
       display: grid;
-      grid-template-columns: 248px 1fr;
+      grid-template-columns: 244px 1fr;
       min-height: 100vh;
     }
 
-    /* Warm-Stone Luxury Fintech Sidebar (Mercury / Ramp style) */
+    /* Warm-Stone Editorial Sidebar */
     .pro-sidebar {
-      background: #F4F3EE;
+      background: #F1F0EA;
       border-right: 1px solid var(--border);
       display: flex;
       flex-direction: column;
@@ -29,9 +35,6 @@
     }
 
     .sb-brand {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
       padding: 2px 10px 16px;
     }
 
@@ -40,11 +43,11 @@
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 10px 12px;
-      margin-bottom: 18px;
+      margin-bottom: 20px;
       display: flex;
       align-items: center;
       gap: 10px;
-      box-shadow: 0 1px 2px rgba(17, 18, 20, 0.03);
+      box-shadow: 0 1px 2px rgba(17, 18, 20, 0.04);
     }
 
     .sb-ws-avatar {
@@ -73,11 +76,7 @@
       margin-bottom: 6px;
     }
 
-    .sb-nav {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
+    .sb-nav { display: flex; flex-direction: column; gap: 3px; }
 
     .sb-link {
       display: flex;
@@ -85,7 +84,7 @@
       justify-content: space-between;
       padding: 9px 10px;
       border-radius: 7px;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 500;
       color: var(--ink-secondary);
       background: transparent;
@@ -96,25 +95,15 @@
       transition: all 0.14s ease;
     }
 
-    .sb-link-left {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .sb-link:hover {
-      background: rgba(17, 18, 20, 0.04);
-      color: var(--ink);
-    }
-
+    .sb-link-left { display: inline-flex; align-items: center; gap: 10px; }
+    .sb-link:hover { background: rgba(17, 18, 20, 0.04); color: var(--ink); }
     .sb-link.active {
       background: #FFFFFF;
       color: var(--ink);
       font-weight: 600;
       border-color: var(--border);
-      box-shadow: 0 1px 3px rgba(17, 18, 20, 0.05);
+      box-shadow: 0 1px 3px rgba(17, 18, 20, 0.06);
     }
-
     .sb-link.active svg { color: var(--brand); }
 
     .sb-badge {
@@ -131,7 +120,7 @@
       padding-top: 14px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
     }
 
     .db-live-pill {
@@ -144,6 +133,7 @@
       color: var(--emerald);
       padding: 6px 10px;
       background: var(--emerald-soft);
+      border: 1px solid rgba(4, 120, 87, 0.15);
       border-radius: 6px;
     }
 
@@ -155,16 +145,12 @@
       background: var(--emerald);
     }
 
-    /* Main Content Column */
-    .pro-main {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-    }
+    /* Main Workspace */
+    .pro-main { display: flex; flex-direction: column; min-width: 0; }
 
     .pro-topbar {
       height: 62px;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
       padding: 0 28px;
@@ -181,11 +167,11 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      background: #F6F5F1;
+      background: #F4F3EE;
       border: 1px solid var(--border);
       border-radius: 6px;
-      padding: 6px 12px;
-      width: 260px;
+      padding: 7px 12px;
+      width: 264px;
     }
 
     .search-box input {
@@ -202,77 +188,129 @@
     .view-section.active { display: block; }
 
     .pro-pad {
-      padding: 28px 32px 48px;
-      max-width: 1340px;
+      padding: 24px 28px 40px;
+      max-width: 1360px;
       width: 100%;
       display: flex;
       flex-direction: column;
-      gap: 24px;
+      gap: var(--dash-gap);
     }
 
-    /* KPI Row */
+    /* ========================================================================
+       STRICT ONE-LINE PIXEL-UNIFORM METRICS CARDS
+       ======================================================================== */
     .kpi-row {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--dash-gap);
     }
 
     .kpi-card {
       background: #FFFFFF;
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 20px 22px;
+      border-radius: var(--dash-radius);
+      padding: var(--dash-pad);
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      box-shadow: 0 1px 2px rgba(17, 18, 20, 0.03);
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 1px 2px rgba(17, 18, 20, 0.04);
+      min-width: 0;
+      position: relative;
+      overflow: hidden;
     }
+
+    .kpi-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: transparent;
+    }
+
+    .kpi-card.accent-teal::before { background: var(--brand); }
+    .kpi-card.accent-rose::before { background: var(--rose); }
 
     .kpi-head {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      font-size: 12.5px;
+      justify-content: space-between;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .kpi-label {
+      font-size: 12px;
       font-weight: 500;
       color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .kpi-delta {
       font-family: var(--font-mono);
       font-size: 10.5px;
       font-weight: 600;
-      padding: 2px 6px;
+      padding: 2px 7px;
       border-radius: 4px;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .kpi-delta.up { background: var(--emerald-soft); color: var(--emerald); }
     .kpi-delta.warn { background: var(--rose-soft); color: var(--rose); }
+    .kpi-delta.teal { background: var(--brand-soft); color: var(--brand); }
+
+    .kpi-num-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+    }
 
     .kpi-num {
       font-family: var(--font-mono);
-      font-size: 26px;
+      font-size: 25px;
       font-weight: 600;
       letter-spacing: -0.03em;
       color: var(--ink);
+      line-height: 1.1;
+      white-space: nowrap;
     }
 
-    /* Analytics Grid */
+    .kpi-foot {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      padding-top: 10px;
+      border-top: 1px solid #F1F0EB;
+    }
+
+    /* ========================================================================
+       ANALYTICS GRID (EQUAL HEIGHT, UNIFORM PADDING)
+       ======================================================================== */
     .analytics-grid {
       display: grid;
-      grid-template-columns: 1.55fr 1fr;
-      gap: 20px;
+      grid-template-columns: 1.5fr 1fr;
+      gap: var(--dash-gap);
+      align-items: stretch;
     }
 
     .surface-card {
       background: #FFFFFF;
       border: 1px solid var(--border);
-      border-radius: 10px;
-      box-shadow: 0 1px 2px rgba(17, 18, 20, 0.03);
+      border-radius: var(--dash-radius);
+      box-shadow: 0 1px 2px rgba(17, 18, 20, 0.04);
       overflow: hidden;
+      display: flex;
+      flex-direction: column;
     }
 
     .card-header {
-      padding: 18px 22px;
+      padding: 16px var(--dash-pad);
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
@@ -280,31 +318,109 @@
       gap: 12px;
     }
 
-    .card-title { font-size: 14.5px; font-weight: 600; color: var(--ink); }
-    .card-sub { font-size: 12px; color: var(--ink-muted); margin-top: 2px; }
+    .card-title { font-size: 14px; font-weight: 600; color: var(--ink); }
+    .card-sub { font-size: 11.5px; color: var(--ink-muted); margin-top: 2px; }
 
-    /* Progress Breakdown Bars */
-    .breakdown-list {
-      padding: 20px 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
+    .seg-tabs {
+      display: inline-flex;
+      background: #F4F3EE;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2px;
     }
 
-    .bk-row-top {
+    .seg-tab {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 4px;
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      cursor: pointer;
+    }
+
+    .seg-tab.active {
+      background: #FFFFFF;
+      color: var(--ink);
+      box-shadow: 0 1px 2px rgba(17, 18, 20, 0.06);
+    }
+
+    /* Segmented Variance Bar + Aligned Rows */
+    .breakdown-body {
+      padding: var(--dash-pad);
       display: flex;
+      flex-direction: column;
       justify-content: space-between;
-      font-size: 13px;
-      margin-bottom: 6px;
+      gap: 18px;
+      flex: 1;
+    }
+
+    .stacked-bar {
+      display: flex;
+      height: 10px;
+      border-radius: 99px;
+      overflow: hidden;
+      gap: 2px;
+      background: #F4F3EE;
+    }
+
+    .breakdown-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .bk-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12.5px;
+    }
+
+    .bk-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .bk-swatch {
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    .bk-name {
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .bk-val {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .bk-pct {
+      color: var(--ink-muted);
+      font-weight: 500;
+      margin-left: 6px;
     }
 
     .bk-track {
-      height: 7px;
+      height: 6px;
       background: #F1F0EB;
       border-radius: 99px;
       overflow: hidden;
     }
-
     .bk-fill { height: 100%; border-radius: 99px; }
 
     /* Tables */
@@ -312,40 +428,38 @@
     table.pro-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 13.5px;
+      font-size: 13px;
     }
 
     table.pro-table th {
       text-align: left;
-      padding: 11px 18px;
+      padding: 11px var(--dash-pad);
       background: #FAF9F6;
       border-bottom: 1px solid var(--border);
-      font-size: 11.5px;
-      font-weight: 500;
+      font-size: 11px;
+      font-weight: 600;
       color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
     }
 
     table.pro-table td {
-      padding: 14px 18px;
+      padding: 13px var(--dash-pad);
       border-bottom: 1px solid var(--border);
       color: var(--ink);
+      white-space: nowrap;
     }
 
-    table.pro-table tbody tr {
-      transition: background 0.14s ease;
-    }
-
-    table.pro-table tbody tr.clickable:hover {
-      background: #FAF9F6;
-      cursor: pointer;
-    }
+    table.pro-table tbody tr:last-child td { border-bottom: none; }
+    table.pro-table tbody tr.clickable:hover { background: #FAF9F6; cursor: pointer; }
 
     .status-pill {
       display: inline-flex;
       align-items: center;
       gap: 5px;
       font-family: var(--font-mono);
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 600;
       padding: 3px 8px;
       border-radius: 4px;
@@ -356,7 +470,7 @@
     .status-pill.resolved { background: var(--emerald-soft); color: var(--emerald); }
     .status-pill.cleared { background: var(--brand-soft); color: var(--brand); }
 
-    /* Split Screen Reconciliation View */
+    /* Split-Screen Reconciliations */
     .packet-bar {
       background: #FFFFFF;
       border-bottom: 1px solid var(--border);
@@ -369,7 +483,6 @@
     }
 
     .packet-pills { display: flex; gap: 8px; flex-wrap: wrap; }
-
     .pkt-pill {
       padding: 6px 12px;
       border-radius: 6px;
@@ -383,14 +496,7 @@
       align-items: center;
       gap: 7px;
     }
-
-    .pkt-pill.active {
-      background: #FFFFFF;
-      border-color: var(--ink);
-      color: var(--ink);
-      font-weight: 600;
-    }
-
+    .pkt-pill.active { background: #FFFFFF; border-color: var(--ink); color: var(--ink); font-weight: 600; }
     .pkt-dot { width: 6px; height: 6px; border-radius: 50%; }
     .pkt-dot.flagged { background: var(--rose); }
     .pkt-dot.resolved { background: var(--emerald); }
@@ -405,11 +511,11 @@
     .doc-stage {
       background: var(--stone);
       border-right: 1px solid var(--border);
-      padding: 28px 28px 40px;
+      padding: 28px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 16px;
+      gap: 14px;
     }
 
     .doc-toolbar {
@@ -426,100 +532,43 @@
       width: 100%;
       max-width: 450px;
       background: #FFFFFF;
-      padding: 30px 26px;
+      padding: 28px 24px;
       box-shadow: 0 24px 56px -18px rgba(17, 18, 20, 0.2), 0 1px 3px rgba(17, 18, 20, 0.06);
       border: 1px solid rgba(17, 18, 20, 0.06);
       font-size: 11.5px;
-      position: relative;
     }
 
-    .waybill-paper.hide-ocr .ocr-box {
-      outline-color: transparent;
-      background: transparent;
-    }
-
+    .waybill-paper.hide-ocr .ocr-box { outline-color: transparent; background: transparent; }
     .waybill-table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 10.5px; }
     .waybill-table th { text-align: left; padding: 6px 5px; background: #F4F4F5; color: #52525B; font-weight: 600; }
     .waybill-table td { padding: 7px 5px; border-bottom: 1px solid #F4F4F5; }
     .ocr-box { outline: 1.5px solid var(--brand); background: rgba(14, 107, 116, 0.06); border-radius: 2px; transition: all 0.2s ease; }
+    .gate-seal { padding: 6px 10px; border: 1.5px dashed var(--brand); color: var(--brand); font-family: var(--font-mono); font-size: 10px; font-weight: 600; border-radius: 4px; }
 
-    .gate-seal {
-      margin-top: 16px;
-      padding: 8px 12px;
-      border: 1.5px dashed var(--brand);
-      color: var(--brand);
-      font-family: var(--font-mono);
-      font-size: 10px;
-      font-weight: 600;
-      display: inline-block;
-      border-radius: 4px;
-    }
+    .ledger-pane { background: #FFFFFF; padding: 28px 32px; display: flex; flex-direction: column; gap: 20px; }
 
-    .ledger-pane {
-      background: #FFFFFF;
-      padding: 28px 32px;
-      display: flex;
-      flex-direction: column;
-      gap: 22px;
-    }
-
-    /* Upload Studio Split */
-    .upload-studio {
-      display: grid;
-      grid-template-columns: 1.15fr 1fr;
-      gap: 20px;
-    }
-
+    /* Upload Studio */
+    .upload-studio { display: grid; grid-template-columns: 1.15fr 1fr; gap: var(--dash-gap); }
     .upload-drop {
       background: #FFFFFF;
       border: 1.5px dashed var(--border-strong);
-      border-radius: 10px;
-      padding: 40px 28px;
+      border-radius: var(--dash-radius);
+      padding: 36px 28px;
       text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 14px;
-      transition: all 0.2s ease;
     }
-
     .upload-drop.drag-over { border-color: var(--brand); background: var(--brand-soft); }
-
-    .ws-input {
-      width: 100%;
-      padding: 9px 12px;
-      border: 1px solid var(--border-strong);
-      border-radius: 6px;
-      font-family: var(--font-sans);
-      font-size: 13px;
-      background: #FFFFFF;
-    }
-
-    .ai-log-panel {
-      background: var(--charcoal);
-      color: #E4E4E7;
-      border-radius: 10px;
-      padding: 22px;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
+    .ws-input { width: 100%; padding: 9px 12px; border: 1px solid var(--border-strong); border-radius: 6px; font-family: var(--font-sans); font-size: 13px; background: #FFFFFF; }
+    .ai-log-panel { background: var(--charcoal); color: #E4E4E7; border-radius: var(--dash-radius); padding: 20px; font-family: var(--font-mono); font-size: 12px; display: flex; flex-direction: column; gap: 12px; }
     .ocr-track { height: 5px; background: rgba(255,255,255,0.14); border-radius: 99px; overflow: hidden; }
     .ocr-fill { height: 100%; width: 0%; background: #2DD4BF; transition: width 0.35s ease; }
 
-    .mobile-sb-toggle {
-      display: none;
-      background: #FFFFFF;
-      border: 1px solid var(--border-strong);
-      border-radius: 6px;
-      padding: 6px 10px;
-      cursor: pointer;
-    }
+    .mobile-sb-toggle { display: none; background: #FFFFFF; border: 1px solid var(--border-strong); border-radius: 6px; padding: 6px 10px; cursor: pointer; }
 
-    @media (max-width: 1120px) {
+    @media (max-width: 1140px) {
       .kpi-row { grid-template-columns: 1fr 1fr; }
       .analytics-grid, .reconcile-split, .upload-studio { grid-template-columns: 1fr; }
       .doc-stage { border-right: none; border-bottom: 1px solid var(--border); }
@@ -527,21 +576,18 @@
 
     @media (max-width: 860px) {
       .pro-shell { grid-template-columns: 1fr; }
-      .pro-sidebar {
-        position: fixed; left: 0; top: 0; bottom: 0; width: 256px; z-index: 200;
-        transform: translateX(-100%); transition: transform 0.28s ease;
-      }
+      .pro-sidebar { position: fixed; left: 0; top: 0; bottom: 0; width: 256px; z-index: 200; transform: translateX(-100%); transition: transform 0.28s ease; }
       .pro-sidebar.open { transform: translateX(0); }
       .mobile-sb-toggle { display: inline-flex; }
       .search-box { display: none; }
-      .pro-pad { padding: 20px 16px; }
+      .pro-pad { padding: 18px 16px; }
       .kpi-row { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
   <div class="pro-shell">
-    <!-- Warm-Stone Fintech Sidebar -->
+    <!-- Sidebar -->
     <aside class="pro-sidebar" id="pro-sidebar">
       <div>
         <div class="sb-brand">
@@ -608,8 +654,8 @@
         <div style="display: flex; align-items: center; gap: 12px;">
           <button class="mobile-sb-toggle" id="btn-toggle-sidebar">&#9776;</button>
           <div>
-            <h1 style="font-size: 16.5px; font-weight: 600; letter-spacing: -0.015em;" id="topbar-title">Overview</h1>
-            <div style="font-size: 12px; color: var(--ink-muted);" id="topbar-sub">Real-time 3-way AP audit performance</div>
+            <h1 style="font-size: 16px; font-weight: 600; letter-spacing: -0.015em;" id="topbar-title">Overview</h1>
+            <div style="font-size: 11.5px; color: var(--ink-muted);" id="topbar-sub">Real-time 3-way AP audit performance</div>
           </div>
         </div>
 
@@ -622,108 +668,174 @@
         </div>
       </header>
 
-      <!-- ====================================================================
-           VIEW 1: EXECUTIVE OVERVIEW (HIGH-CLASS FINTECH ANALYTICS)
-           ==================================================================== -->
+      <!-- VIEW 1: EXECUTIVE OVERVIEW -->
       <section class="view-section active" id="view-overview">
         <div class="pro-pad">
+          <!-- Strict 1-Line Pixel-Uniform KPI Row -->
           <div class="kpi-row">
             <div class="kpi-card">
-              <div class="kpi-head"><span>Total Billed Audited</span><span class="kpi-delta up">+18.4%</span></div>
-              <div class="kpi-num" id="ov-total-billed">₦28.68M</div>
-              <div style="font-size: 11.5px; color: var(--ink-muted);">Across all active vendor packets</div>
+              <div class="kpi-head">
+                <span class="kpi-label">Audited Volume</span>
+                <span class="kpi-delta up">+18.4%</span>
+              </div>
+              <div class="kpi-num-row">
+                <div class="kpi-num" id="ov-total-billed">₦28.68M</div>
+                <svg width="52" height="22" viewBox="0 0 52 22"><path d="M2 18 L14 14 L26 16 L38 8 L50 4" fill="none" stroke="#047857" stroke-width="1.8" stroke-linecap="round"/></svg>
+              </div>
+              <div class="kpi-foot">4 active supplier packets</div>
             </div>
-            <div class="kpi-card">
-              <div class="kpi-head"><span>Overbilling Blocked</span><span class="kpi-delta warn">11.5% saved</span></div>
-              <div class="kpi-num" style="color: var(--rose);" id="ov-total-blocked">₦3.30M</div>
-              <div style="font-size: 11.5px; color: var(--ink-muted);">Prevented before ERP release</div>
+
+            <div class="kpi-card accent-rose">
+              <div class="kpi-head">
+                <span class="kpi-label">Leakage Blocked</span>
+                <span class="kpi-delta warn">-11.5%</span>
+              </div>
+              <div class="kpi-num-row">
+                <div class="kpi-num" style="color: var(--rose);" id="ov-total-blocked">₦3.30M</div>
+                <svg width="52" height="22" viewBox="0 0 52 22"><path d="M2 16 L14 13 L26 15 L38 9 L50 5" fill="none" stroke="#B91C1C" stroke-width="1.8" stroke-linecap="round"/></svg>
+              </div>
+              <div class="kpi-foot">Held before ERP payout</div>
             </div>
-            <div class="kpi-card">
-              <div class="kpi-head"><span>Net Approved Payout</span><span class="kpi-delta up">Verified</span></div>
-              <div class="kpi-num" style="color: var(--brand);" id="ov-total-approved">₦25.38M</div>
-              <div style="font-size: 11.5px; color: var(--ink-muted);">3-way matched to PO &amp; GRN</div>
+
+            <div class="kpi-card accent-teal">
+              <div class="kpi-head">
+                <span class="kpi-label">Net Approved</span>
+                <span class="kpi-delta teal">Verified</span>
+              </div>
+              <div class="kpi-num-row">
+                <div class="kpi-num" style="color: var(--brand);" id="ov-total-approved">₦25.38M</div>
+                <svg width="52" height="22" viewBox="0 0 52 22"><path d="M2 15 L14 14 L26 11 L38 9 L50 6" fill="none" stroke="#0E6B74" stroke-width="1.8" stroke-linecap="round"/></svg>
+              </div>
+              <div class="kpi-foot">3-way PO &amp; GRN matched</div>
             </div>
+
             <div class="kpi-card">
-              <div class="kpi-head"><span>AI OCR Confidence</span><span class="kpi-delta up">99.6%</span></div>
-              <div class="kpi-num" id="ov-packet-count">4 Packets</div>
-              <div style="font-size: 11.5px; color: var(--ink-muted);">Avg match latency: 11.8s</div>
+              <div class="kpi-head">
+                <span class="kpi-label">OCR Accuracy</span>
+                <span class="kpi-delta up">99.6%</span>
+              </div>
+              <div class="kpi-num-row">
+                <div class="kpi-num" id="ov-packet-count">11.8s</div>
+                <svg width="52" height="22" viewBox="0 0 52 22"><path d="M2 12 L14 11 L26 11 L38 9 L50 8" fill="none" stroke="#111214" stroke-width="1.8" stroke-linecap="round"/></svg>
+              </div>
+              <div class="kpi-foot">Avg 3-way match latency</div>
             </div>
           </div>
 
+          <!-- Analytics Row -->
           <div class="analytics-grid">
-            <!-- Monthly Prevented Leakage Area Chart -->
+            <!-- Hybrid Bar + Spline Area Chart -->
             <div class="surface-card">
               <div class="card-header">
                 <div>
-                  <div class="card-title">Monthly Overbilling Prevented (NGN)</div>
-                  <div class="card-sub">Automated 3-way deductions across receiving bays</div>
+                  <div class="card-title">Prevented Overbilling Trend</div>
+                  <div class="card-sub">Monthly supplier discrepancies blocked across all receiving docks</div>
                 </div>
-                <span class="mono" style="font-size: 11px; color: var(--brand); font-weight: 600;">Q3–Q4 2026</span>
+                <div class="seg-tabs">
+                  <button class="seg-tab active">6M</button>
+                  <button class="seg-tab">YTD</button>
+                </div>
               </div>
-              <div style="padding: 20px 22px 16px;">
-                <svg viewBox="0 0 620 190" style="width: 100%; height: 185px; display: block;">
+              <div style="padding: 18px 20px 14px; flex: 1; display: flex; align-items: center;">
+                <svg viewBox="0 0 640 205" style="width: 100%; height: 200px; display: block;">
                   <defs>
                     <linearGradient id="ovGrad" x1="0" y1="0" x2="0" y2="1">
                       <stop offset="0%" stop-color="#0E6B74" stop-opacity="0.22"/>
                       <stop offset="100%" stop-color="#0E6B74" stop-opacity="0.0"/>
                     </linearGradient>
                   </defs>
-                  <!-- Subtle horizontal gridlines -->
-                  <line x1="0" y1="30" x2="620" y2="30" stroke="#F1F0EB" stroke-width="1"/>
-                  <line x1="0" y1="80" x2="620" y2="80" stroke="#F1F0EB" stroke-width="1"/>
-                  <line x1="0" y1="130" x2="620" y2="130" stroke="#F1F0EB" stroke-width="1"/>
-                  <path d="M16 142 L116 118 L216 126 L316 86 L416 64 L516 42 L604 22 L604 166 L16 166 Z" fill="url(#ovGrad)"/>
-                  <path d="M16 142 L116 118 L216 126 L316 86 L416 64 L516 42 L604 22" fill="none" stroke="#0E6B74" stroke-width="2.2"/>
-                  <circle cx="16" cy="142" r="3.5" fill="#0E6B74"/>
-                  <circle cx="116" cy="118" r="3.5" fill="#0E6B74"/>
-                  <circle cx="216" cy="126" r="3.5" fill="#0E6B74"/>
-                  <circle cx="316" cy="86" r="3.5" fill="#0E6B74"/>
-                  <circle cx="416" cy="64" r="3.5" fill="#0E6B74"/>
-                  <circle cx="516" cy="42" r="3.5" fill="#0E6B74"/>
-                  <circle cx="604" cy="22" r="4.5" fill="#111214" stroke="#FFFFFF" stroke-width="2"/>
-                  <g font-family="JetBrains Mono, monospace" font-size="10" fill="#71717A">
-                    <text x="10" y="184">JUN</text><text x="108" y="184">JUL</text><text x="208" y="184">AUG</text>
-                    <text x="308" y="184">SEP</text><text x="408" y="184">OCT</text><text x="508" y="184">NOV</text><text x="590" y="184">DEC</text>
+                  <!-- Y-Axis & Horizontal Rules -->
+                  <g font-family="JetBrains Mono, monospace" font-size="10" fill="#A1A1AA">
+                    <text x="0" y="24">₦40M</text><line x1="42" y1="20" x2="628" y2="20" stroke="#F1F0EB"/>
+                    <text x="0" y="69">₦30M</text><line x1="42" y1="65" x2="628" y2="65" stroke="#F1F0EB"/>
+                    <text x="0" y="114">₦20M</text><line x1="42" y1="110" x2="628" y2="110" stroke="#F1F0EB"/>
+                    <text x="0" y="159">₦10M</text><line x1="42" y1="155" x2="628" y2="155" stroke="#F1F0EB"/>
+                  </g>
+                  <!-- Subtle Background Volume Bars -->
+                  <g fill="#F1F0EA">
+                    <rect x="64" y="128" width="28" height="44" rx="4"/>
+                    <rect x="154" y="110" width="28" height="62" rx="4"/>
+                    <rect x="244" y="118" width="28" height="54" rx="4"/>
+                    <rect x="334" y="84" width="28" height="88" rx="4"/>
+                    <rect x="424" y="64" width="28" height="108" rx="4"/>
+                    <rect x="514" y="44" width="28" height="128" rx="4"/>
+                    <rect x="592" y="26" width="28" height="146" rx="4" fill="#E9F4F5"/>
+                  </g>
+                  <!-- Area + Crisp Deep Teal Spline -->
+                  <path d="M78 128 L168 110 L258 118 L348 84 L438 64 L528 44 L606 26 L606 172 L78 172 Z" fill="url(#ovGrad)"/>
+                  <path d="M78 128 L168 110 L258 118 L348 84 L438 64 L528 44 L606 26" fill="none" stroke="#0E6B74" stroke-width="2.2"/>
+                  <circle cx="78" cy="128" r="3.5" fill="#0E6B74"/>
+                  <circle cx="168" cy="110" r="3.5" fill="#0E6B74"/>
+                  <circle cx="258" cy="118" r="3.5" fill="#0E6B74"/>
+                  <circle cx="348" cy="84" r="3.5" fill="#0E6B74"/>
+                  <circle cx="438" cy="64" r="3.5" fill="#0E6B74"/>
+                  <circle cx="528" cy="44" r="3.5" fill="#0E6B74"/>
+                  <circle cx="606" cy="26" r="5" fill="#111214" stroke="#FFFFFF" stroke-width="2"/>
+                  <!-- Callout Badge on Peak -->
+                  <rect x="518" y="4" width="84" height="22" rx="4" fill="#111214"/>
+                  <text x="560" y="18" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#FFFFFF">₦36.5M</text>
+                  <!-- X-Axis -->
+                  <g font-family="JetBrains Mono, monospace" font-size="10" fill="#71717A" text-anchor="middle">
+                    <text x="78" y="194">JUN</text><text x="168" y="194">JUL</text><text x="258" y="194">AUG</text>
+                    <text x="348" y="194">SEP</text><text x="438" y="194">OCT</text><text x="528" y="194">NOV</text><text x="606" y="194">DEC</text>
                   </g>
                 </svg>
               </div>
             </div>
 
-            <!-- Exception Category Breakdown -->
+            <!-- Variance Breakdown Card -->
             <div class="surface-card">
               <div class="card-header">
                 <div>
-                  <div class="card-title">Variance Breakdown</div>
-                  <div class="card-sub">Root cause of blocked supplier bills</div>
+                  <div class="card-title">Discrepancy Breakdown</div>
+                  <div class="card-sub">Root causes of blocked vendor overbilling</div>
                 </div>
+                <span class="mono" style="font-size: 11px; color: var(--ink-muted);">₦3.30M</span>
               </div>
-              <div class="breakdown-list">
+              <div class="breakdown-body">
+                <!-- Single Stacked Summary Bar -->
                 <div>
-                  <div class="bk-row-top"><span>Quantity Shortfalls (Gate GRN)</span><strong class="mono">62%</strong></div>
-                  <div class="bk-track"><div class="bk-fill" style="width: 62%; background: var(--brand);"></div></div>
+                  <div class="stacked-bar">
+                    <div style="width: 62%; background: var(--brand);"></div>
+                    <div style="width: 26%; background: var(--charcoal);"></div>
+                    <div style="width: 9%; background: var(--rose);"></div>
+                    <div style="width: 3%; background: #A1A1AA;"></div>
+                  </div>
                 </div>
-                <div>
-                  <div class="bk-row-top"><span>Unapproved Unit Price Creep</span><strong class="mono">26%</strong></div>
-                  <div class="bk-track"><div class="bk-fill" style="width: 26%; background: var(--charcoal);"></div></div>
+
+                <div class="breakdown-rows">
+                  <div class="bk-item">
+                    <div class="bk-left"><span class="bk-swatch" style="background: var(--brand);"></span><span class="bk-name">Gate Quantity Shortfalls</span></div>
+                    <div class="bk-val">₦2.05M<span class="bk-pct">62%</span></div>
+                  </div>
+                  <div class="bk-item">
+                    <div class="bk-left"><span class="bk-swatch" style="background: var(--charcoal);"></span><span class="bk-name">Unit Price Creep vs. PO</span></div>
+                    <div class="bk-val">₦858K<span class="bk-pct">26%</span></div>
+                  </div>
+                  <div class="bk-item">
+                    <div class="bk-left"><span class="bk-swatch" style="background: var(--rose);"></span><span class="bk-name">Weighbridge Deficits</span></div>
+                    <div class="bk-val">₦297K<span class="bk-pct">9%</span></div>
+                  </div>
+                  <div class="bk-item">
+                    <div class="bk-left"><span class="bk-swatch" style="background: #A1A1AA;"></span><span class="bk-name">Duplicate Bill Claims</span></div>
+                    <div class="bk-val">₦99K<span class="bk-pct">3%</span></div>
+                  </div>
                 </div>
-                <div>
-                  <div class="bk-row-top"><span>Weighbridge &amp; Cold-Chain Loss</span><strong class="mono">9%</strong></div>
-                  <div class="bk-track"><div class="bk-fill" style="width: 9%; background: var(--rose);"></div></div>
-                </div>
-                <div>
-                  <div class="bk-row-top"><span>Duplicate Multi-Channel Claims</span><strong class="mono">3%</strong></div>
-                  <div class="bk-track"><div class="bk-fill" style="width: 3%; background: #A1A1AA;"></div></div>
+
+                <div style="padding-top: 12px; border-top: 1px solid #F1F0EB; display: flex; justify-content: space-between; font-size: 11.5px; color: var(--ink-muted);">
+                  <span>Auto-Debit Note Recovery Rate</span>
+                  <strong class="mono" style="color: var(--emerald);">100%</strong>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- Action Required / Recent Audited Packets Table -->
+          <!-- Recent Vendor Audit Packets Table -->
           <div class="surface-card">
             <div class="card-header">
               <div>
                 <div class="card-title">Recent Vendor Audit Packets</div>
-                <div class="card-sub">Click any packet to open the split-screen OCR document inspector</div>
+                <div class="card-sub">Select any row to inspect the source waybill and 3-way reconciliation ledger</div>
               </div>
               <button class="btn-secondary" data-view="queue" style="padding: 7px 14px; font-size: 12px;">Open Inspector &rarr;</button>
             </div>
@@ -746,9 +858,7 @@
         </div>
       </section>
 
-      <!-- ====================================================================
-           VIEW 2: SPLIT-SCREEN RECONCILIATION WORKSPACE
-           ==================================================================== -->
+      <!-- VIEW 2: SPLIT-SCREEN RECONCILIATION WORKSPACE -->
       <section class="view-section" id="view-queue">
         <div class="packet-bar">
           <div class="packet-pills" id="packet-pills"></div>
@@ -756,7 +866,6 @@
         </div>
 
         <div class="reconcile-split">
-          <!-- Left Stone Document Viewer -->
           <div class="doc-stage">
             <div class="doc-toolbar">
               <span class="mono" style="font-size: 11px; font-weight: 600;">SOURCE WAYBILL &amp; INVOICE</span>
@@ -791,17 +900,16 @@
               </table>
 
               <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid #E4E4E7;">
-                <span class="gate-seal" style="margin-top: 0;">GATE STAMP VERIFIED &middot; 99.8% OCR</span>
+                <span class="gate-seal">GATE STAMP VERIFIED &middot; 99.8% OCR</span>
                 <strong class="mono" id="doc-total-billed">₦4,750,000</strong>
               </div>
             </div>
           </div>
 
-          <!-- Right White Financial Reconciliation Ledger -->
           <div class="ledger-pane">
             <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding-bottom: 18px; border-bottom: 1px solid var(--border); flex-wrap: wrap;">
               <div>
-                <h2 style="font-size: 22px; font-weight: 600; letter-spacing: -0.02em;" id="ins-title">Reconciliation &middot; VCH-8821</h2>
+                <h2 style="font-size: 21px; font-weight: 600; letter-spacing: -0.02em;" id="ins-title">Reconciliation &middot; VCH-8821</h2>
                 <div style="font-size: 13px; color: var(--ink-muted); margin-top: 2px;" id="ins-subtitle">Flour Mills of Nigeria Plc</div>
               </div>
               <div style="display: flex; gap: 8px;">
@@ -838,9 +946,7 @@
         </div>
       </section>
 
-      <!-- ====================================================================
-           VIEW 3: UPLOAD & LIVE AI SCAN STUDIO
-           ==================================================================== -->
+      <!-- VIEW 3: UPLOAD & LIVE AI SCAN -->
       <section class="view-section" id="view-upload">
         <div class="pro-pad">
           <div class="upload-studio">
@@ -887,9 +993,7 @@
         </div>
       </section>
 
-      <!-- ====================================================================
-           VIEW 4: DEBIT NOTES LEDGER
-           ==================================================================== -->
+      <!-- VIEW 4: DEBIT NOTES -->
       <section class="view-section" id="view-debits">
         <div class="pro-pad">
           <div class="surface-card">
@@ -918,9 +1022,7 @@
         </div>
       </section>
 
-      <!-- ====================================================================
-           VIEW 5: SUPPLIERS RISK SCORECARD
-           ==================================================================== -->
+      <!-- VIEW 5: SUPPLIERS -->
       <section class="view-section" id="view-vendors">
         <div class="pro-pad">
           <div class="surface-card">
@@ -953,6 +1055,6 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="assets/config.js"></script>
   <script src="assets/backend.js"></script>
-  <script src="assets/matchdesk.js?v=5"></script>
+  <script src="assets/matchdesk.js?v=6"></script>
 </body>
 </html>

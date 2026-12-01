@@ -81,7 +81,6 @@ function renderOverview() {
   document.getElementById('ov-total-billed').textContent = compactNaira(totalInv);
   document.getElementById('ov-total-blocked').textContent = compactNaira(totalLeak);
   document.getElementById('ov-total-approved').textContent = compactNaira(totalApp);
-  document.getElementById('ov-packet-count').textContent = `${allPackets.length} Packets`;
   document.getElementById('kpi-total-leakage').textContent = `${naira(totalLeak)} blocked`;
 
   const tbody = document.getElementById('ov-recent-tbody');
