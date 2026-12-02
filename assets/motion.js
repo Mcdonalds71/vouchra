@@ -18,9 +18,10 @@ document.addEventListener('DOMContentLoaded', () => {
   initCurrencyToggle();
 });
 
-/* 1. Scroll Progress Hairline */
+/* 1. Scroll Progress Hairline & Sticky Header Elevation */
 function initScrollProgress() {
   const progressBar = document.querySelector('.scroll-progress-line');
+  const header = document.querySelector('.site-header');
 
   window.addEventListener('scroll', () => {
     const scrollY = window.scrollY;
@@ -29,6 +30,9 @@ function initScrollProgress() {
 
     if (progressBar) {
       progressBar.style.width = `${progress}%`;
+    }
+    if (header) {
+      header.classList.toggle('scrolled', scrollY > 24);
     }
   }, { passive: true });
 }
@@ -76,6 +80,12 @@ function initRoiCalculator() {
   function updateRoi() {
     const bills = parseInt(slider.value, 10);
     if (sliderVal) sliderVal.textContent = `${bills.toLocaleString()} bills / mo`;
+
+    // Dynamic filled slider track
+    const min = parseFloat(slider.min || '100');
+    const max = parseFloat(slider.max || '5000');
+    const pct = ((bills - min) / (max - min)) * 100;
+    slider.style.background = `linear-gradient(90deg, #0E6B74 ${pct}%, rgba(255,255,255,0.2) ${pct}%)`;
 
     // Conservative benchmark: ₦9,000 (~$6) average variance recovered per bill
     const totalNaira = bills * 9000;
@@ -286,15 +296,14 @@ function initHeroSpecimenSwitcher() {
 /* 6. Swiss Architectural Scroll Reveals */
 function initScrollReveals() {
   const selectors = [
-    '.section-head',
     '.proof-cell',
-    '.bento-card',
-    '.split-story-grid',
-    '.calc-box',
+    '.pillars-grid > div',
+    '.split-story-text-cell',
+    '.calc-grid > div',
     '.pricing-cell',
     '.team-cell',
-    '.kpi-box',
-    '.faq-cell'
+    '.faq-card',
+    '.sec-card'
   ];
 
   const elements = document.querySelectorAll(selectors.join(', '));
@@ -438,7 +447,11 @@ function initCurrencyToggle() {
       btns.forEach(b => b.classList.toggle('active', b.dataset.curr === curr));
 
       document.querySelectorAll('[data-price-ngn]').forEach(el => {
-        el.textContent = curr === 'usd' ? el.dataset.priceUsd : el.dataset.priceNgn;
+        el.classList.add('switching');
+        setTimeout(() => {
+          el.textContent = curr === 'usd' ? el.dataset.priceUsd : el.dataset.priceNgn;
+          el.classList.remove('switching');
+        }, 140);
       });
       document.querySelectorAll('[data-sub-ngn]').forEach(el => {
         el.textContent = curr === 'usd' ? el.dataset.subUsd : el.dataset.subNgn;

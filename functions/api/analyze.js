@@ -69,28 +69,40 @@ Return STRICT JSON ONLY with this exact schema (no markdown fences):
       });
     }
 
-    const geminiResp = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${env.GEMINI_API_KEY}`,
-      {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contents: [{ parts }],
-          generationConfig: {
-            temperature: 0.1,
-            responseMimeType: 'application/json'
-          }
-        })
-      }
-    );
+    const models = ['gemini-2.5-flash', 'gemini-2.0-flash'];
+    let geminiResp = null;
+    let usedModel = models[0];
+    let lastErrText = '';
 
-    if (!geminiResp.ok) {
-      const errText = await geminiResp.text();
+    for (const m of models) {
+      usedModel = m;
+      const resp = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${env.GEMINI_API_KEY}`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ parts }],
+            generationConfig: {
+              temperature: 0.1,
+              responseMimeType: 'application/json'
+            }
+          })
+        }
+      );
+      if (resp.ok) {
+        geminiResp = resp;
+        break;
+      }
+      lastErrText = await resp.text();
+    }
+
+    if (!geminiResp) {
       return new Response(
         JSON.stringify({
           mode: 'fallback',
-          error: `Gemini API returned ${geminiResp.status}`,
-          details: errText,
+          error: 'Gemini API request failed',
+          details: lastErrText,
           result: buildFallbackAudit(fileName, vendorHint, poRef)
         }),
         { status: 200, headers: { 'Content-Type': 'application/json' } }
@@ -104,7 +116,7 @@ Return STRICT JSON ONLY with this exact schema (no markdown fences):
     return new Response(
       JSON.stringify({
         mode: 'live_ai',
-        model: 'gemini-2.0-flash',
+        model: usedModel,
         result: parsed
       }),
       { status: 200, headers: { 'Content-Type': 'application/json' } }
