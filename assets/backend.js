@@ -358,6 +358,40 @@
       return { packet: normalizePacket(record), source };
     },
 
+    async createManualPacket({ vendor, item, invoiceNo, waybillNo, invQty, grnQty, poPrice, invPrice }) {
+      const ctx = await this.getContext();
+      const record = {
+        id: `pkt-${Date.now()}`,
+        packet_code: `VCH-${String(Date.now()).slice(-4)}`,
+        vendor,
+        buyer: ctx.user.company,
+        invoice_no: invoiceNo,
+        waybill_no: waybillNo,
+        po_no: `PO-${String(Date.now()).slice(-4)}`,
+        status: 'flagged',
+        source: 'manual',
+        items: [{ description: item, poQty: invQty, grnQty, invQty, poPrice, invPrice }],
+        created_at: new Date().toISOString()
+      };
+      const n = normalizePacket(record);
+
+      if (ctx.mode === 'cloud') {
+        const { data: inserted, error } = await sb.from('audit_packets').insert([{
+          user_id: ctx.user.id, packet_code: n.packet_code, vendor: n.vendor, buyer: n.buyer,
+          invoice_no: n.invoice_no, waybill_no: n.waybill_no, po_no: n.po_no, status: n.status,
+          total_invoiced: n.total_invoiced, total_approved: n.total_approved,
+          leakage_prevented: n.leakage_prevented, items: record.items, source: 'manual'
+        }]).select().single();
+        if (error) throw error;
+        return normalizePacket(inserted);
+      }
+
+      const list = readLocal(ctx, 'packets');
+      list.unshift(record);
+      writeJSON(localKey(ctx, 'packets'), list);
+      return n;
+    },
+
     async issueDebitNote(packet) {
       const ctx = await this.getContext();
       const parts = [];

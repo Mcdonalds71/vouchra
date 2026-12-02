@@ -539,33 +539,16 @@ function bindManualForm() {
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const ctx = await window.VouchraBackend.getContext();
-    const invQty = Number(document.getElementById('m-inv-qty').value);
-    const grnQty = Number(document.getElementById('m-grn-qty').value);
-    const poPrice = Number(document.getElementById('m-po-price').value);
-    const invPrice = Number(document.getElementById('m-inv-price').value);
-
-    const record = window.VouchraBackend.normalizePacket({
-      id: `pkt-${Date.now()}`,
-      packet_code: `VCH-${String(Date.now()).slice(-4)}`,
+    const record = await window.VouchraBackend.createManualPacket({
       vendor: document.getElementById('m-vendor').value.trim(),
-      buyer: ctx.user.company,
-      invoice_no: document.getElementById('m-inv').value.trim(),
-      waybill_no: document.getElementById('m-grn').value.trim(),
-      po_no: `PO-${String(Date.now()).slice(-4)}`,
-      source: 'manual',
-      items: [{
-        description: document.getElementById('m-item').value.trim(),
-        poQty: invQty, grnQty, invQty, poPrice, invPrice
-      }],
-      created_at: new Date().toISOString()
+      item: document.getElementById('m-item').value.trim(),
+      invoiceNo: document.getElementById('m-inv').value.trim(),
+      waybillNo: document.getElementById('m-grn').value.trim(),
+      invQty: Number(document.getElementById('m-inv-qty').value),
+      grnQty: Number(document.getElementById('m-grn-qty').value),
+      poPrice: Number(document.getElementById('m-po-price').value),
+      invPrice: Number(document.getElementById('m-inv-price').value)
     });
-
-    // Persist directly via storage helper
-    const key = ctx.mode === 'demo' ? 'vouchra_demo_packets_v2' : `vouchra_ws_${ctx.user.id}_packets`;
-    const list = JSON.parse(localStorage.getItem(key) || '[]');
-    list.unshift(record);
-    localStorage.setItem(key, JSON.stringify(list));
 
     activePacketId = record.id;
     await refreshData();

@@ -17,7 +17,8 @@ create table if not exists public.audit_packets (
   total_invoiced numeric not null default 0,
   total_approved numeric not null default 0,
   leakage_prevented numeric not null default 0,
-  ai_confidence numeric default 99.4,
+  ai_confidence numeric default 99.6,
+  source text default 'manual',
   items jsonb not null default '[]'::jsonb,
   file_url text,
   file_name text,
@@ -37,7 +38,11 @@ create table if not exists public.debit_notes (
   created_at timestamptz default now()
 );
 
--- 3. Enable Row Level Security (RLS)
+-- 3. Grant API role privileges & Enable Row Level Security (RLS)
+grant usage on schema public to anon, authenticated;
+grant select, insert, update, delete on public.audit_packets to authenticated;
+grant select, insert, update, delete on public.debit_notes to authenticated;
+
 alter table public.audit_packets enable row level security;
 alter table public.debit_notes enable row level security;
 
