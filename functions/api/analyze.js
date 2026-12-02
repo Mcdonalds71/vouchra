@@ -69,15 +69,14 @@ Return STRICT JSON ONLY with this exact schema (no markdown fences):
       });
     }
 
-    const models = ['gemini-3.8-flash', 'gemini-flash-latest', 'gemini-2.5-flash'];
+    let models = ['gemini-3.5-flash-lite', 'gemini-3.5-flash', 'gemini-3.0-flash'];
     let geminiResp = null;
     let usedModel = models[0];
     let lastErrText = '';
 
-    for (const m of models) {
-      usedModel = m;
-      const resp = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${env.GEMINI_API_KEY}`,
+    async function callModel(modelName) {
+      return fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${env.GEMINI_API_KEY}`,
         {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -90,11 +89,41 @@ Return STRICT JSON ONLY with this exact schema (no markdown fences):
           })
         }
       );
+    }
+
+    for (const m of models) {
+      usedModel = m;
+      const resp = await callModel(m);
       if (resp.ok) {
         geminiResp = resp;
         break;
       }
       lastErrText = await resp.text();
+    }
+
+    // Self-healing fallback: dynamically query available generateContent Flash models
+    if (!geminiResp) {
+      const listResp = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models?key=${env.GEMINI_API_KEY}`
+      );
+      if (listResp.ok) {
+        const listJson = await listResp.json();
+        const found = (listJson.models || []).find(
+          (m) =>
+            Array.isArray(m.supportedGenerationMethods) &&
+            m.supportedGenerationMethods.includes('generateContent') &&
+            /flash/i.test(m.name)
+        );
+        if (found) {
+          usedModel = found.name.replace(/^models\//, '');
+          const retry = await callModel(usedModel);
+          if (retry.ok) {
+            geminiResp = retry;
+          } else {
+            lastErrText = await retry.text();
+          }
+        }
+      }
     }
 
     if (!geminiResp) {
