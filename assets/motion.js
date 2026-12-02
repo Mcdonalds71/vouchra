@@ -15,6 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initScrollReveals();
   initHeroMetricsCountUp();
   initHeroMicroLoop();
+  initCurrencyToggle();
 });
 
 /* 1. Scroll Progress Hairline */
@@ -76,9 +77,9 @@ function initRoiCalculator() {
     const bills = parseInt(slider.value, 10);
     if (sliderVal) sliderVal.textContent = `${bills.toLocaleString()} bills / mo`;
 
-    // Benchmark: ₦18,240 (~$12.16) average overbilling/shortfall prevented per bill
-    const totalNaira = bills * 18240;
-    const totalUsd = Math.round(totalNaira / 1500);
+    // Conservative benchmark: ₦9,000 (~$6) average variance recovered per bill
+    const totalNaira = bills * 9000;
+    const totalUsd = Math.round(totalNaira / 1550);
     const hours = Math.round(bills * 0.23);
 
     if (nairasaved) {
@@ -424,4 +425,24 @@ function initHeroMicroLoop() {
     mockup.classList.add('hm-anim');
     runMockupCounters();
   }, 9500);
+}
+
+/* 9. Pricing Currency Toggle (NGN / USD) */
+function initCurrencyToggle() {
+  const btns = document.querySelectorAll('.curr-btn');
+  if (!btns.length) return;
+
+  btns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const curr = btn.dataset.curr;
+      btns.forEach(b => b.classList.toggle('active', b.dataset.curr === curr));
+
+      document.querySelectorAll('[data-price-ngn]').forEach(el => {
+        el.textContent = curr === 'usd' ? el.dataset.priceUsd : el.dataset.priceNgn;
+      });
+      document.querySelectorAll('[data-sub-ngn]').forEach(el => {
+        el.textContent = curr === 'usd' ? el.dataset.subUsd : el.dataset.subNgn;
+      });
+    });
+  });
 }

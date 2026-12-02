@@ -3,360 +3,178 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Founders, Team & Story — Vouchra</title>
-  <meta name="description" content="Meet the procurement auditors and document AI engineers behind Vouchra. Founded in Lagos, Nigeria.">
+  <title>About — Vouchra</title>
+  <meta name="description" content="Why we built Vouchra to reconcile supplier invoices and physical gate waybills for African retail and FMCG teams.">
   <link rel="icon" type="image/svg+xml" href="assets/img/logo-mark.svg?v=2">
-  <link rel="stylesheet" href="assets/vouchra.css">
+  <link rel="stylesheet" href="assets/vouchra.css?v=8">
   <style>
-    .page-hero {
-      padding: 64px 0 48px;
-      border-bottom: var(--grid-line-bold);
-    }
-
-    .story-grid {
-      display: grid;
-      grid-template-columns: 1.2fr 1fr;
-      border: var(--grid-line-dark);
-      margin-top: 48px;
-      margin-bottom: 72px;
-    }
-
-    .story-text-cell {
-      padding: 48px 40px;
-      border-right: var(--grid-line-dark);
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .story-img-cell {
-      overflow: hidden;
-      background: var(--canvas-subtle);
-    }
-
-    .story-img-cell img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      filter: grayscale(0%) contrast(1.02);
-      transition: filter 0.4s ease, transform 0.4s ease;
-    }
-
-    .story-img-cell:hover img {
-      filter: grayscale(100%) contrast(1.15);
-      transform: scale(1.02);
-    }
-
-    .kpi-row-swiss {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      border: var(--grid-line-dark);
-      margin-bottom: 72px;
-    }
-
-    .kpi-box {
-      padding: 28px 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .kpi-box:not(:last-child) {
-      border-right: var(--grid-line-dark);
-    }
-
-    @media (max-width: 900px) {
-      .story-grid {
-        grid-template-columns: 1fr;
-      }
-      .story-text-cell {
-        border-right: none;
-        border-bottom: var(--grid-line-dark);
-        padding: 28px 20px;
-      }
-      .kpi-row-swiss {
-        grid-template-columns: 1fr 1fr;
-      }
-      .kpi-box:nth-child(2) {
-        border-right: none;
-      }
-      .kpi-box:nth-child(-n+2) {
-        border-bottom: var(--grid-line-dark);
-      }
-    }
+    .inner-hero { background: var(--stone); padding: 64px 0 56px; border-bottom: 1px solid var(--border); }
+    .story-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: center; }
+    .story-img { border-radius: 10px; overflow: hidden; aspect-ratio: 4/3; background: var(--stone); }
+    .story-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: filter 0.45s ease; }
+    .story-img:hover img { filter: grayscale(100%) contrast(1.1); }
+    @media (max-width: 900px) { .story-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
   <div class="scroll-progress-line"></div>
 
-  <!-- Header -->
   <header class="site-header">
     <div class="header-inner container">
-      <div class="brand-cell">
-        <a href="index.html">
-          <img src="assets/img/logo.svg?v=2" alt="Vouchra" class="brand-logo">
-        </a>
-      </div>
-
+      <a href="index.html"><img src="assets/img/logo.svg?v=2" alt="Vouchra" class="brand-logo"></a>
       <nav class="nav-matrix">
-        <a href="index.html" class="nav-item">Platform</a>
-        <a href="dashboard.html?packet=VCH-8821" class="nav-item">Audit Desk</a>
+        <a href="index.html" class="nav-item">Product</a>
+        <a href="dashboard.html" class="nav-item">Live Desk</a>
         <a href="pricing.html" class="nav-item">Pricing</a>
-        <a href="about.html" class="nav-item active">Leadership</a>
+        <a href="about.html" class="nav-item active">About</a>
         <a href="security.html" class="nav-item">Security</a>
       </nav>
-
       <div class="header-actions">
-        <a href="login.html" class="btn-swiss-secondary" style="border:none; padding: 6px 12px;">Sign In</a>
-        <a href="signup.html" class="btn-swiss-primary">
-          <span>Audit Packet &rarr;</span>
-        </a>
+        <a href="login.html" class="nav-signin">Sign in</a>
+        <a href="signup.html" class="btn-primary">Start free audit &rarr;</a>
       </div>
-
-      <button class="mobile-hamburger" aria-label="Open Navigation">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      <button class="mobile-hamburger" aria-label="Open menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
       </button>
     </div>
   </header>
 
-  <!-- Hero -->
-  <section class="page-hero">
+  <div class="drawer-backdrop"></div>
+  <aside class="mobile-drawer">
+    <div>
+      <div class="drawer-top">
+        <img src="assets/img/logo.svg?v=2" alt="Vouchra" style="height: 22px;">
+        <button class="drawer-close" aria-label="Close" style="background:none; border:none; font-size:24px; cursor:pointer;">&times;</button>
+      </div>
+      <nav class="drawer-nav">
+        <a href="index.html"><span>Product</span> &rarr;</a>
+        <a href="dashboard.html"><span>Live Desk</span> &rarr;</a>
+        <a href="pricing.html"><span>Pricing</span> &rarr;</a>
+        <a href="about.html"><span>About</span> &rarr;</a>
+        <a href="security.html"><span>Security</span> &rarr;</a>
+        <a href="legal.html"><span>Legal</span> &rarr;</a>
+      </nav>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 10px;">
+      <a href="login.html" class="btn-secondary" style="width: 100%;">Sign in</a>
+      <a href="signup.html" class="btn-primary" style="width: 100%;">Start free audit &rarr;</a>
+    </div>
+  </aside>
+
+  <section class="inner-hero">
     <div class="container">
-      <div class="grid-index">[ 04 / FOUNDATIONAL THESIS ]</div>
-      <h1 class="hero-title" style="font-size: 52px; margin-bottom: 16px;">
-        Closing the Gap Between Goods Signed at the Gate and Bills Paid at Headquarters.
-      </h1>
-      <p style="font-size: 16.5px; color: var(--ink-secondary); max-width: 680px;">
-        Vouchra was engineered in Sabo Yaba, Lagos by senior procurement auditors and computer vision engineers who witnessed first-hand the billions lost every year to paper waybill discrepancies in fast-moving supply chains.
-      </p>
+      <span class="editorial-kicker">About Vouchra</span>
+      <h1 class="editorial-h2" style="font-size: clamp(36px, 4.8vw, 56px); max-width: 740px;">Closing the gap between what arrives at the gate and what gets paid at <em>head office.</em></h1>
+      <p class="editorial-sub">Built in Sabo Yaba, Lagos for retail supermarkets, food chains, and FMCG distributors across West Africa.</p>
     </div>
   </section>
 
-  <!-- Story & Vision -->
-  <section class="container">
-    <div class="story-grid">
-      <div class="story-text-cell">
-        <div class="grid-index">[ THE 5% OPERATIONAL DRAIN ]</div>
-        <h2 style="font-size: 26px; line-height: 1.15; text-transform: uppercase;">The Reality of Paper Discrepancies in African Commerce</h2>
-        <p>
-          When a distributor ships 500 bags of flour or 200 cartons of cooking oil, delivery discrepancies happen every day. Drivers drop damaged units, suppliers experience depot stockouts, and store clerks record handwritten variances on physical paper waybills.
-        </p>
-        <p>
-          The failure occurs weeks later: the corporate accounting office receives an electronic or printed invoice from the supplier listing the original 500 bags. Without an automated system tying the receiving clerk’s physical gate stamp to the invoice line items, the enterprise pays for goods it never received.
-        </p>
-        <p>
-          We engineered Vouchra to eliminate this vulnerability entirely. By running optical layout intelligence over mobile gate photos and matching them in real time against purchase contracts, we protect enterprise balance sheets before funds leave the bank.
-        </p>
-      </div>
-
-      <div class="story-img-cell">
-        <img src="assets/img/retail_real.jpg" alt="Retail Distribution and Inventory in Lagos">
-      </div>
-    </div>
-
-    <!-- KPI Matrix -->
-    <div class="kpi-row-swiss">
-      <div class="kpi-box">
-        <span class="mono" style="font-size: 32px; font-weight: 900; color: var(--swiss-red);">₦142M+</span>
-        <span class="mono" style="font-size: 10.5px; color: var(--ink-muted); text-transform: uppercase;">Prevented Leakage</span>
-      </div>
-      <div class="kpi-box">
-        <span class="mono" style="font-size: 32px; font-weight: 900; color: var(--ink);">99.4%</span>
-        <span class="mono" style="font-size: 10.5px; color: var(--ink-muted); text-transform: uppercase;">Gate OCR Accuracy</span>
-      </div>
-      <div class="kpi-box">
-        <span class="mono" style="font-size: 32px; font-weight: 900; color: var(--ink);">12s</span>
-        <span class="mono" style="font-size: 10.5px; color: var(--ink-muted); text-transform: uppercase;">Match Latency</span>
-      </div>
-      <div class="kpi-box">
-        <span class="mono" style="font-size: 32px; font-weight: 900; color: var(--ink);">140+</span>
-        <span class="mono" style="font-size: 10.5px; color: var(--ink-muted); text-transform: uppercase;">Stores Protected</span>
+  <section class="editorial-section">
+    <div class="container">
+      <div class="story-grid">
+        <div style="display: flex; flex-direction: column; gap: 16px;">
+          <span class="editorial-kicker" style="margin-bottom: 0;">Why we built it</span>
+          <h2 class="editorial-h2" style="font-size: 34px; margin-bottom: 4px;">Goods signed at the gate vs. bills paid at headquarters.</h2>
+          <p style="font-size: 15px; color: var(--ink-secondary); line-height: 1.65;">
+            When a supplier ships 500 bags of flour or 200 cartons of oil, short deliveries happen every week. Store clerks note the missing items in pen on a paper delivery waybill and clip it to a board.
+          </p>
+          <p style="font-size: 15px; color: var(--ink-secondary); line-height: 1.65;">
+            Two weeks later, the finance team at headquarters receives the supplier's electronic invoice for the original 500 bags. Without an automated check linking the signed gate note to the invoice and purchase order, the company pays for goods it never received.
+          </p>
+          <p style="font-size: 15px; color: var(--ink-secondary); line-height: 1.65;">
+            Vouchra replaces that paper gap with fast document extraction and 3-way matching, giving accounts payable teams proof before money leaves the bank.
+          </p>
+        </div>
+        <div class="story-img">
+          <img src="assets/img/retail_real.jpg" alt="Retail supermarket shelves and inventory">
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Leadership Grid -->
-  <section class="team-section" style="padding-top: 0; border-top: none;">
+  <section class="team-section">
     <div class="container">
-      <div class="section-head">
-        <div class="grid-index">[ EXECUTIVE LEADERSHIP ]</div>
-        <h2 class="section-title">The People Behind Vouchra</h2>
-        <p>Senior accounting control expertise combined with production optical intelligence models.</p>
-      </div>
-
+      <span class="editorial-kicker">Team</span>
+      <h2 class="editorial-h2">Built by finance operators and engineers.</h2>
       <div class="team-grid">
-        <!-- CEO -->
         <div class="team-cell">
-          <div class="team-img-wrap">
-            <img src="assets/img/ceo-chinedu.jpg" alt="Chinedu Okafor, CEO">
-          </div>
-          <div class="team-info">
+          <div class="team-img-wrap"><img src="assets/img/ceo-chinedu.jpg" alt="Chinedu Okafor, CEO"></div>
+          <div>
             <span class="team-name">Chinedu Okafor</span>
-            <span class="team-role">Chief Executive Officer</span>
-            <p class="team-bio">
-              Former Lead of Procurement Operations at BUA Foods; ex-PwC Audit Senior. BSc Economics (UNILAG), ACA.
-            </p>
-            <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="team-link">
-              <span>LinkedIn Profile</span> &rarr;
-            </a>
+            <span class="team-role">Co-Founder &amp; CEO</span>
+            <p class="team-bio">Background in FMCG procurement operations and external audit. ACA.</p>
           </div>
         </div>
-
-        <!-- CTO -->
         <div class="team-cell">
-          <div class="team-img-wrap">
-            <img src="assets/img/cto-damilola.jpg" alt="Damilola Adeleke, CTO">
-          </div>
-          <div class="team-info">
+          <div class="team-img-wrap"><img src="assets/img/cto-damilola.jpg" alt="Damilola Adeleke, CTO"></div>
+          <div>
             <span class="team-name">Damilola Adeleke</span>
-            <span class="team-role">Chief Technology Officer</span>
-            <p class="team-bio">
-              Former Senior Staff Machine Learning Engineer at Flutterwave; ex-Andela Fellow. MSc Computer Science (UI).
-            </p>
-            <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="team-link">
-              <span>LinkedIn Profile</span> &rarr;
-            </a>
+            <span class="team-role">Co-Founder &amp; CTO</span>
+            <p class="team-bio">Machine learning and document extraction engineer. MSc Computer Science.</p>
           </div>
         </div>
-
-        <!-- VP Product -->
         <div class="team-cell">
-          <div class="team-img-wrap">
-            <img src="assets/img/vp-ngozi.jpg" alt="Ngozi Eze, VP Product">
-          </div>
-          <div class="team-info">
+          <div class="team-img-wrap"><img src="assets/img/vp-ngozi.jpg" alt="Ngozi Eze, Product"></div>
+          <div>
             <span class="team-name">Ngozi Eze</span>
-            <span class="team-role">VP, Product Management</span>
-            <p class="team-bio">
-              Former Head of Accounts Payable Systems at Shoprite Nigeria. Led electronic invoice processing across 25+ stores.
-            </p>
-            <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="team-link">
-              <span>LinkedIn Profile</span> &rarr;
-            </a>
+            <span class="team-role">Head of Product</span>
+            <p class="team-bio">Previously managed accounts payable workflows across multi-store retail chains.</p>
           </div>
         </div>
-
-        <!-- Head of Audit -->
         <div class="team-cell">
-          <div class="team-img-wrap">
-            <img src="assets/img/head-audit.jpg" alt="Tochukwu Okereke, Head of Audit">
-          </div>
-          <div class="team-info">
+          <div class="team-img-wrap"><img src="assets/img/head-audit.jpg" alt="Tochukwu Okereke, Audit Controls"></div>
+          <div>
             <span class="team-name">Tochukwu Okereke</span>
-            <span class="team-role">Head of Enterprise Audit</span>
-            <p class="team-bio">
-              Fellow Chartered Accountant (FCA). 11 years managing accounts payable and internal controls across Nigerian retail chains.
-            </p>
-            <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="team-link">
-              <span>LinkedIn Profile</span> &rarr;
-            </a>
+            <span class="team-role">Head of Audit Controls</span>
+            <p class="team-bio">Chartered accountant (FCA) focused on retail internal controls and vendor billing.</p>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Dramatic Architectural Footer -->
   <footer class="dramatic-footer">
-    <div class="footer-hero-banner">
-      <div class="container">
-        <div class="grid-index" style="color: #FFFFFF;">
-          <span style="color: #FFFFFF;">[ CORPORATE ASSURANCE &bull; RC 1984210 ]</span>
-        </div>
-        <h2 class="footer-hero-statement">
-          Audit Every Waybill. <br>
-          <span class="red">Protect Every Naira.</span>
-        </h2>
-        <p class="footer-hero-sub">
-          The deterministic three-way matching standard for African retail supermarkets, food chains, and FMCG distributors. Powered by Microsoft Azure.
-        </p>
-        <div style="display: flex; gap: 14px; flex-wrap: wrap;">
-          <a href="signup.html" class="btn-swiss-primary" style="background: var(--swiss-red); border-color: var(--swiss-red);">
-            <span>Start Free Audit [ &rarr; ]</span>
-          </a>
-          <a href="dashboard.html?packet=VCH-8821" class="btn-swiss-secondary" style="border-color: rgba(255, 255, 255, 0.3); color: #FFFFFF;">
-            <span>Live Specimen Inspection</span>
-          </a>
-        </div>
-      </div>
-    </div>
-
     <div class="container">
       <div class="footer-matrix-dark">
         <div class="footer-dark-cell">
-          <img src="assets/img/logo-white.svg?v=2" alt="Vouchra" style="height: 24px; margin-bottom: 6px;">
-          <p style="font-size: 13px; color: #A1A1AA; line-height: 1.6;">
-            Automated three-way invoice, physical goods received note, and purchase contract reconciliation. Built in Sabo Yaba, Lagos.
-          </p>
-          <div class="mono" style="font-size: 11px; color: #FFFFFF; line-height: 1.6;">
-            <strong>VOUCHRA TECHNOLOGIES LTD</strong><br>
-            CAC RC 1984210 &bull; TIN 24891044-0001<br>
+          <img src="assets/img/logo-white.svg?v=2" alt="Vouchra" style="height: 22px; width: fit-content;">
+          <div class="mono" style="font-size: 11px; color: #A1A1AA; line-height: 1.7;">
+            <strong style="color: #FFFFFF;">VOUCHRA TECHNOLOGIES LTD</strong><br>
             Plot 14, Commercial Avenue, Sabo Yaba, Lagos<br>
-            Direct: +234 1 888 4920 &bull; support@vouchra.com
+            +234 1 888 4920 &bull; hello@vouchra.com
           </div>
         </div>
-
         <div class="footer-dark-cell">
-          <div class="footer-dark-title">[ 01 ] PLATFORM</div>
+          <div class="footer-dark-title">PRODUCT</div>
           <div class="footer-dark-nav">
-            <a href="dashboard.html?packet=VCH-8821">Live Match Desk</a>
-            <a href="pricing.html">Subscription Pricing</a>
-            <a href="security.html">Azure Cloud Infrastructure</a>
-            <a href="about.html">Founders & Story</a>
-            <a href="signup.html">Open AP Workspace</a>
+            <a href="dashboard.html">Live Audit Desk</a>
+            <a href="pricing.html">Pricing</a>
+            <a href="security.html">Security &amp; Azure</a>
+            <a href="about.html">About</a>
           </div>
         </div>
-
         <div class="footer-dark-cell">
-          <div class="footer-dark-title">[ 02 ] STATUTORY & GOVERNANCE</div>
+          <div class="footer-dark-title">LEGAL</div>
           <div class="footer-dark-nav">
-            <a href="legal.html#privacy">NDPR Data Privacy</a>
-            <a href="security.html#soc2">SOC 2 Type II Controls</a>
-            <a href="legal.html#terms">Master Service Agreement</a>
-            <a href="legal.html#privacy">Data Sovereignty</a>
-            <a href="legal.html#sla">99.9% Uptime Guarantee</a>
+            <a href="legal.html#privacy">Privacy Policy</a>
+            <a href="legal.html#terms">Terms Summary</a>
+            <a href="security.html">Data Security</a>
           </div>
         </div>
-
         <div class="footer-dark-cell">
-          <div class="footer-dark-title">[ 03 ] INFRASTRUCTURE</div>
-          <div style="display: flex; flex-direction: column; gap: 8px; font-family: var(--font-mono); font-size: 11px;">
-            <div style="display: flex; justify-content: space-between;">
-              <span style="color: #71717A;">MATCH CLUSTER:</span>
-              <span style="color: var(--swiss-green); font-weight: 700;">OPERATIONAL</span>
-            </div>
-            <div style="display: flex; justify-content: space-between;">
-              <span style="color: #71717A;">AZURE OCR:</span>
-              <span style="color: var(--swiss-green); font-weight: 700;">99.98% UPTIME</span>
-            </div>
-            <div style="display: flex; justify-content: space-between;">
-              <span style="color: #71717A;">CLOUD REGION:</span>
-              <span style="color: #FFFFFF;">WEST EUROPE (AKS)</span>
-            </div>
-            <div style="display: flex; justify-content: space-between;">
-              <span style="color: #71717A;">AVG LATENCY:</span>
-              <span style="color: #FFFFFF;">1.18 SECONDS</span>
-            </div>
+          <div class="footer-dark-title">ARCHITECTURE</div>
+          <div class="mono" style="display: flex; flex-direction: column; gap: 8px; font-size: 11px; color: #A1A1AA;">
+            <div>BUILT FOR: <span style="color: #FFFFFF;">MICROSOFT AZURE</span></div>
+            <div>STAGE: <span style="color: #5EEAD4;">MVP PILOT OPEN</span></div>
           </div>
         </div>
       </div>
-
-      <div class="footer-giant-wordmark-bar">
-        <div class="footer-giant-wordmark">
-          VOUCHRA. LEADERSHIP.
-        </div>
-      </div>
-
       <div class="footer-dark-bottom">
-        <div>&copy; 2026 VOUCHRA TECHNOLOGIES LTD (RC 1984210). ALL RIGHTS RESERVED.</div>
-        <div style="display: flex; gap: 24px;">
-          <a href="legal.html#privacy" style="color: #A1A1AA;">Privacy Policy</a>
-          <a href="legal.html#terms" style="color: #A1A1AA;">Terms of Service</a>
-        </div>
+        <div>&copy; 2026 VOUCHRA TECHNOLOGIES LTD. ALL RIGHTS RESERVED.</div>
+        <div style="display: flex; gap: 20px;"><a href="about.html">ABOUT</a><a href="security.html">SECURITY</a><a href="legal.html">LEGAL</a></div>
       </div>
     </div>
   </footer>
-
-  <script src="assets/motion.js"></script>
+  <script src="assets/motion.js?v=8"></script>
 </body>
 </html>

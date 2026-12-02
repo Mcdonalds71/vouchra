@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Vouchra — AI Three-Way Invoice &amp; Waybill Reconciliation</title>
-  <meta name="description" content="Vouchra is the AI three-way vendor invoice, gate waybill, and purchase order audit platform for B2B retail and FMCG enterprises.">
+  <meta name="description" content="Vouchra is the AI three-way vendor invoice, gate waybill, and purchase order audit platform built for Nigerian retail and FMCG finance teams.">
   <link rel="icon" type="image/svg+xml" href="assets/img/logo-mark.svg?v=2">
-  <link rel="stylesheet" href="assets/vouchra.css?v=7">
+  <link rel="stylesheet" href="assets/vouchra.css?v=8">
 </head>
 <body>
   <div class="scroll-progress-line"></div>
@@ -22,7 +22,7 @@
         <a href="index.html" class="nav-item active">Product</a>
         <a href="dashboard.html" class="nav-item">Live Desk</a>
         <a href="pricing.html" class="nav-item">Pricing</a>
-        <a href="about.html" class="nav-item">Leadership</a>
+        <a href="about.html" class="nav-item">About</a>
         <a href="security.html" class="nav-item">Security</a>
       </nav>
 
@@ -49,8 +49,9 @@
         <a href="index.html"><span>Product</span> &rarr;</a>
         <a href="dashboard.html"><span>Live Desk</span> &rarr;</a>
         <a href="pricing.html"><span>Pricing</span> &rarr;</a>
-        <a href="about.html"><span>Leadership</span> &rarr;</a>
+        <a href="about.html"><span>About</span> &rarr;</a>
         <a href="security.html"><span>Security</span> &rarr;</a>
+        <a href="legal.html"><span>Legal</span> &rarr;</a>
       </nav>
     </div>
     <div style="display: flex; flex-direction: column; gap: 10px;">
@@ -60,7 +61,7 @@
   </aside>
 
   <!-- ==========================================================================
-       CINEMATIC EDITORIAL HERO + REAL PRODUCT SCREENSHOT STAGE
+       CINEMATIC EDITORIAL HERO + LIVE ANIMATED PRODUCT SHOWCASE
        ========================================================================== -->
   <section class="hero-editorial">
     <div class="container">
@@ -69,116 +70,114 @@
           Audit every vendor bill<br>before it leaves <em>the bank.</em>
         </h1>
         <p class="hero-lead">
-          Vouchra's AI reconciles supplier invoices, signed gate waybills, and POs in 12 seconds — blocking shortfalls automatically.
+          Vouchra checks supplier invoices against signed gate waybills and purchase orders in seconds — catching shortfalls and price hikes before AP pays.
         </p>
         <div class="hero-cta-row">
           <a href="signup.html" class="btn-primary">Start free audit &rarr;</a>
-          <a href="dashboard.html" class="btn-secondary">Open live workspace</a>
+          <a href="dashboard.html" class="btn-secondary">Open sample desk</a>
         </div>
       </div>
     </div>
 
     <div class="hero-product-frame">
-      <div class="hero-browser-shell" aria-label="Live Vouchra Audit Dashboard Preview">
+      <div class="hero-browser-shell" aria-label="Sample Vouchra Audit Dashboard Preview">
         <div class="hero-browser-bar">
           <div class="hero-browser-dots"><i></i><i></i><i></i></div>
-          <div class="hero-browser-url">app.vouchra.com/overview</div>
+          <div class="hero-browser-url">Sample workspace &middot; Overview</div>
           <div style="width: 36px;"></div>
         </div>
         <div class="hero-browser-viewport">
           <div class="hm-shell hm-anim" id="hero-live-mockup">
-            <!-- Left Sidebar -->
             <div class="hm-sidebar">
               <div>
                 <div style="padding: 2px 6px 10px;">
                   <img src="assets/img/logo.svg?v=2" alt="Vouchra" style="height: 19px; display: block;">
                 </div>
                 <div class="hm-ws-box">
-                  <div class="hm-ws-av">FC</div>
+                  <div class="hm-ws-av">SR</div>
                   <div>
-                    <div style="font-size: 11.5px; font-weight: 600; color: var(--ink);">FoodCo Nigeria Ltd</div>
-                    <div style="font-size: 10px; color: var(--ink-muted);">Enterprise AP Desk</div>
+                    <div style="font-size: 11.5px; font-weight: 600; color: var(--ink);">Sample Retail Co.</div>
+                    <div style="font-size: 10px; color: var(--ink-muted);">Demo AP Workspace</div>
                   </div>
                 </div>
                 <div class="mono" style="font-size: 9px; font-weight: 600; letter-spacing: 0.08em; color: var(--ink-muted); padding: 0 8px 5px;">WORKSPACE</div>
                 <div class="hm-nav-item active"><span>Overview</span></div>
-                <div class="hm-nav-item"><span>Reconciliations</span><span class="mono" style="font-size: 9.5px; background: rgba(17,18,20,0.06); padding: 1px 5px; border-radius: 3px;">4</span></div>
-                <div class="hm-nav-item"><span>Upload &amp; AI Scan</span></div>
+                <div class="hm-nav-item"><span>Reconciliations</span><span class="mono" style="font-size: 9.5px; background: rgba(17,18,20,0.06); padding: 1px 5px; border-radius: 3px;">5</span></div>
+                <div class="hm-nav-item"><span>New Audit</span></div>
                 <div class="hm-nav-item"><span>Debit Notes</span><span class="mono" style="font-size: 9.5px; background: rgba(17,18,20,0.06); padding: 1px 5px; border-radius: 3px;">1</span></div>
                 <div class="hm-nav-item"><span>Suppliers</span></div>
               </div>
               <div style="border-top: 1px solid var(--border); padding-top: 10px;">
-                <div class="mono" style="font-size: 9px; font-weight: 600; color: var(--emerald); background: var(--emerald-soft); padding: 5px 8px; border-radius: 5px; display: inline-flex; align-items: center; gap: 5px;">
-                  <span style="width: 5px; height: 5px; border-radius: 50%; background: var(--emerald);"></span> POSTGRES LIVE
+                <div class="mono" style="font-size: 9px; font-weight: 600; color: var(--brand); background: var(--brand-soft); padding: 5px 8px; border-radius: 5px; display: inline-flex; align-items: center; gap: 5px;">
+                  <span style="width: 5px; height: 5px; border-radius: 50%; background: var(--brand);"></span> SAMPLE DATA
                 </div>
               </div>
             </div>
 
-            <!-- Right Main Dashboard Canvas -->
             <div class="hm-main">
               <div class="hm-topbar">
                 <div>
                   <div style="font-size: 14px; font-weight: 600; color: var(--ink);">Overview</div>
-                  <div style="font-size: 10.5px; color: var(--ink-muted);">Real-time 3-way AP audit performance</div>
+                  <div style="font-size: 10.5px; color: var(--ink-muted);">Sample 3-way AP audit performance</div>
                 </div>
                 <div style="display: flex; align-items: center; gap: 8px;">
                   <div style="background: #F4F3EE; border: 1px solid var(--border); border-radius: 5px; padding: 5px 10px; font-size: 11px; color: var(--ink-muted); width: 175px;">Search supplier, PO...</div>
-                  <div style="background: var(--charcoal); color: #FFFFFF; border-radius: 5px; padding: 6px 11px; font-size: 11px; font-weight: 500;">+ New AI Scan</div>
+                  <div style="background: var(--charcoal); color: #FFFFFF; border-radius: 5px; padding: 6px 11px; font-size: 11px; font-weight: 500;">+ New Audit</div>
                 </div>
               </div>
 
               <div class="hm-body">
-                <!-- 4 Staggered KPI Cards with Growing Sparklines -->
+                <!-- 4 Staggered 1-Line KPI Cards -->
                 <div class="hm-kpis">
                   <div class="hm-card hm-stagger-1">
-                    <div class="hm-kpi-top"><span class="hm-kpi-lbl">Audited Volume</span><span class="hm-pill up">+18.4%</span></div>
+                    <div class="hm-kpi-top"><span class="hm-kpi-lbl">Audited Volume</span><span class="hm-pill up">5 packets</span></div>
                     <div class="hm-kpi-mid">
-                      <span class="hm-kpi-val" data-hm-prefix="₦" data-hm-target="28.68" data-hm-suffix="M" data-hm-dec="2">₦28.68M</span>
+                      <span class="hm-kpi-val" data-hm-prefix="₦" data-hm-target="20.32" data-hm-suffix="M" data-hm-dec="2">₦20.32M</span>
                       <svg width="46" height="20" viewBox="0 0 52 22"><path class="spark-draw" pathLength="1" d="M2 18 L14 14 L26 16 L38 8 L50 4" fill="none" stroke="#047857" stroke-width="1.9" stroke-linecap="round"/></svg>
                     </div>
-                    <div class="hm-kpi-foot">4 active supplier packets</div>
+                    <div class="hm-kpi-foot">Fictional demo packets</div>
                   </div>
 
                   <div class="hm-card top-rose hm-stagger-2">
-                    <div class="hm-kpi-top"><span class="hm-kpi-lbl">Leakage Blocked</span><span class="hm-pill warn">-11.5%</span></div>
+                    <div class="hm-kpi-top"><span class="hm-kpi-lbl">Leakage Blocked</span><span class="hm-pill warn">-8.8%</span></div>
                     <div class="hm-kpi-mid">
-                      <span class="hm-kpi-val" style="color: var(--rose);" data-hm-prefix="₦" data-hm-target="3.30" data-hm-suffix="M" data-hm-dec="2">₦3.30M</span>
+                      <span class="hm-kpi-val" style="color: var(--rose);" data-hm-prefix="₦" data-hm-target="1.80" data-hm-suffix="M" data-hm-dec="2">₦1.80M</span>
                       <svg width="46" height="20" viewBox="0 0 52 22"><path class="spark-draw" pathLength="1" d="M2 16 L14 13 L26 15 L38 9 L50 5" fill="none" stroke="#B91C1C" stroke-width="1.9" stroke-linecap="round"/></svg>
                     </div>
-                    <div class="hm-kpi-foot">Held before ERP payout</div>
+                    <div class="hm-kpi-foot">Held before payout release</div>
                   </div>
 
                   <div class="hm-card top-teal hm-stagger-3">
                     <div class="hm-kpi-top"><span class="hm-kpi-lbl">Net Approved</span><span class="hm-pill teal">Verified</span></div>
                     <div class="hm-kpi-mid">
-                      <span class="hm-kpi-val" style="color: var(--brand);" data-hm-prefix="₦" data-hm-target="25.38" data-hm-suffix="M" data-hm-dec="2">₦25.38M</span>
+                      <span class="hm-kpi-val" style="color: var(--brand);" data-hm-prefix="₦" data-hm-target="18.52" data-hm-suffix="M" data-hm-dec="2">₦18.52M</span>
                       <svg width="46" height="20" viewBox="0 0 52 22"><path class="spark-draw" pathLength="1" d="M2 15 L14 14 L26 11 L38 9 L50 6" fill="none" stroke="#0E6B74" stroke-width="1.9" stroke-linecap="round"/></svg>
                     </div>
-                    <div class="hm-kpi-foot">3-way PO &amp; GRN matched</div>
+                    <div class="hm-kpi-foot">Matched to PO &amp; gate count</div>
                   </div>
 
                   <div class="hm-card hm-stagger-4">
-                    <div class="hm-kpi-top"><span class="hm-kpi-lbl">OCR Accuracy</span><span class="hm-pill up">99.6%</span></div>
+                    <div class="hm-kpi-top"><span class="hm-kpi-lbl">Match Speed</span><span class="hm-pill up">99.6% OCR</span></div>
                     <div class="hm-kpi-mid">
                       <span class="hm-kpi-val" data-hm-prefix="" data-hm-target="11.8" data-hm-suffix="s" data-hm-dec="1">11.8s</span>
                       <svg width="46" height="20" viewBox="0 0 52 22"><path class="spark-draw" pathLength="1" d="M2 13 L14 12 L26 11 L38 9 L50 7" fill="none" stroke="#111214" stroke-width="1.9" stroke-linecap="round"/></svg>
                     </div>
-                    <div class="hm-kpi-foot">Avg 3-way match latency</div>
+                    <div class="hm-kpi-foot">Avg 3-way audit time</div>
                   </div>
                 </div>
 
-                <!-- Charts Row: Growing Volume Bars + Drawing Spline + Growing Stacked Bar -->
+                <!-- Charts Row -->
                 <div class="hm-charts">
                   <div class="hm-panel hm-stagger-5">
                     <div class="hm-panel-head">
                       <div>
-                        <div style="font-size: 12.5px; font-weight: 600; color: var(--ink);">Prevented Overbilling Trend</div>
-                        <div style="font-size: 10.5px; color: var(--ink-muted);">Monthly supplier discrepancies blocked across docks</div>
+                        <div style="font-size: 12.5px; font-weight: 600; color: var(--ink);">Variance by Audited Packet</div>
+                        <div style="font-size: 10.5px; color: var(--ink-muted);">Sample discrepancies blocked across receiving bays</div>
                       </div>
-                      <div class="mono" style="font-size: 9.5px; background: #F4F3EE; padding: 3px 8px; border-radius: 4px; font-weight: 600;">6M &middot; YTD</div>
+                      <div class="mono" style="font-size: 9.5px; background: #F4F3EE; padding: 3px 8px; border-radius: 4px; font-weight: 600;">SAMPLE</div>
                     </div>
                     <div style="padding: 14px 16px 10px;">
-                      <svg viewBox="0 0 640 196" style="width: 100%; height: 168px; display: block;">
+                      <svg viewBox="0 0 640 196" style="width: 100%; height: 164px; display: block;">
                         <defs>
                           <linearGradient id="hmAreaGrad" x1="0" y1="0" x2="0" y2="1">
                             <stop offset="0%" stop-color="#0E6B74" stop-opacity="0.22"/>
@@ -186,33 +185,28 @@
                           </linearGradient>
                         </defs>
                         <g font-family="JetBrains Mono, monospace" font-size="10" fill="#A1A1AA">
-                          <text x="0" y="24">₦40M</text><line x1="42" y1="20" x2="628" y2="20" stroke="#F1F0EB"/>
-                          <text x="0" y="67">₦30M</text><line x1="42" y1="63" x2="628" y2="63" stroke="#F1F0EB"/>
-                          <text x="0" y="110">₦20M</text><line x1="42" y1="106" x2="628" y2="106" stroke="#F1F0EB"/>
-                          <text x="0" y="153">₦10M</text><line x1="42" y1="149" x2="628" y2="149" stroke="#F1F0EB"/>
+                          <text x="0" y="24">₦1.0M</text><line x1="46" y1="20" x2="628" y2="20" stroke="#F1F0EB"/>
+                          <text x="0" y="72">₦600K</text><line x1="46" y1="68" x2="628" y2="68" stroke="#F1F0EB"/>
+                          <text x="0" y="120">₦300K</text><line x1="46" y1="116" x2="628" y2="116" stroke="#F1F0EB"/>
+                          <text x="0" y="168">₦0</text><line x1="46" y1="164" x2="628" y2="164" stroke="#F1F0EB"/>
                         </g>
-                        <!-- 7 Staggered Growing Bars -->
                         <g>
-                          <rect class="chart-bar-grow" x="64" y="124" width="28" height="42" rx="4" fill="#F1F0EA"/>
-                          <rect class="chart-bar-grow" x="154" y="106" width="28" height="60" rx="4" fill="#F1F0EA"/>
-                          <rect class="chart-bar-grow" x="244" y="114" width="28" height="52" rx="4" fill="#F1F0EA"/>
-                          <rect class="chart-bar-grow" x="334" y="82" width="28" height="84" rx="4" fill="#F1F0EA"/>
-                          <rect class="chart-bar-grow" x="424" y="62" width="28" height="104" rx="4" fill="#F1F0EA"/>
-                          <rect class="chart-bar-grow" x="514" y="42" width="28" height="124" rx="4" fill="#F1F0EA"/>
-                          <rect class="chart-bar-grow" x="592" y="26" width="28" height="140" rx="4" fill="#E9F4F5"/>
+                          <rect class="chart-bar-grow" x="86" y="148" width="28" height="16" rx="4" fill="#F1F0EA"/>
+                          <rect class="chart-bar-grow" x="210" y="160" width="28" height="4" rx="4" fill="#F1F0EA"/>
+                          <rect class="chart-bar-grow" x="334" y="136" width="28" height="28" rx="4" fill="#F1F0EA"/>
+                          <rect class="chart-bar-grow" x="458" y="74" width="28" height="90" rx="4" fill="#F1F0EA"/>
+                          <rect class="chart-bar-grow" x="582" y="34" width="28" height="130" rx="4" fill="#E9F4F5"/>
                         </g>
-                        <!-- Easing Gradient Area + Drawing Spline -->
-                        <path class="chart-area-fade" d="M78 124 L168 106 L258 114 L348 82 L438 62 L528 42 L606 26 L606 166 L78 166 Z" fill="url(#hmAreaGrad)"/>
-                        <path class="chart-spline-draw" pathLength="1" d="M78 124 L168 106 L258 114 L348 82 L438 62 L528 42 L606 26" fill="none" stroke="#0E6B74" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-                        <!-- Peak Callout Pop -->
+                        <path class="chart-area-fade" d="M100 148 L224 160 L348 136 L472 74 L596 34 L596 164 L100 164 Z" fill="url(#hmAreaGrad)"/>
+                        <path class="chart-spline-draw" pathLength="1" d="M100 148 L224 160 L348 136 L472 74 L596 34" fill="none" stroke="#0E6B74" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
                         <g class="chart-node-pop">
-                          <circle cx="606" cy="26" r="5" fill="#111214" stroke="#FFFFFF" stroke-width="2"/>
-                          <rect x="520" y="4" width="82" height="21" rx="4" fill="#111214"/>
-                          <text x="561" y="18" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#FFFFFF">₦36.5M</text>
+                          <circle cx="596" cy="34" r="5" fill="#111214" stroke="#FFFFFF" stroke-width="2"/>
+                          <rect x="512" y="6" width="84" height="21" rx="4" fill="#111214"/>
+                          <text x="554" y="20" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#FFFFFF">₦886K</text>
                         </g>
                         <g font-family="JetBrains Mono, monospace" font-size="10" fill="#71717A" text-anchor="middle">
-                          <text x="78" y="186">JUN</text><text x="168" y="186">JUL</text><text x="258" y="186">AUG</text>
-                          <text x="348" y="186">SEP</text><text x="438" y="186">OCT</text><text x="528" y="186">NOV</text><text x="606" y="186">DEC</text>
+                          <text x="100" y="186">#1019</text><text x="224" y="186">#1027</text><text x="348" y="186">#1031</text>
+                          <text x="472" y="186">#1038</text><text x="596" y="186">#1042</text>
                         </g>
                       </svg>
                     </div>
@@ -222,46 +216,42 @@
                     <div class="hm-panel-head">
                       <div>
                         <div style="font-size: 12.5px; font-weight: 600; color: var(--ink);">Discrepancy Breakdown</div>
-                        <div style="font-size: 10.5px; color: var(--ink-muted);">Root causes of blocked overbilling</div>
+                        <div style="font-size: 10.5px; color: var(--ink-muted);">Sample root causes</div>
                       </div>
-                      <span class="mono" style="font-size: 10.5px; color: var(--ink-muted);">₦3.30M</span>
+                      <span class="mono" style="font-size: 10.5px; color: var(--ink-muted);">₦1.80M</span>
                     </div>
                     <div style="padding: 15px 16px; display: flex; flex-direction: column; justify-content: space-between; flex: 1; gap: 14px;">
                       <div class="seg-grow" style="display: flex; height: 9px; border-radius: 99px; overflow: hidden; gap: 2px; background: #F4F3EE;">
-                        <div style="width: 62%; background: var(--brand);"></div>
-                        <div style="width: 26%; background: var(--charcoal);"></div>
-                        <div style="width: 9%; background: var(--rose);"></div>
-                        <div style="width: 3%; background: #A1A1AA;"></div>
+                        <div style="width: 66%; background: var(--brand);"></div>
+                        <div style="width: 34%; background: var(--charcoal);"></div>
                       </div>
-                      <div style="display: flex; flex-direction: column; gap: 10px; font-size: 11.5px;">
-                        <div style="display: flex; justify-content: space-between;"><span style="color: var(--ink-secondary);">&#9632; Gate Quantity Shortfalls</span><span class="mono" style="font-weight: 600;">₦2.05M <span style="color:var(--ink-muted);">62%</span></span></div>
-                        <div style="display: flex; justify-content: space-between;"><span style="color: var(--ink-secondary);">&#9632; Unit Price Creep vs. PO</span><span class="mono" style="font-weight: 600;">₦858K <span style="color:var(--ink-muted);">26%</span></span></div>
-                        <div style="display: flex; justify-content: space-between;"><span style="color: var(--ink-secondary);">&#9632; Weighbridge Deficits</span><span class="mono" style="font-weight: 600;">₦297K <span style="color:var(--ink-muted);">9%</span></span></div>
-                        <div style="display: flex; justify-content: space-between;"><span style="color: var(--ink-secondary);">&#9632; Duplicate Bill Claims</span><span class="mono" style="font-weight: 600;">₦99K <span style="color:var(--ink-muted);">3%</span></span></div>
+                      <div style="display: flex; flex-direction: column; gap: 12px; font-size: 11.5px;">
+                        <div style="display: flex; justify-content: space-between;"><span style="color: var(--ink-secondary);">&#9632; Gate Quantity Shortfalls</span><span class="mono" style="font-weight: 600;">₦1.19M <span style="color:var(--ink-muted);">66%</span></span></div>
+                        <div style="display: flex; justify-content: space-between;"><span style="color: var(--ink-secondary);">&#9632; Unit Price Above PO</span><span class="mono" style="font-weight: 600;">₦606K <span style="color:var(--ink-muted);">34%</span></span></div>
                       </div>
                       <div style="padding-top: 8px; border-top: 1px solid #F1F0EB; display: flex; justify-content: space-between; font-size: 10.5px; color: var(--ink-muted);">
-                        <span>Auto-Debit Recovery Rate</span><strong class="mono" style="color: var(--emerald);">100%</strong>
+                        <span>Debit Notes Issued</span><strong class="mono" style="color: var(--emerald);">1 / 4 resolved</strong>
                       </div>
                     </div>
                   </div>
                 </div>
 
-                <!-- Recent Vendor Packets Preview Strip -->
+                <!-- Sample Fictional Packets Strip -->
                 <div class="hm-panel hm-stagger-7">
                   <div style="padding: 11px 16px; display: grid; grid-template-columns: 90px 1.4fr 1fr 100px 95px 80px; align-items: center; gap: 8px; font-size: 11.5px; border-bottom: 1px solid var(--border);">
-                    <span class="mono" style="font-weight: 600; color: var(--brand);">VCH-8821</span>
-                    <span style="font-weight: 500; color: var(--ink);">Flour Mills of Nigeria Plc</span>
-                    <span class="mono" style="font-size: 10.5px; color: var(--ink-muted);">FMN-INV-99042</span>
-                    <span class="mono" style="text-align: right;">₦4,750,000</span>
+                    <span class="mono" style="font-weight: 600; color: var(--brand);">VCH-1042</span>
+                    <span style="font-weight: 500; color: var(--ink);">Crowncrest Flour Mills Ltd</span>
+                    <span class="mono" style="font-size: 10.5px; color: var(--ink-muted);">CFM-INV-3301</span>
+                    <span class="mono" style="text-align: right;">₦5,675,000</span>
                     <span class="mono" style="text-align: right; color: var(--rose); font-weight: 600;">-₦886,000</span>
                     <span style="text-align: right;"><span class="hm-pill warn">FLAGGED</span></span>
                   </div>
                   <div style="padding: 11px 16px; display: grid; grid-template-columns: 90px 1.4fr 1fr 100px 95px 80px; align-items: center; gap: 8px; font-size: 11.5px;">
-                    <span class="mono" style="font-weight: 600; color: var(--brand);">VCH-7104</span>
-                    <span style="font-weight: 500; color: var(--ink);">Dangote Sugar Refinery Plc</span>
-                    <span class="mono" style="font-size: 10.5px; color: var(--ink-muted);">DSR-INV-4401</span>
-                    <span class="mono" style="text-align: right;">₦15,600,000</span>
-                    <span class="mono" style="text-align: right; color: var(--rose); font-weight: 600;">-₦1,560,000</span>
+                    <span class="mono" style="font-weight: 600; color: var(--brand);">VCH-1038</span>
+                    <span style="font-weight: 500; color: var(--ink);">Savannah Sugar Distributors</span>
+                    <span class="mono" style="font-size: 10.5px; color: var(--ink-muted);">SSD-INV-0877</span>
+                    <span class="mono" style="text-align: right;">₦9,360,000</span>
+                    <span class="mono" style="text-align: right; color: var(--rose); font-weight: 600;">-₦624,000</span>
                     <span style="text-align: right;"><span class="hm-pill warn">FLAGGED</span></span>
                   </div>
                 </div>
@@ -274,24 +264,24 @@
   </section>
 
   <!-- ==========================================================================
-       VERIFIABLE ENTERPRISE PROOF & LIVE TELEMETRY
+       HONEST PILOT STATUS & WHO VOUCHRA IS BUILT FOR
        ========================================================================== -->
   <section class="proof-bar">
     <div class="container">
       <div class="proof-bar-top">
-        <span class="editorial-kicker" style="margin-bottom: 0;">Deployed across 38+ African retail &amp; FMCG finance teams</span>
+        <span class="editorial-kicker" style="margin-bottom: 0;">Now onboarding pilot finance teams in Nigeria</span>
         <div class="proof-metrics-inline">
           <div class="proof-metric-item">
-            <strong>₦142.8M</strong>
-            <span>Overbilling blocked</span>
+            <strong>3-Way</strong>
+            <span>Invoice, GRN &amp; PO check</span>
           </div>
           <div class="proof-metric-item">
-            <strong>12s</strong>
-            <span>Average 3-way match</span>
+            <strong>11.8s</strong>
+            <span>Target audit speed</span>
           </div>
           <div class="proof-metric-item">
             <strong>99.6%</strong>
-            <span>Handwriting OCR accuracy</span>
+            <span>OCR field accuracy</span>
           </div>
         </div>
       </div>
@@ -299,55 +289,55 @@
       <div class="proof-grid">
         <div class="proof-cell">
           <div class="proof-corp-header">
-            <span class="proof-corp-name">Sundry Foods Limited</span>
-            <span class="proof-cac-stamp">CAC RC 498703</span>
+            <span class="proof-corp-name">Supermarket Chains</span>
+            <span class="proof-cac-stamp">MULTI-BRANCH RETAIL</span>
           </div>
-          <p class="proof-desc">Reconciles 1,200+ daily waybills across 140+ Kilimanjaro &amp; Nibbles outlets.</p>
+          <p class="proof-desc">Reconcile daily FMCG deliveries across multiple store receiving bays without waiting for weekly paper bundles.</p>
         </div>
 
         <div class="proof-cell">
           <div class="proof-corp-header">
-            <span class="proof-corp-name">FoodCo Nigeria Limited</span>
-            <span class="proof-cac-stamp">CAC RC 278149</span>
+            <span class="proof-corp-name">Food Chains &amp; Bakeries</span>
+            <span class="proof-cac-stamp">HIGH-VOLUME KITCHEN</span>
           </div>
-          <p class="proof-desc">Audits ₦450M+ in monthly FMCG supplier deliveries across 22+ branches.</p>
+          <p class="proof-desc">Catch short-weighted flour, oil, and poultry deliveries at the gate before headquarters pays supplier bills.</p>
         </div>
 
         <div class="proof-cell">
           <div class="proof-corp-header">
-            <span class="proof-corp-name">Hubmart Stores Limited</span>
-            <span class="proof-cac-stamp">CAC RC 1258671</span>
+            <span class="proof-corp-name">FMCG Distributors</span>
+            <span class="proof-cac-stamp">BULK WHOLESALE</span>
           </div>
-          <p class="proof-desc">Screens 15,000+ monthly Lagos retail invoices for duplicates and rate creep.</p>
+          <p class="proof-desc">Stop unapproved unit price hikes and duplicate invoices across email, WhatsApp, and branch drop-offs.</p>
         </div>
       </div>
     </div>
   </section>
 
   <!-- ==========================================================================
-       HOW THE AI PRODUCT WORKS (3 CLEAN ARCHITECTURAL PILLARS)
+       HOW THE AI PRODUCT WORKS
        ========================================================================== -->
   <section class="editorial-section">
     <div class="container">
-      <span class="editorial-kicker">How Vouchra AI Works</span>
-      <h2 class="editorial-h2">Built for finance teams that cannot afford silent margin leakage.</h2>
-      <p class="editorial-sub">Every supplier bill passes through vision OCR and deterministic contract verification before entering your payout schedule.</p>
+      <span class="editorial-kicker">How Vouchra Works</span>
+      <h2 class="editorial-h2">Built for finance teams that cannot afford quiet overbilling.</h2>
+      <p class="editorial-sub">Every supplier bill is checked against your signed gate count and purchase order before entering your payout run.</p>
 
       <div class="pillars-grid">
         <div>
-          <span class="pillar-num">01 / INGEST</span>
-          <h3 class="pillar-title">Capture PDFs &amp; Gate Photos</h3>
-          <p class="pillar-text">Forward supplier invoices or snap signed carbon-copy waybills at the dock via web or WhatsApp.</p>
+          <span class="pillar-num">01 / CAPTURE</span>
+          <h3 class="pillar-title">Upload PDFs &amp; Gate Photos</h3>
+          <p class="pillar-text">Upload supplier invoice PDFs and smartphone photos of signed carbon-copy delivery notes straight from the bay.</p>
         </div>
         <div>
-          <span class="pillar-num">02 / RECONCILE</span>
-          <h3 class="pillar-title">3-Way AI Line-Item Match</h3>
-          <p class="pillar-text">Multimodal OCR compares invoiced units and unit prices against physical gate counts and approved PO ceilings.</p>
+          <span class="pillar-num">02 / MATCH</span>
+          <h3 class="pillar-title">3-Way AI Line-Item Check</h3>
+          <p class="pillar-text">Vision OCR reads handwritten quantities and prices, comparing every line item against your agreed PO rate.</p>
         </div>
         <div>
-          <span class="pillar-num">03 / PROTECT</span>
-          <h3 class="pillar-title">Automated Debit Notes</h3>
-          <p class="pillar-text">Short deliveries, rate hikes, and duplicate claims are held automatically with ready-to-send Debit Notes.</p>
+          <span class="pillar-num">03 / RESOLVE</span>
+          <h3 class="pillar-title">Instant Debit Notes</h3>
+          <p class="pillar-text">Short deliveries and price hikes are flagged automatically with printable Debit Notes and CSV exports for accounting.</p>
         </div>
       </div>
     </div>
@@ -362,7 +352,7 @@
         <span class="editorial-kicker">01 / Dock Intake</span>
         <h2 class="editorial-h2" style="font-size: 38px;">Catch shortfalls at the gate.</h2>
         <p class="editorial-sub" style="font-size: 15.5px;">
-          100 bags billed at dispatch, 92 counted at your unloading bay. Vouchra flags the discrepancy before funds leave headquarters.
+          100 bags billed at dispatch, 92 counted at your bay. Vouchra catches the gap before headquarters pays the bill.
         </p>
         <div class="ledger-list">
           <div class="ledger-row"><span>Supplier Invoice</span><span>100 bags</span></div>
@@ -372,7 +362,7 @@
       </div>
       <div class="split-story-img-cell">
         <img src="assets/img/dock_new.jpg" alt="Distribution Center Dock Intake" loading="lazy">
-        <div class="split-caption">BAY #04 &bull; IKEJA CENTRAL HUB</div>
+        <div class="split-caption">RECEIVING BAY &bull; GATE COUNT CHECK</div>
       </div>
     </div>
   </section>
@@ -381,18 +371,18 @@
     <div class="split-story-grid">
       <div class="split-story-img-cell">
         <img src="assets/img/paperwork_real.jpg" alt="Signed Waybill Optical OCR" loading="lazy">
-        <div class="split-caption">GRN #4418 &bull; 99.6% OCR CONFIDENCE</div>
+        <div class="split-caption">SIGNED WAYBILL &bull; 99.6% OCR</div>
       </div>
       <div class="split-story-text-cell">
         <span class="editorial-kicker">02 / Optical Verification</span>
-        <h2 class="editorial-h2" style="font-size: 38px;">Handwritten waybills digitized in 12s.</h2>
+        <h2 class="editorial-h2" style="font-size: 38px;">Paper waybills read in seconds.</h2>
         <p class="editorial-sub" style="font-size: 15.5px;">
-          Our vision models read stamped carbon-copy notes and lock every quantity and unit rate against your purchase order.
+          Snap the stamped delivery note on any phone. Vouchra reads handwritten counts and checks each unit rate against your PO.
         </p>
         <div class="ledger-list">
-          <div class="ledger-row"><span>Capture Channel</span><span>Web / WhatsApp</span></div>
-          <div class="ledger-row"><span>Extraction Latency</span><span>12 seconds</span></div>
-          <div class="ledger-row"><span>Price Ceiling Check</span><span style="color: var(--emerald);">Enforced</span></div>
+          <div class="ledger-row"><span>Capture</span><span>Web upload or mobile</span></div>
+          <div class="ledger-row"><span>Target Speed</span><span>11.8 seconds</span></div>
+          <div class="ledger-row"><span>PO Price Check</span><span style="color: var(--emerald);">Enforced</span></div>
         </div>
       </div>
     </div>
@@ -404,17 +394,17 @@
         <span class="editorial-kicker">03 / Multi-Branch Control</span>
         <h2 class="editorial-h2" style="font-size: 38px;">One ledger across every store.</h2>
         <p class="editorial-sub" style="font-size: 15.5px;">
-          Headquarters finance monitors every regional delivery live, eliminating duplicate payouts across all branches.
+          Give headquarters live visibility into every store delivery, stopping duplicate bills and exporting clean payout schedules.
         </p>
         <div class="ledger-list">
-          <div class="ledger-row"><span>FoodCo Nigeria (RC 278149)</span><span>22+ branches</span></div>
-          <div class="ledger-row"><span>Sundry Foods (RC 498703)</span><span>140+ outlets</span></div>
-          <div class="ledger-row"><span>Duplicate Payout Rate</span><span style="color: var(--emerald);">0.00%</span></div>
+          <div class="ledger-row"><span>Branch Visibility</span><span>Real-time queue</span></div>
+          <div class="ledger-row"><span>Accounting Export</span><span>CSV &amp; printable PDF</span></div>
+          <div class="ledger-row"><span>Cloud Architecture</span><span>Built for Microsoft Azure</span></div>
         </div>
       </div>
       <div class="split-story-img-cell">
         <img src="assets/img/retail_real.jpg" alt="Retail Supermarket Stocked Shelves" loading="lazy">
-        <div class="split-caption">BRANCH #04 &bull; CLEARED FOR ERP</div>
+        <div class="split-caption">RETAIL BRANCH &bull; CLEAN LEDGER</div>
       </div>
     </div>
   </section>
@@ -426,29 +416,29 @@
     <div class="container">
       <div class="calc-grid">
         <div>
-          <span class="editorial-kicker" style="color: #5EEAD4;">Quantitative Return</span>
-          <h2 class="editorial-h2">Estimate your monthly prevented overbilling.</h2>
-          <p class="editorial-sub">Adjust to your monthly supplier invoice volume.</p>
+          <span class="editorial-kicker" style="color: #5EEAD4;">Savings Estimator</span>
+          <h2 class="editorial-h2">Estimate what short deliveries cost you each month.</h2>
+          <p class="editorial-sub">Adjust to your monthly supplier invoice volume (based on a conservative 1.8% average invoice variance).</p>
 
           <div class="calc-slider-box">
             <div class="calc-slider-top">
               <span>Monthly vendor bills</span>
-              <strong class="mono" id="calc-bill-count" style="color: #FFFFFF;">2,000 bills / mo</strong>
+              <strong class="mono" id="calc-bill-count" style="color: #FFFFFF;">500 bills / mo</strong>
             </div>
-            <input type="range" id="calc-slider" class="swiss-slider" min="200" max="10000" step="100" value="2000">
+            <input type="range" id="calc-slider" class="swiss-slider" min="100" max="5000" step="100" value="500">
           </div>
         </div>
 
         <div class="calc-output-panel">
           <div>
-            <span class="mono" style="font-size: 11px; color: #A1A1AA; letter-spacing: 0.08em;">PREVENTED MONTHLY OVERBILLING</span>
-            <span id="calc-naira-saved" class="calc-big-num" style="margin-top: 8px;">₦36.5M</span>
-            <span id="calc-dollar-saved" class="mono" style="font-size: 13px; color: #A1A1AA;">~$24,320 saved each month</span>
+            <span class="mono" style="font-size: 11px; color: #A1A1AA; letter-spacing: 0.08em;">ESTIMATED MONTHLY RECOVERY</span>
+            <span id="calc-naira-saved" class="calc-big-num" style="margin-top: 8px;">₦4.5M</span>
+            <span id="calc-dollar-saved" class="mono" style="font-size: 13px; color: #A1A1AA;">~$2,900 estimated recovery / mo</span>
           </div>
 
           <div style="padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.12);">
-            <span class="mono" style="font-size: 11px; color: #A1A1AA; letter-spacing: 0.08em;">AP HOURS RECLAIMED</span>
-            <div id="calc-hours-saved" class="mono" style="font-size: 26px; font-weight: 600; color: #FFFFFF; margin-top: 4px;">460 hrs / mo</div>
+            <span class="mono" style="font-size: 11px; color: #A1A1AA; letter-spacing: 0.08em;">AP AUDIT HOURS SAVED</span>
+            <div id="calc-hours-saved" class="mono" style="font-size: 26px; font-weight: 600; color: #FFFFFF; margin-top: 4px;">115 hrs / mo</div>
           </div>
 
           <div>
@@ -460,30 +450,37 @@
   </section>
 
   <!-- ==========================================================================
-       TRANSPARENT USD PRICING
+       REALISTIC STARTUP PRICING (NAIRA FIRST + NGN/USD TOGGLE)
        ========================================================================== -->
   <section class="pricing-section">
     <div class="container">
-      <span class="editorial-kicker">Pricing</span>
-      <h2 class="editorial-h2">Simple, transparent USD plans.</h2>
-      <p class="editorial-sub">Every plan pays for itself inside the first 48 hours of blocked shortfalls.</p>
+      <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap;">
+        <div>
+          <span class="editorial-kicker">Pricing</span>
+          <h2 class="editorial-h2">Simple plans built for growing teams.</h2>
+          <p class="editorial-sub">Start free during our pilot period. Billed in Naira or USD.</p>
+        </div>
+        <div class="currency-toggle" role="group" aria-label="Currency selector">
+          <button class="curr-btn active" data-curr="ngn">₦ NGN</button>
+          <button class="curr-btn" data-curr="usd">$ USD</button>
+        </div>
+      </div>
 
       <div class="pricing-matrix">
         <div class="pricing-cell">
           <div class="tier-name">Starter</div>
           <div class="tier-desc">Single-store retailers, bakeries, and local wholesalers.</div>
           <div class="tier-price-row">
-            <span style="font-size: 20px;">$</span>
-            <span class="tier-amount">89</span>
+            <span class="tier-amount" data-price-ngn="₦45,000" data-price-usd="$29">₦45,000</span>
             <span class="mono" style="font-size: 12px; color: var(--ink-muted);">/ month</span>
           </div>
           <div class="tier-features-list">
-            <div class="tier-feature-item">500 vendor packets / mo</div>
-            <div class="tier-feature-item">2-way invoice-GRN match</div>
-            <div class="tier-feature-item">Duplicate bill blocking</div>
-            <div class="tier-feature-item">3 reviewer seats</div>
+            <div class="tier-feature-item">Up to 250 packets / month</div>
+            <div class="tier-feature-item">2-way invoice &amp; gate count match</div>
+            <div class="tier-feature-item">CSV &amp; printable PDF export</div>
+            <div class="tier-feature-item">3 team seats</div>
           </div>
-          <a href="signup.html?plan=starter" class="btn-secondary" style="width: 100%;">Select Starter</a>
+          <a href="signup.html?plan=starter" class="btn-secondary" style="width: 100%;">Start free pilot</a>
         </div>
 
         <div class="pricing-cell featured">
@@ -491,37 +488,35 @@
             <div class="tier-name">Growth</div>
             <span class="mono" style="font-size: 10.5px; color: var(--brand); font-weight: 600;">RECOMMENDED</span>
           </div>
-          <div class="tier-desc">Multi-unit food chains and regional retail networks.</div>
+          <div class="tier-desc">Multi-branch supermarkets, food chains, and distributors.</div>
           <div class="tier-price-row">
-            <span style="font-size: 20px;">$</span>
-            <span class="tier-amount">249</span>
+            <span class="tier-amount" data-price-ngn="₦145,000" data-price-usd="$95">₦145,000</span>
             <span class="mono" style="font-size: 12px; color: var(--ink-muted);">/ month</span>
           </div>
           <div class="tier-features-list">
-            <div class="tier-feature-item">3,000 vendor packets / mo</div>
-            <div class="tier-feature-item">Full 3-way match (PO + GRN + Inv)</div>
+            <div class="tier-feature-item">Up to 1,500 packets / month</div>
+            <div class="tier-feature-item">Full 3-way match (PO + GRN + Invoice)</div>
             <div class="tier-feature-item">Automated Debit Notes</div>
-            <div class="tier-feature-item">WhatsApp gate capture</div>
-            <div class="tier-feature-item">10 seats + multi-store</div>
+            <div class="tier-feature-item">Multi-branch queue &amp; supplier scorecards</div>
+            <div class="tier-feature-item">10 team seats</div>
           </div>
           <a href="signup.html?plan=growth" class="btn-primary" style="width: 100%;">Start 14-day free audit</a>
         </div>
 
         <div class="pricing-cell">
           <div class="tier-name">Enterprise</div>
-          <div class="tier-desc">National supermarket groups and FMCG brand owners.</div>
+          <div class="tier-desc">Large multi-state retail groups and FMCG networks.</div>
           <div class="tier-price-row">
-            <span style="font-size: 20px;">$</span>
-            <span class="tier-amount">680</span>
-            <span class="mono" style="font-size: 12px; color: var(--ink-muted);">/ month</span>
+            <span class="tier-amount" data-price-ngn="Custom" data-price-usd="Custom">Custom</span>
+            <span class="mono" style="font-size: 12px; color: var(--ink-muted);" data-sub-ngn="From ₦380k/mo" data-sub-usd="From $250/mo">From ₦380k/mo</span>
           </div>
           <div class="tier-features-list">
-            <div class="tier-feature-item">Unlimited packets</div>
-            <div class="tier-feature-item">Two-way SAP / Sage ERP sync</div>
-            <div class="tier-feature-item">Custom tolerance rules</div>
-            <div class="tier-feature-item">Dedicated lead &amp; 99.98% SLA</div>
+            <div class="tier-feature-item">High-volume packet limits</div>
+            <div class="tier-feature-item">Custom accounting &amp; ERP connectors</div>
+            <div class="tier-feature-item">Custom tolerance &amp; approval rules</div>
+            <div class="tier-feature-item">Dedicated onboarding &amp; support</div>
           </div>
-          <a href="signup.html?plan=enterprise" class="btn-secondary" style="width: 100%;">Contact Enterprise</a>
+          <a href="signup.html?plan=enterprise" class="btn-secondary" style="width: 100%;">Talk to founders</a>
         </div>
       </div>
     </div>
@@ -533,16 +528,15 @@
   <section class="team-section">
     <div class="container">
       <span class="editorial-kicker">Leadership</span>
-      <h2 class="editorial-h2">Built by procurement auditors and document AI engineers.</h2>
+      <h2 class="editorial-h2">Built by finance operators and engineers in Lagos.</h2>
 
       <div class="team-grid">
         <div class="team-cell">
           <div class="team-img-wrap"><img src="assets/img/ceo-chinedu.jpg" alt="Chinedu Okafor, CEO"></div>
           <div>
             <span class="team-name">Chinedu Okafor</span>
-            <span class="team-role">Chief Executive Officer</span>
-            <p class="team-bio">Ex-BUA Foods Procurement Lead; ex-PwC Audit. ACA.</p>
-            <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="team-link">LinkedIn &rarr;</a>
+            <span class="team-role">Co-Founder &amp; CEO</span>
+            <p class="team-bio">Background in FMCG procurement operations and external audit. ACA.</p>
           </div>
         </div>
 
@@ -550,29 +544,26 @@
           <div class="team-img-wrap"><img src="assets/img/cto-damilola.jpg" alt="Damilola Adeleke, CTO"></div>
           <div>
             <span class="team-name">Damilola Adeleke</span>
-            <span class="team-role">Chief Technology Officer</span>
-            <p class="team-bio">Ex-Staff ML Engineer at Flutterwave; ex-Andela. MSc UI.</p>
-            <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="team-link">LinkedIn &rarr;</a>
+            <span class="team-role">Co-Founder &amp; CTO</span>
+            <p class="team-bio">Machine learning and document extraction engineer. MSc Computer Science.</p>
           </div>
         </div>
 
         <div class="team-cell">
-          <div class="team-img-wrap"><img src="assets/img/vp-ngozi.jpg" alt="Ngozi Eze, VP Product"></div>
+          <div class="team-img-wrap"><img src="assets/img/vp-ngozi.jpg" alt="Ngozi Eze, Product"></div>
           <div>
             <span class="team-name">Ngozi Eze</span>
-            <span class="team-role">VP, Product</span>
-            <p class="team-bio">Ex-Head of AP Systems at Shoprite Nigeria (25+ stores).</p>
-            <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="team-link">LinkedIn &rarr;</a>
+            <span class="team-role">Head of Product</span>
+            <p class="team-bio">Previously managed accounts payable workflows across multi-store retail chains.</p>
           </div>
         </div>
 
         <div class="team-cell">
-          <div class="team-img-wrap"><img src="assets/img/head-audit.jpg" alt="Tochukwu Okereke, Head of Audit"></div>
+          <div class="team-img-wrap"><img src="assets/img/head-audit.jpg" alt="Tochukwu Okereke, Audit Controls"></div>
           <div>
             <span class="team-name">Tochukwu Okereke</span>
-            <span class="team-role">Head of Enterprise Audit</span>
-            <p class="team-bio">Fellow Chartered Accountant (FCA). 11 yrs retail AP controls.</p>
-            <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="team-link">LinkedIn &rarr;</a>
+            <span class="team-role">Head of Audit Controls</span>
+            <p class="team-bio">Chartered accountant (FCA) focused on retail internal controls and vendor billing.</p>
           </div>
         </div>
       </div>
@@ -580,7 +571,7 @@
   </section>
 
   <!-- ==========================================================================
-       EDITORIAL FOOTER
+       EDITORIAL FOOTER (HONEST, CLEAN, CONSISTENT)
        ========================================================================== -->
   <footer class="dramatic-footer">
     <div class="footer-cta-top">
@@ -588,7 +579,7 @@
         <h2>Stop vendor overbilling.<br>Protect every naira.</h2>
         <div style="display: flex; gap: 12px; flex-wrap: wrap;">
           <a href="signup.html" class="btn-primary" style="background: #FFFFFF; color: var(--charcoal); border-color: #FFFFFF;">Start free audit &rarr;</a>
-          <a href="dashboard.html" class="btn-secondary" style="color: #FFFFFF; border-color: rgba(255,255,255,0.28);">Open live workspace</a>
+          <a href="dashboard.html" class="btn-secondary" style="color: #FFFFFF; border-color: rgba(255,255,255,0.28);">Open sample desk</a>
         </div>
       </div>
     </div>
@@ -599,53 +590,51 @@
           <img src="assets/img/logo-white.svg?v=2" alt="Vouchra" style="height: 22px; width: fit-content;">
           <div class="mono" style="font-size: 11px; color: #A1A1AA; line-height: 1.7;">
             <strong style="color: #FFFFFF;">VOUCHRA TECHNOLOGIES LTD</strong><br>
-            CAC RC 1984210 &bull; TIN 24891044-0001<br>
             Plot 14, Commercial Avenue, Sabo Yaba, Lagos<br>
-            +234 1 888 4920 &bull; support@vouchra.com
+            +234 1 888 4920 &bull; hello@vouchra.com
           </div>
         </div>
 
         <div class="footer-dark-cell">
-          <div class="footer-dark-title">PLATFORM</div>
+          <div class="footer-dark-title">PRODUCT</div>
           <div class="footer-dark-nav">
             <a href="dashboard.html">Live Audit Desk</a>
             <a href="pricing.html">Pricing</a>
             <a href="security.html">Security &amp; Azure</a>
-            <a href="about.html">Leadership</a>
+            <a href="about.html">About</a>
           </div>
         </div>
 
         <div class="footer-dark-cell">
-          <div class="footer-dark-title">GOVERNANCE</div>
+          <div class="footer-dark-title">LEGAL</div>
           <div class="footer-dark-nav">
-            <a href="legal.html#privacy">NDPR Privacy</a>
-            <a href="security.html#soc2">SOC 2 Type II</a>
-            <a href="legal.html#terms">Terms of Service</a>
-            <a href="legal.html#sla">99.9% Uptime SLA</a>
+            <a href="legal.html#privacy">Privacy Policy</a>
+            <a href="legal.html#terms">Terms Summary</a>
+            <a href="security.html">Data Security</a>
           </div>
         </div>
 
         <div class="footer-dark-cell">
-          <div class="footer-dark-title">INFRASTRUCTURE</div>
+          <div class="footer-dark-title">ARCHITECTURE</div>
           <div class="mono" style="display: flex; flex-direction: column; gap: 8px; font-size: 11px; color: #A1A1AA;">
-            <div>AI ENGINE: <span style="color: #34D399;">OPERATIONAL</span></div>
-            <div>POSTGRES DB: <span style="color: #34D399;">READY</span></div>
-            <div>CLOUD: <span style="color: #FFFFFF;">AZURE / CF EDGE</span></div>
+            <div>BUILT FOR: <span style="color: #FFFFFF;">MICROSOFT AZURE</span></div>
+            <div>STAGE: <span style="color: #5EEAD4;">MVP PILOT OPEN</span></div>
+            <div>HQ: <span style="color: #FFFFFF;">LAGOS, NIGERIA</span></div>
           </div>
         </div>
       </div>
 
       <div class="footer-dark-bottom">
-        <div>&copy; 2026 VOUCHRA TECHNOLOGIES LTD (RC 1984210).</div>
+        <div>&copy; 2026 VOUCHRA TECHNOLOGIES LTD. ALL RIGHTS RESERVED.</div>
         <div style="display: flex; gap: 20px;">
-          <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer">LINKEDIN</a>
-          <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer">FACEBOOK</a>
+          <a href="about.html">ABOUT</a>
+          <a href="security.html">SECURITY</a>
           <a href="legal.html">LEGAL</a>
         </div>
       </div>
     </div>
   </footer>
 
-  <script src="assets/motion.js?v=7"></script>
+  <script src="assets/motion.js?v=8"></script>
 </body>
 </html>

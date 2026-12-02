@@ -3,322 +3,203 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pricing & Subscription Matrix — Vouchra</title>
-  <meta name="description" content="Transparent, predictable subscription plans for African enterprise vendor bill and waybill reconciliation.">
+  <title>Pricing — Vouchra</title>
+  <meta name="description" content="Simple Naira and USD pricing plans for Nigerian retail, food chains, and FMCG finance teams.">
   <link rel="icon" type="image/svg+xml" href="assets/img/logo-mark.svg?v=2">
-  <link rel="stylesheet" href="assets/vouchra.css">
+  <link rel="stylesheet" href="assets/vouchra.css?v=8">
   <style>
-    .page-hero {
-      padding: 64px 0 48px;
-      border-bottom: var(--grid-line-bold);
-    }
-
-    .faq-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      border: var(--grid-line-dark);
-      margin-top: 40px;
-    }
-
-    .faq-cell {
-      padding: 36px 32px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .faq-cell:nth-child(odd) {
-      border-right: var(--grid-line-dark);
-    }
-
-    .faq-cell:nth-child(-n+2) {
-      border-bottom: var(--grid-line-dark);
-    }
-
-    @media (max-width: 800px) {
-      .faq-grid {
-        grid-template-columns: 1fr;
-      }
-      .faq-cell:nth-child(odd) {
-        border-right: none;
-      }
-      .faq-cell:not(:last-child) {
-        border-bottom: var(--grid-line-dark);
-      }
-    }
+    .inner-hero { background: var(--stone); padding: 64px 0 56px; border-bottom: 1px solid var(--border); }
+    .faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 36px; }
+    .faq-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px; }
+    .faq-card h3 { font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+    .faq-card p { font-size: 14px; color: var(--ink-secondary); line-height: 1.6; }
+    @media (max-width: 800px) { .faq-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
   <div class="scroll-progress-line"></div>
 
-  <!-- Header -->
   <header class="site-header">
     <div class="header-inner container">
-      <div class="brand-cell">
-        <a href="index.html">
-          <img src="assets/img/logo.svg?v=2" alt="Vouchra" class="brand-logo">
-        </a>
-      </div>
-
+      <a href="index.html"><img src="assets/img/logo.svg?v=2" alt="Vouchra" class="brand-logo"></a>
       <nav class="nav-matrix">
-        <a href="index.html" class="nav-item">Platform</a>
-        <a href="dashboard.html?packet=VCH-8821" class="nav-item">Audit Desk</a>
+        <a href="index.html" class="nav-item">Product</a>
+        <a href="dashboard.html" class="nav-item">Live Desk</a>
         <a href="pricing.html" class="nav-item active">Pricing</a>
-        <a href="about.html" class="nav-item">Leadership</a>
+        <a href="about.html" class="nav-item">About</a>
         <a href="security.html" class="nav-item">Security</a>
       </nav>
-
       <div class="header-actions">
-        <a href="login.html" class="btn-swiss-secondary" style="border:none; padding: 6px 12px;">Sign In</a>
-        <a href="signup.html" class="btn-swiss-primary">
-          <span>Audit Packet &rarr;</span>
-        </a>
+        <a href="login.html" class="nav-signin">Sign in</a>
+        <a href="signup.html" class="btn-primary">Start free audit &rarr;</a>
       </div>
-
-      <button class="mobile-hamburger" aria-label="Open Navigation">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      <button class="mobile-hamburger" aria-label="Open menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
       </button>
     </div>
   </header>
 
-  <!-- Mobile Drawer -->
   <div class="drawer-backdrop"></div>
   <aside class="mobile-drawer">
     <div>
       <div class="drawer-top">
-        <img src="assets/img/logo.svg?v=2" alt="Vouchra" style="height: 24px;">
-        <button class="drawer-close" aria-label="Close Menu" style="background:none; border:none; font-size:26px; cursor:pointer;">&times;</button>
+        <img src="assets/img/logo.svg?v=2" alt="Vouchra" style="height: 22px;">
+        <button class="drawer-close" aria-label="Close" style="background:none; border:none; font-size:24px; cursor:pointer;">&times;</button>
       </div>
       <nav class="drawer-nav">
-        <a href="index.html"><span>[ 01 ] PLATFORM OVERVIEW</span> &rarr;</a>
-        <a href="dashboard.html?packet=VCH-8821"><span>[ 02 ] LIVE AUDIT DESK</span> &rarr;</a>
-        <a href="pricing.html"><span>[ 03 ] SUBSCRIPTION PRICING</span> &rarr;</a>
-        <a href="about.html"><span>[ 04 ] FOUNDERS & STORY</span> &rarr;</a>
-        <a href="security.html"><span>[ 05 ] SECURITY & AZURE</span> &rarr;</a>
+        <a href="index.html"><span>Product</span> &rarr;</a>
+        <a href="dashboard.html"><span>Live Desk</span> &rarr;</a>
+        <a href="pricing.html"><span>Pricing</span> &rarr;</a>
+        <a href="about.html"><span>About</span> &rarr;</a>
+        <a href="security.html"><span>Security</span> &rarr;</a>
+        <a href="legal.html"><span>Legal</span> &rarr;</a>
       </nav>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 10px;">
+      <a href="login.html" class="btn-secondary" style="width: 100%;">Sign in</a>
+      <a href="signup.html" class="btn-primary" style="width: 100%;">Start free audit &rarr;</a>
     </div>
   </aside>
 
-  <!-- Hero -->
-  <section class="page-hero">
+  <section class="inner-hero">
     <div class="container">
-      <div class="grid-index">[ 03 / TIER SPECIFICATIONS ]</div>
-      <h1 class="hero-title" style="font-size: 52px; margin-bottom: 16px;">
-        Transparent B2B Pricing. <br>
-        <span class="red">Zero Hidden Surcharges.</span>
-      </h1>
-      <p style="font-size: 16.5px; color: var(--ink-secondary); max-width: 640px;">
-        Every tier includes optical scanning, duplicate protection, and automated debit note generation. Most clients recoup their entire monthly fee within their first 2 prevented delivery shortfalls.
-      </p>
+      <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap;">
+        <div>
+          <span class="editorial-kicker">Pricing</span>
+          <h1 class="editorial-h2" style="font-size: clamp(36px, 4.8vw, 56px);">Simple plans for growing <em>finance teams.</em></h1>
+          <p class="editorial-sub">Priced in Naira by default, with USD billing available for regional teams. Start with a 14-day pilot.</p>
+        </div>
+        <div class="currency-toggle" role="group" aria-label="Currency selector">
+          <button class="curr-btn active" data-curr="ngn">₦ NGN</button>
+          <button class="curr-btn" data-curr="usd">$ USD</button>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- Pricing Matrix -->
-  <section class="pricing-section" style="border-bottom: var(--grid-line-bold);">
+  <section class="pricing-section" style="padding-top: 56px;">
     <div class="container">
-      <div class="pricing-matrix">
-        <!-- Starter Tier -->
+      <div class="pricing-matrix" style="margin-top: 0;">
         <div class="pricing-cell">
-          <div class="tier-code">[ PLAN 01 ]</div>
           <div class="tier-name">Starter</div>
-          <div class="tier-desc">For single-store retailers, bakeries, and local wholesalers.</div>
+          <div class="tier-desc">Single-store retailers, bakeries, and local wholesalers.</div>
           <div class="tier-price-row">
-            <span class="tier-currency">$</span>
-            <span class="tier-amount">89</span>
-            <span class="mono" style="font-size: 13px; color: var(--ink-muted);">/ month</span>
+            <span class="tier-amount" data-price-ngn="₦45,000" data-price-usd="$29">₦45,000</span>
+            <span class="mono" style="font-size: 12px; color: var(--ink-muted);">/ month</span>
           </div>
           <div class="tier-features-list">
-            <div class="tier-feature-item">Up to 500 vendor packets / mo</div>
-            <div class="tier-feature-item">2-way invoice-to-GRN matching</div>
-            <div class="tier-feature-item">Duplicate bill detection</div>
-            <div class="tier-feature-item">3 reviewer seats</div>
+            <div class="tier-feature-item">Up to 250 packets / month</div>
+            <div class="tier-feature-item">2-way invoice &amp; gate count match</div>
+            <div class="tier-feature-item">CSV &amp; printable PDF export</div>
+            <div class="tier-feature-item">3 team seats</div>
           </div>
-          <a href="signup.html?plan=starter" class="btn-swiss-secondary" style="width: 100%; text-align: center;">Select Starter</a>
+          <a href="signup.html?plan=starter" class="btn-secondary" style="width: 100%;">Start free pilot</a>
         </div>
 
-        <!-- Growth Tier (Featured) -->
         <div class="pricing-cell featured">
-          <div class="tier-code" style="color: var(--swiss-red);">[ PLAN 02 / RECOMMENDED ]</div>
-          <div class="tier-name">Growth</div>
-          <div class="tier-desc">For multi-unit food chains, supermarket networks, and regional distributors.</div>
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <div class="tier-name">Growth</div>
+            <span class="mono" style="font-size: 10.5px; color: var(--brand); font-weight: 600;">RECOMMENDED</span>
+          </div>
+          <div class="tier-desc">Multi-branch supermarkets, food chains, and distributors.</div>
           <div class="tier-price-row">
-            <span class="tier-currency">$</span>
-            <span class="tier-amount" style="color: var(--swiss-red);">249</span>
-            <span class="mono" style="font-size: 13px; color: var(--ink-muted);">/ month</span>
+            <span class="tier-amount" data-price-ngn="₦145,000" data-price-usd="$95">₦145,000</span>
+            <span class="mono" style="font-size: 12px; color: var(--ink-muted);">/ month</span>
           </div>
           <div class="tier-features-list">
-            <div class="tier-feature-item">Up to 3,000 vendor packets / mo</div>
+            <div class="tier-feature-item">Up to 1,500 packets / month</div>
             <div class="tier-feature-item">Full 3-way match (PO + GRN + Invoice)</div>
-            <div class="tier-feature-item">Automated Debit Note issuance</div>
-            <div class="tier-feature-item">WhatsApp gate photo ingest bot</div>
-            <div class="tier-feature-item">10 seats + Multi-store support</div>
+            <div class="tier-feature-item">Automated Debit Notes</div>
+            <div class="tier-feature-item">Multi-branch queue &amp; supplier scorecards</div>
+            <div class="tier-feature-item">10 team seats</div>
           </div>
-          <a href="signup.html?plan=growth" class="btn-swiss-primary" style="width: 100%; text-align: center;">Start 14-Day Free Audit</a>
+          <a href="signup.html?plan=growth" class="btn-primary" style="width: 100%;">Start 14-day free audit</a>
         </div>
 
-        <!-- Enterprise Tier -->
         <div class="pricing-cell">
-          <div class="tier-code">[ PLAN 03 ]</div>
           <div class="tier-name">Enterprise</div>
-          <div class="tier-desc">For national retail supermarket networks and nationwide FMCG brand owners.</div>
+          <div class="tier-desc">Large multi-state retail groups and FMCG networks.</div>
           <div class="tier-price-row">
-            <span class="tier-currency">$</span>
-            <span class="tier-amount">680</span>
-            <span class="mono" style="font-size: 13px; color: var(--ink-muted);">/ month</span>
+            <span class="tier-amount" data-price-ngn="Custom" data-price-usd="Custom">Custom</span>
+            <span class="mono" style="font-size: 12px; color: var(--ink-muted);" data-sub-ngn="From ₦380k/mo" data-sub-usd="From $250/mo">From ₦380k/mo</span>
           </div>
           <div class="tier-features-list">
-            <div class="tier-feature-item">Unlimited monthly vendor packets</div>
-            <div class="tier-feature-item">Two-way ERP bi-directional sync (SAP/Sage)</div>
-            <div class="tier-feature-item">Custom contract tolerance threshold rules</div>
-            <div class="tier-feature-item">Dedicated AP account director & 99.98% SLA</div>
+            <div class="tier-feature-item">High-volume packet limits</div>
+            <div class="tier-feature-item">Custom accounting &amp; ERP connectors</div>
+            <div class="tier-feature-item">Custom tolerance &amp; approval rules</div>
+            <div class="tier-feature-item">Dedicated onboarding &amp; support</div>
           </div>
-          <a href="signup.html?plan=enterprise" class="btn-swiss-secondary" style="width: 100%; text-align: center;">Contact Enterprise</a>
+          <a href="signup.html?plan=enterprise" class="btn-secondary" style="width: 100%;">Talk to founders</a>
+        </div>
+      </div>
+
+      <div style="margin-top: 72px;">
+        <span class="editorial-kicker">Questions</span>
+        <h2 class="editorial-h2">Common billing &amp; workflow questions.</h2>
+        <div class="faq-grid">
+          <div class="faq-card">
+            <h3>What counts as one vendor packet?</h3>
+            <p>One complete supplier delivery check: the supplier invoice, the signed gate waybill (GRN), and the matching purchase order line items.</p>
+          </div>
+          <div class="faq-card">
+            <h3>How do we export to our accounting software?</h3>
+            <p>All plans include clean CSV and printable PDF exports for Debit Notes and cleared packets. Custom connectors for your ERP are scoped on Enterprise plans.</p>
+          </div>
+          <div class="faq-card">
+            <h3>Can we pay in Naira via bank transfer?</h3>
+            <p>Yes. Starter and Growth plans can be paid monthly or annually in Naira by bank transfer or card, with annual plans locking in your rate for 12 months.</p>
+          </div>
+          <div class="faq-card">
+            <h3>What is the OCR accuracy on handwritten notes?</h3>
+            <p>Our target benchmark on clear smartphone gate photos is 99.6% field extraction accuracy, with low-confidence fields highlighted for a quick clerk check.</p>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- FAQ Section -->
-  <section style="padding: 80px 0; border-bottom: var(--grid-line-bold);">
-    <div class="container">
-      <div class="section-head">
-        <div class="grid-index">[ 06 / OPERATIONAL SPECIFICATIONS ]</div>
-        <h2 class="section-title">Frequently Asked Questions</h2>
-      </div>
-
-      <div class="faq-grid">
-        <div class="faq-cell">
-          <h3 style="font-size: 16px; margin-bottom: 6px;">How does Vouchra handle carbon-copy or folded paper waybills?</h3>
-          <p>
-            Our Azure AI Document Intelligence model is trained specifically on handwritten gate stamps, folded receipt carbon copies, and smartphone photos captured under warehouse dock lighting. It extracts line items with 99.4% field accuracy.
-          </p>
-        </div>
-
-        <div class="faq-cell">
-          <h3 style="font-size: 16px; margin-bottom: 6px;">Do gate receiving clerks require complex software training?</h3>
-          <p>
-            No. Gate clerks don't even need computers. They simply snap a photograph of the stamped goods received note using our WhatsApp Ingest Bot or mobile Progressive Web App. The AI matches it against the vendor's PO and invoice automatically.
-          </p>
-        </div>
-
-        <div class="faq-cell">
-          <h3 style="font-size: 16px; margin-bottom: 6px;">Does Vouchra integrate with our existing accounting ERP?</h3>
-          <p>
-            Yes. Vouchra provides bi-directional connectors for SAP Business One, Oracle NetSuite, Sage Evolution, QuickBooks Online, and Microsoft Dynamics 365, alongside comprehensive REST APIs and daily CSV reconciliation exports.
-          </p>
-        </div>
-
-        <div class="faq-cell">
-          <h3 style="font-size: 16px; margin-bottom: 6px;">Can Nigerian corporate clients settle subscriptions in Naira (₦)?</h3>
-          <p>
-            Yes. While plans are denominated in USD for regional Pan-African consistency, Nigerian clients can settle monthly or annually in Naira at prevailing official NAFEM rates via commercial bank transfer.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Dramatic Architectural Footer -->
   <footer class="dramatic-footer">
-    <div class="footer-hero-banner">
-      <div class="container">
-        <div class="grid-index" style="color: #FFFFFF;">
-          <span style="color: #FFFFFF;">[ CORPORATE ASSURANCE &bull; RC 1984210 ]</span>
-        </div>
-        <h2 class="footer-hero-statement">
-          Audit Every Waybill. <br>
-          <span class="red">Protect Every Naira.</span>
-        </h2>
-        <p class="footer-hero-sub">
-          The deterministic three-way matching standard for African retail supermarkets, food chains, and FMCG distributors. Powered by Microsoft Azure.
-        </p>
-        <div style="display: flex; gap: 14px; flex-wrap: wrap;">
-          <a href="signup.html" class="btn-swiss-primary" style="background: var(--swiss-red); border-color: var(--swiss-red);">
-            <span>Start Free Audit [ &rarr; ]</span>
-          </a>
-          <a href="dashboard.html?packet=VCH-8821" class="btn-swiss-secondary" style="border-color: rgba(255, 255, 255, 0.3); color: #FFFFFF;">
-            <span>Live Specimen Inspection</span>
-          </a>
-        </div>
-      </div>
-    </div>
-
     <div class="container">
       <div class="footer-matrix-dark">
         <div class="footer-dark-cell">
-          <img src="assets/img/logo-white.svg?v=2" alt="Vouchra" style="height: 24px; margin-bottom: 6px;">
-          <p style="font-size: 13px; color: #A1A1AA; line-height: 1.6;">
-            Automated three-way invoice, physical goods received note, and purchase contract reconciliation. Built in Sabo Yaba, Lagos.
-          </p>
-          <div class="mono" style="font-size: 11px; color: #FFFFFF; line-height: 1.6;">
-            <strong>VOUCHRA TECHNOLOGIES LTD</strong><br>
-            CAC RC 1984210 &bull; TIN 24891044-0001<br>
+          <img src="assets/img/logo-white.svg?v=2" alt="Vouchra" style="height: 22px; width: fit-content;">
+          <div class="mono" style="font-size: 11px; color: #A1A1AA; line-height: 1.7;">
+            <strong style="color: #FFFFFF;">VOUCHRA TECHNOLOGIES LTD</strong><br>
             Plot 14, Commercial Avenue, Sabo Yaba, Lagos<br>
-            Direct: +234 1 888 4920 &bull; support@vouchra.com
+            +234 1 888 4920 &bull; hello@vouchra.com
           </div>
         </div>
-
         <div class="footer-dark-cell">
-          <div class="footer-dark-title">[ 01 ] PLATFORM</div>
+          <div class="footer-dark-title">PRODUCT</div>
           <div class="footer-dark-nav">
-            <a href="dashboard.html?packet=VCH-8821">Live Match Desk</a>
-            <a href="pricing.html">Subscription Pricing</a>
-            <a href="security.html">Azure Cloud Infrastructure</a>
-            <a href="about.html">Founders & Story</a>
-            <a href="signup.html">Open AP Workspace</a>
+            <a href="dashboard.html">Live Audit Desk</a>
+            <a href="pricing.html">Pricing</a>
+            <a href="security.html">Security &amp; Azure</a>
+            <a href="about.html">About</a>
           </div>
         </div>
-
         <div class="footer-dark-cell">
-          <div class="footer-dark-title">[ 02 ] STATUTORY & GOVERNANCE</div>
+          <div class="footer-dark-title">LEGAL</div>
           <div class="footer-dark-nav">
-            <a href="legal.html#privacy">NDPR Data Privacy</a>
-            <a href="security.html#soc2">SOC 2 Type II Controls</a>
-            <a href="legal.html#terms">Master Service Agreement</a>
-            <a href="legal.html#privacy">Data Sovereignty</a>
-            <a href="legal.html#sla">99.9% Uptime Guarantee</a>
+            <a href="legal.html#privacy">Privacy Policy</a>
+            <a href="legal.html#terms">Terms Summary</a>
+            <a href="security.html">Data Security</a>
           </div>
         </div>
-
         <div class="footer-dark-cell">
-          <div class="footer-dark-title">[ 03 ] INFRASTRUCTURE</div>
-          <div style="display: flex; flex-direction: column; gap: 8px; font-family: var(--font-mono); font-size: 11px;">
-            <div style="display: flex; justify-content: space-between;">
-              <span style="color: #71717A;">MATCH CLUSTER:</span>
-              <span style="color: var(--swiss-green); font-weight: 700;">OPERATIONAL</span>
-            </div>
-            <div style="display: flex; justify-content: space-between;">
-              <span style="color: #71717A;">AZURE OCR:</span>
-              <span style="color: var(--swiss-green); font-weight: 700;">99.98% UPTIME</span>
-            </div>
-            <div style="display: flex; justify-content: space-between;">
-              <span style="color: #71717A;">CLOUD REGION:</span>
-              <span style="color: #FFFFFF;">WEST EUROPE (AKS)</span>
-            </div>
-            <div style="display: flex; justify-content: space-between;">
-              <span style="color: #71717A;">AVG LATENCY:</span>
-              <span style="color: #FFFFFF;">1.18 SECONDS</span>
-            </div>
+          <div class="footer-dark-title">ARCHITECTURE</div>
+          <div class="mono" style="display: flex; flex-direction: column; gap: 8px; font-size: 11px; color: #A1A1AA;">
+            <div>BUILT FOR: <span style="color: #FFFFFF;">MICROSOFT AZURE</span></div>
+            <div>STAGE: <span style="color: #5EEAD4;">MVP PILOT OPEN</span></div>
           </div>
         </div>
       </div>
-
-      <div class="footer-giant-wordmark-bar">
-        <div class="footer-giant-wordmark">
-          VOUCHRA. PRICING.
-        </div>
-      </div>
-
       <div class="footer-dark-bottom">
-        <div>&copy; 2026 VOUCHRA TECHNOLOGIES LTD (RC 1984210). ALL RIGHTS RESERVED.</div>
-        <div style="display: flex; gap: 24px;">
-          <a href="legal.html#privacy" style="color: #A1A1AA;">Privacy Policy</a>
-          <a href="legal.html#terms" style="color: #A1A1AA;">Terms of Service</a>
-        </div>
+        <div>&copy; 2026 VOUCHRA TECHNOLOGIES LTD. ALL RIGHTS RESERVED.</div>
+        <div style="display: flex; gap: 20px;"><a href="about.html">ABOUT</a><a href="security.html">SECURITY</a><a href="legal.html">LEGAL</a></div>
       </div>
     </div>
   </footer>
-
-  <script src="assets/motion.js"></script>
+  <script src="assets/motion.js?v=8"></script>
 </body>
 </html>

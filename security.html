@@ -3,257 +3,177 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Security, Governance & Microsoft Azure Infrastructure — Vouchra</title>
-  <meta name="description" content="Institutional data protection, AES-256 encryption, and Azure cloud infrastructure powering Vouchra.">
+  <title>Security &amp; Azure Architecture — Vouchra</title>
+  <meta name="description" content="How Vouchra protects supplier invoice data today and our planned Microsoft Azure production architecture.">
   <link rel="icon" type="image/svg+xml" href="assets/img/logo-mark.svg?v=2">
-  <link rel="stylesheet" href="assets/vouchra.css">
+  <link rel="stylesheet" href="assets/vouchra.css?v=8">
   <style>
-    .page-hero {
-      padding: 64px 0 48px;
-      border-bottom: var(--grid-line-bold);
-    }
-
-    .sec-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      border: var(--grid-line-dark);
-      margin: 48px 0 72px;
-    }
-
-    .sec-cell {
-      padding: 36px 32px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .sec-cell:not(:nth-child(3n)) {
-      border-right: var(--grid-line-dark);
-    }
-
-    .sec-cell:nth-child(-n+3) {
-      border-bottom: var(--grid-line-dark);
-    }
-
-    @media (max-width: 900px) {
-      .sec-grid {
-        grid-template-columns: 1fr;
-      }
-      .sec-cell:not(:nth-child(3n)) {
-        border-right: none;
-      }
-      .sec-cell:not(:last-child) {
-        border-bottom: var(--grid-line-dark);
-      }
-    }
+    .inner-hero { background: var(--stone); padding: 64px 0 56px; border-bottom: 1px solid var(--border); }
+    .sec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 36px; }
+    .sec-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px; display: flex; flex-direction: column; gap: 10px; }
+    .sec-card h3 { font-size: 17px; font-weight: 600; }
+    .sec-card p { font-size: 14px; color: var(--ink-secondary); line-height: 1.6; }
+    .tag-today { font-family: var(--font-mono); font-size: 10px; font-weight: 600; color: var(--emerald); background: var(--emerald-soft); padding: 3px 8px; border-radius: 4px; width: fit-content; }
+    .tag-roadmap { font-family: var(--font-mono); font-size: 10px; font-weight: 600; color: var(--brand); background: var(--brand-soft); padding: 3px 8px; border-radius: 4px; width: fit-content; }
+    @media (max-width: 800px) { .sec-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
   <div class="scroll-progress-line"></div>
 
-  <!-- Header -->
   <header class="site-header">
     <div class="header-inner container">
-      <div class="brand-cell">
-        <a href="index.html">
-          <img src="assets/img/logo.svg?v=2" alt="Vouchra" class="brand-logo">
-        </a>
-      </div>
-
+      <a href="index.html"><img src="assets/img/logo.svg?v=2" alt="Vouchra" class="brand-logo"></a>
       <nav class="nav-matrix">
-        <a href="index.html" class="nav-item">Platform</a>
-        <a href="dashboard.html?packet=VCH-8821" class="nav-item">Audit Desk</a>
+        <a href="index.html" class="nav-item">Product</a>
+        <a href="dashboard.html" class="nav-item">Live Desk</a>
         <a href="pricing.html" class="nav-item">Pricing</a>
-        <a href="about.html" class="nav-item">Leadership</a>
+        <a href="about.html" class="nav-item">About</a>
         <a href="security.html" class="nav-item active">Security</a>
       </nav>
-
       <div class="header-actions">
-        <a href="login.html" class="btn-swiss-secondary" style="border:none; padding: 6px 12px;">Sign In</a>
-        <a href="signup.html" class="btn-swiss-primary">
-          <span>Audit Packet &rarr;</span>
-        </a>
+        <a href="login.html" class="nav-signin">Sign in</a>
+        <a href="signup.html" class="btn-primary">Start free audit &rarr;</a>
       </div>
-
-      <button class="mobile-hamburger" aria-label="Open Navigation">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      <button class="mobile-hamburger" aria-label="Open menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
       </button>
     </div>
   </header>
 
-  <!-- Hero -->
-  <section class="page-hero">
+  <div class="drawer-backdrop"></div>
+  <aside class="mobile-drawer">
+    <div>
+      <div class="drawer-top">
+        <img src="assets/img/logo.svg?v=2" alt="Vouchra" style="height: 22px;">
+        <button class="drawer-close" aria-label="Close" style="background:none; border:none; font-size:24px; cursor:pointer;">&times;</button>
+      </div>
+      <nav class="drawer-nav">
+        <a href="index.html"><span>Product</span> &rarr;</a>
+        <a href="dashboard.html"><span>Live Desk</span> &rarr;</a>
+        <a href="pricing.html"><span>Pricing</span> &rarr;</a>
+        <a href="about.html"><span>About</span> &rarr;</a>
+        <a href="security.html"><span>Security</span> &rarr;</a>
+        <a href="legal.html"><span>Legal</span> &rarr;</a>
+      </nav>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 10px;">
+      <a href="login.html" class="btn-secondary" style="width: 100%;">Sign in</a>
+      <a href="signup.html" class="btn-primary" style="width: 100%;">Start free audit &rarr;</a>
+    </div>
+  </aside>
+
+  <section class="inner-hero">
     <div class="container">
-      <div class="grid-index">[ 05 / ENTERPRISE CLOUD ARCHITECTURE ]</div>
-      <h1 class="hero-title" style="font-size: 52px; margin-bottom: 16px;">
-        Institutional Protection for Enterprise Financial Documents.
-      </h1>
-      <p style="font-size: 16.5px; color: var(--ink-secondary); max-width: 680px;">
-        Financial invoices and supplier agreements require zero-trust encryption, strict data sovereignty, and deterministic audit trails. Vouchra is architected natively on Microsoft Azure's enterprise cloud.
-      </p>
+      <span class="editorial-kicker">Security &amp; Architecture</span>
+      <h1 class="editorial-h2" style="font-size: clamp(36px, 4.8vw, 56px); max-width: 740px;">Clear security controls today, built to scale on <em>Microsoft Azure.</em></h1>
+      <p class="editorial-sub">We distinguish clearly between the controls implemented in our MVP today and the infrastructure roadmap we are deploying next on Azure.</p>
     </div>
   </section>
 
-  <!-- Grid -->
-  <section class="container">
-    <div class="sec-grid">
-      <!-- 1 -->
-      <div class="sec-cell">
-        <span class="mono" style="font-size: 11px; font-weight: 700; color: var(--swiss-red);">[ 01 / AZURE AI ]</span>
-        <h3 style="font-size: 17px; font-weight: 800;">Azure AI Document Intelligence</h3>
-        <p style="font-size: 13.5px;">
-          Document extraction operates within isolated Azure Cognitive Service containers. Customer PDFs, invoices, and physical waybill photos are never retained for third-party public foundation model training.
-        </p>
-      </div>
+  <section class="editorial-section">
+    <div class="container">
+      <span class="editorial-kicker">Implemented Today (MVP)</span>
+      <h2 class="editorial-h2" style="font-size: 36px;">How we protect pilot workspace data right now.</h2>
 
-      <!-- 2 -->
-      <div class="sec-cell">
-        <span class="mono" style="font-size: 11px; font-weight: 700; color: var(--swiss-red);">[ 02 / KUBERNETES ]</span>
-        <h3 style="font-size: 17px; font-weight: 800;">Azure Kubernetes Service (AKS)</h3>
-        <p style="font-size: 13.5px;">
-          Core 3-way matching logic runs in hardened AKS clusters deployed in the West Europe cloud region, with microsecond multi-tenant isolation, automatic horizontal pod autoscaling, and zero shared database storage.
-        </p>
-      </div>
-
-      <!-- 3 -->
-      <div class="sec-cell">
-        <span class="mono" style="font-size: 11px; font-weight: 700; color: var(--swiss-red);">[ 03 / IDENTITY ]</span>
-        <h3 style="font-size: 17px; font-weight: 800;">Microsoft Entra ID & RBAC</h3>
-        <p style="font-size: 13.5px;">
-          Granular role-based access control (Store Gate Receiver, AP Clerk, Procurement Manager, CFO). Seamless Single Sign-On (SSO) integration with SAML 2.0, Okta, and Microsoft Entra ID.
-        </p>
-      </div>
-
-      <!-- 4 -->
-      <div class="sec-cell">
-        <span class="mono" style="font-size: 11px; font-weight: 700; color: var(--swiss-red);">[ 04 / ENCRYPTION ]</span>
-        <h3 style="font-size: 17px; font-weight: 800;">AES-256 & TLS 1.3 Standards</h3>
-        <p style="font-size: 13.5px;">
-          All documents at rest in Azure Blob Storage are encrypted using AES-256 with customer-managed keys (CMK) in Azure Key Vault. All transmission uses TLS 1.3 with strict HTTP Strict Transport Security (HSTS).
-        </p>
-      </div>
-
-      <!-- 5 -->
-      <div class="sec-cell">
-        <span class="mono" style="font-size: 11px; font-weight: 700; color: var(--swiss-red);">[ 05 / COMPLIANCE ]</span>
-        <h3 style="font-size: 17px; font-weight: 800;">NDPR & Nigerian Data Sovereignty</h3>
-        <p style="font-size: 13.5px;">
-          Full compliance with the Nigeria Data Protection Act (NDPA 2023) and the Nigeria Data Protection Regulation (NDPR). Comprehensive annual data protection audit conducted by a licensed DPCO.
-        </p>
-      </div>
-
-      <!-- 6 -->
-      <div class="sec-cell">
-        <span class="mono" style="font-size: 11px; font-weight: 700; color: var(--swiss-red);">[ 06 / IMMUTABILITY ]</span>
-        <h3 style="font-size: 17px; font-weight: 800;">Cryptographic Audit Trails</h3>
-        <p style="font-size: 13.5px;">
-          Every invoice match, price variance flag, user approval, and debit note issuance generates a cryptographically signed audit log record exported directly to your external SIEM or ERP.
-        </p>
+      <div class="sec-grid">
+        <div class="sec-card">
+          <span class="tag-today">IMPLEMENTED TODAY</span>
+          <h3>Encrypted Transport &amp; Storage</h3>
+          <p>All traffic is served over HTTPS (TLS 1.3). Uploaded invoices and reconciliation records are encrypted at rest in managed PostgreSQL and private object storage.</p>
+        </div>
+        <div class="sec-card">
+          <span class="tag-today">IMPLEMENTED TODAY</span>
+          <h3>Workspace Row-Level Isolation</h3>
+          <p>Each customer workspace is scoped to its authenticated user ID via PostgreSQL Row-Level Security (RLS) policies so one company can never query another's packets.</p>
+        </div>
+        <div class="sec-card">
+          <span class="tag-today">IMPLEMENTED TODAY</span>
+          <h3>Server-Side AI Extraction</h3>
+          <p>API keys never ship to the browser. Document images are sent through serverless API endpoints for structured JSON extraction and are not used to train public models.</p>
+        </div>
+        <div class="sec-card">
+          <span class="tag-today">IMPLEMENTED TODAY</span>
+          <h3>NDPA-Aligned Data Handling</h3>
+          <p>We collect only the invoice, waybill, and account fields needed for 3-way reconciliation and support workspace data export and deletion on request.</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Dramatic Architectural Footer -->
+  <section class="editorial-section" style="background: var(--stone-light);">
+    <div class="container">
+      <span class="editorial-kicker">Microsoft Azure Roadmap</span>
+      <h2 class="editorial-h2" style="font-size: 36px;">What our production Azure migration will power.</h2>
+      <p class="editorial-sub">As we graduate pilot teams to high-volume multi-branch workloads, Vouchra is architected to run natively on Microsoft Azure.</p>
+
+      <div class="sec-grid">
+        <div class="sec-card">
+          <span class="tag-roadmap">AZURE MIGRATION TARGET</span>
+          <h3>Azure AI Document Intelligence</h3>
+          <p>Custom-trained layout models for Nigerian supplier invoices, carbon-copy waybills, and stamped gate receipts with bounding-box confidence scores.</p>
+        </div>
+        <div class="sec-card">
+          <span class="tag-roadmap">AZURE MIGRATION TARGET</span>
+          <h3>Azure Database for PostgreSQL &amp; Blob Storage</h3>
+          <p>Managed PostgreSQL Flexible Server for multi-branch audit ledgers paired with immutable Azure Blob Storage for long-term statutory invoice retention.</p>
+        </div>
+        <div class="sec-card">
+          <span class="tag-roadmap">AZURE MIGRATION TARGET</span>
+          <h3>Microsoft Entra ID &amp; Azure Key Vault</h3>
+          <p>Enterprise single sign-on (SSO), role-based approval limits for finance controllers, and centralized secret management via Azure Key Vault.</p>
+        </div>
+        <div class="sec-card">
+          <span class="tag-roadmap">COMPLIANCE ROADMAP</span>
+          <h3>Formal Audit Preparation</h3>
+          <p>We align our engineering practices with SOC 2 security controls from day one and plan formal third-party attestation once enterprise customer volume scales.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <footer class="dramatic-footer">
-    <div class="footer-hero-banner">
-      <div class="container">
-        <div class="grid-index" style="color: #FFFFFF;">
-          <span style="color: #FFFFFF;">[ CORPORATE ASSURANCE &bull; RC 1984210 ]</span>
-        </div>
-        <h2 class="footer-hero-statement">
-          Audit Every Waybill. <br>
-          <span class="red">Protect Every Naira.</span>
-        </h2>
-        <p class="footer-hero-sub">
-          The deterministic three-way matching standard for African retail supermarkets, food chains, and FMCG distributors. Powered by Microsoft Azure.
-        </p>
-        <div style="display: flex; gap: 14px; flex-wrap: wrap;">
-          <a href="signup.html" class="btn-swiss-primary" style="background: var(--swiss-red); border-color: var(--swiss-red);">
-            <span>Start Free Audit [ &rarr; ]</span>
-          </a>
-          <a href="dashboard.html?packet=VCH-8821" class="btn-swiss-secondary" style="border-color: rgba(255, 255, 255, 0.3); color: #FFFFFF;">
-            <span>Live Specimen Inspection</span>
-          </a>
-        </div>
-      </div>
-    </div>
-
     <div class="container">
       <div class="footer-matrix-dark">
         <div class="footer-dark-cell">
-          <img src="assets/img/logo-white.svg?v=2" alt="Vouchra" style="height: 24px; margin-bottom: 6px;">
-          <p style="font-size: 13px; color: #A1A1AA; line-height: 1.6;">
-            Automated three-way invoice, physical goods received note, and purchase contract reconciliation. Built in Sabo Yaba, Lagos.
-          </p>
-          <div class="mono" style="font-size: 11px; color: #FFFFFF; line-height: 1.6;">
-            <strong>VOUCHRA TECHNOLOGIES LTD</strong><br>
-            CAC RC 1984210 &bull; TIN 24891044-0001<br>
+          <img src="assets/img/logo-white.svg?v=2" alt="Vouchra" style="height: 22px; width: fit-content;">
+          <div class="mono" style="font-size: 11px; color: #A1A1AA; line-height: 1.7;">
+            <strong style="color: #FFFFFF;">VOUCHRA TECHNOLOGIES LTD</strong><br>
             Plot 14, Commercial Avenue, Sabo Yaba, Lagos<br>
-            Direct: +234 1 888 4920 &bull; support@vouchra.com
+            +234 1 888 4920 &bull; hello@vouchra.com
           </div>
         </div>
-
         <div class="footer-dark-cell">
-          <div class="footer-dark-title">[ 01 ] PLATFORM</div>
+          <div class="footer-dark-title">PRODUCT</div>
           <div class="footer-dark-nav">
-            <a href="dashboard.html?packet=VCH-8821">Live Match Desk</a>
-            <a href="pricing.html">Subscription Pricing</a>
-            <a href="security.html">Azure Cloud Infrastructure</a>
-            <a href="about.html">Founders & Story</a>
-            <a href="signup.html">Open AP Workspace</a>
+            <a href="dashboard.html">Live Audit Desk</a>
+            <a href="pricing.html">Pricing</a>
+            <a href="security.html">Security &amp; Azure</a>
+            <a href="about.html">About</a>
           </div>
         </div>
-
         <div class="footer-dark-cell">
-          <div class="footer-dark-title">[ 02 ] STATUTORY & GOVERNANCE</div>
+          <div class="footer-dark-title">LEGAL</div>
           <div class="footer-dark-nav">
-            <a href="legal.html#privacy">NDPR Data Privacy</a>
-            <a href="security.html#soc2">SOC 2 Type II Controls</a>
-            <a href="legal.html#terms">Master Service Agreement</a>
-            <a href="legal.html#privacy">Data Sovereignty</a>
-            <a href="legal.html#sla">99.9% Uptime Guarantee</a>
+            <a href="legal.html#privacy">Privacy Policy</a>
+            <a href="legal.html#terms">Terms Summary</a>
+            <a href="security.html">Data Security</a>
           </div>
         </div>
-
         <div class="footer-dark-cell">
-          <div class="footer-dark-title">[ 03 ] INFRASTRUCTURE</div>
-          <div style="display: flex; flex-direction: column; gap: 8px; font-family: var(--font-mono); font-size: 11px;">
-            <div style="display: flex; justify-content: space-between;">
-              <span style="color: #71717A;">MATCH CLUSTER:</span>
-              <span style="color: var(--swiss-green); font-weight: 700;">OPERATIONAL</span>
-            </div>
-            <div style="display: flex; justify-content: space-between;">
-              <span style="color: #71717A;">AZURE OCR:</span>
-              <span style="color: var(--swiss-green); font-weight: 700;">99.98% UPTIME</span>
-            </div>
-            <div style="display: flex; justify-content: space-between;">
-              <span style="color: #71717A;">CLOUD REGION:</span>
-              <span style="color: #FFFFFF;">WEST EUROPE (AKS)</span>
-            </div>
-            <div style="display: flex; justify-content: space-between;">
-              <span style="color: #71717A;">AVG LATENCY:</span>
-              <span style="color: #FFFFFF;">1.18 SECONDS</span>
-            </div>
+          <div class="footer-dark-title">ARCHITECTURE</div>
+          <div class="mono" style="display: flex; flex-direction: column; gap: 8px; font-size: 11px; color: #A1A1AA;">
+            <div>BUILT FOR: <span style="color: #FFFFFF;">MICROSOFT AZURE</span></div>
+            <div>STAGE: <span style="color: #5EEAD4;">MVP PILOT OPEN</span></div>
           </div>
         </div>
       </div>
-
-      <div class="footer-giant-wordmark-bar">
-        <div class="footer-giant-wordmark">
-          VOUCHRA. SECURITY.
-        </div>
-      </div>
-
       <div class="footer-dark-bottom">
-        <div>&copy; 2026 VOUCHRA TECHNOLOGIES LTD (RC 1984210). ALL RIGHTS RESERVED.</div>
-        <div style="display: flex; gap: 24px;">
-          <a href="legal.html#privacy" style="color: #A1A1AA;">Privacy Policy</a>
-          <a href="legal.html#terms" style="color: #A1A1AA;">Terms of Service</a>
-        </div>
+        <div>&copy; 2026 VOUCHRA TECHNOLOGIES LTD. ALL RIGHTS RESERVED.</div>
+        <div style="display: flex; gap: 20px;"><a href="about.html">ABOUT</a><a href="security.html">SECURITY</a><a href="legal.html">LEGAL</a></div>
       </div>
     </div>
   </footer>
-
-  <script src="assets/motion.js"></script>
+  <script src="assets/motion.js?v=8"></script>
 </body>
 </html>

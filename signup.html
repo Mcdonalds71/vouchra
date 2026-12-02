@@ -3,26 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Create Workspace — Vouchra AI Audit</title>
+  <title>Create Workspace — Vouchra</title>
   <link rel="icon" type="image/svg+xml" href="assets/img/logo-mark.svg?v=2">
-  <link rel="stylesheet" href="assets/vouchra.css?v=3">
+  <link rel="stylesheet" href="assets/vouchra.css?v=8">
   <style>
-    .auth-shell {
-      min-height: 100vh;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-    }
+    .auth-shell { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; }
     .auth-brand-pane {
-      background: var(--obsidian);
+      background-color: var(--charcoal);
       color: #FFFFFF;
       padding: 56px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      background-image: radial-gradient(circle at 80% 20%, rgba(6, 182, 212, 0.22), transparent 55%);
+      background-image: radial-gradient(circle at 80% 20%, rgba(14, 107, 116, 0.24), transparent 55%);
     }
     .auth-form-pane {
-      background: var(--canvas);
+      background: var(--stone-light);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -33,30 +29,24 @@
       max-width: 420px;
       background: #FFFFFF;
       border: 1px solid var(--border);
-      border-radius: 20px;
+      border-radius: 10px;
       padding: 36px 32px;
-      box-shadow: var(--shadow-lg);
+      box-shadow: 0 20px 50px -24px rgba(17, 18, 20, 0.14);
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 16px;
     }
-    .auth-label {
-      display: block;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--ink-secondary);
-      margin-bottom: 6px;
-    }
+    .auth-label { display: block; font-size: 12px; font-weight: 600; color: var(--ink-secondary); margin-bottom: 6px; }
     .auth-input {
       width: 100%;
-      padding: 11px 14px;
+      padding: 10px 13px;
       border: 1px solid var(--border-strong);
-      border-radius: 10px;
+      border-radius: 6px;
       font-family: var(--font-sans);
       font-size: 14px;
     }
     .auth-input:focus { outline: none; border-color: var(--brand); }
-    .auth-err { color: var(--rose); font-size: 12.5px; font-weight: 600; display: none; }
+    .auth-err { color: var(--rose); font-size: 12.5px; font-weight: 500; display: none; background: var(--rose-soft); padding: 9px 12px; border-radius: 6px; }
     @media (max-width: 900px) {
       .auth-shell { grid-template-columns: 1fr; }
       .auth-brand-pane { display: none; }
@@ -66,37 +56,37 @@
 <body>
   <div class="auth-shell">
     <div class="auth-brand-pane">
-      <a href="index.html"><img src="assets/img/logo-white.svg?v=2" alt="Vouchra" style="height: 26px;"></a>
+      <a href="index.html"><img src="assets/img/logo-white.svg?v=2" alt="Vouchra" style="height: 24px;"></a>
       <div>
-        <span class="grid-index" style="background: rgba(6,182,212,0.18); color: #22D3EE;">14-DAY FREE AUDIT</span>
-        <h1 style="font-size: 40px; color: #FFFFFF; margin-bottom: 14px;">Stop paying for stock that never <span class="serif-accent" style="color: #22D3EE;">arrived.</span></h1>
-        <p style="color: #94A3B8; font-size: 15.5px; max-width: 420px;">
-          Create your enterprise AP workspace to upload supplier invoices, scan signed gate waybills, and issue automated Debit Notes.
+        <span class="mono" style="font-size: 11px; letter-spacing: 0.1em; color: #5EEAD4; display: block; margin-bottom: 14px;">14-DAY FREE PILOT</span>
+        <h1 class="serif" style="font-size: 44px; line-height: 1.06; color: #FFFFFF; margin-bottom: 16px;">Audit every vendor bill before it leaves <em>the bank.</em></h1>
+        <p style="color: #A1A1AA; font-size: 15px; max-width: 420px; line-height: 1.6;">
+          Your new workspace starts completely clean — upload your own supplier invoices or enter a 3-way delivery check in seconds.
         </p>
       </div>
-      <div class="mono" style="font-size: 11px; color: #64748B;">VOUCHRA TECHNOLOGIES LTD &bull; CAC RC 1984210</div>
+      <div class="mono" style="font-size: 11px; color: #71717A;">VOUCHRA TECHNOLOGIES LTD &bull; LAGOS</div>
     </div>
 
     <div class="auth-form-pane">
       <form class="auth-card" id="signup-form">
-        <a href="index.html"><img src="assets/img/logo.svg?v=2" alt="Vouchra" style="height: 24px;"></a>
+        <a href="index.html"><img src="assets/img/logo.svg?v=2" alt="Vouchra" style="height: 22px;"></a>
         <div>
-          <h2 style="font-size: 24px; margin-bottom: 4px;">Create AP Workspace</h2>
-          <p style="font-size: 13.5px; color: var(--ink-muted);">Full access to the 3-way AI audit desk.</p>
+          <h2 class="serif" style="font-size: 28px; margin-bottom: 4px;">Create AP workspace</h2>
+          <p style="font-size: 13.5px; color: var(--ink-muted);">Starts clean and ready for your own invoices.</p>
         </div>
 
         <div class="auth-err" id="auth-err"></div>
 
         <div>
-          <label class="auth-label" for="full-name">Full Name</label>
+          <label class="auth-label" for="full-name">Full name</label>
           <input class="auth-input" id="full-name" type="text" required placeholder="e.g. Tunde Adeyemi">
         </div>
         <div>
-          <label class="auth-label" for="company-name">Company Name</label>
-          <input class="auth-input" id="company-name" type="text" required placeholder="e.g. FoodCo Nigeria Ltd">
+          <label class="auth-label" for="company-name">Company name</label>
+          <input class="auth-input" id="company-name" type="text" required placeholder="e.g. Acme Retail Stores Ltd">
         </div>
         <div>
-          <label class="auth-label" for="work-email">Work Email</label>
+          <label class="auth-label" for="work-email">Work email</label>
           <input class="auth-input" id="work-email" type="email" required placeholder="finance@company.com">
         </div>
         <div>
@@ -104,24 +94,18 @@
           <input class="auth-input" id="password" type="password" required minlength="6" placeholder="Min. 6 characters">
         </div>
 
-        <button type="submit" class="btn-primary" id="btn-submit" style="width: 100%; background: var(--brand); border-color: var(--brand);">
-          Create Workspace &rarr;
-        </button>
-
-        <button type="button" class="btn-secondary" id="btn-demo" style="width: 100%;">
-          Enter Instant Demo Workspace
-        </button>
+        <button type="submit" class="btn-primary" id="btn-submit" style="width: 100%;">Create workspace &rarr;</button>
+        <button type="button" class="btn-secondary" id="btn-demo" style="width: 100%;">Explore sample demo instead</button>
 
         <p style="font-size: 13px; color: var(--ink-muted); text-align: center;">
-          Already have an account? <a href="login.html" style="color: var(--brand-dark); font-weight: 700;">Sign In</a>
+          Already have an account? <a href="login.html" style="color: var(--brand); font-weight: 600;">Sign in</a>
         </p>
       </form>
     </div>
   </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="assets/config.js"></script>
-  <script src="assets/backend.js"></script>
+  <script src="assets/config.js?v=8"></script>
+  <script src="assets/backend.js?v=8"></script>
   <script>
     document.getElementById('signup-form').addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -141,12 +125,13 @@
       } catch (ex) {
         err.textContent = ex.message || 'Sign up failed. Please try again.';
         err.style.display = 'block';
-        btn.textContent = 'Create Workspace →';
+        btn.textContent = 'Create workspace →';
         btn.disabled = false;
       }
     });
 
-    document.getElementById('btn-demo').addEventListener('click', () => {
+    document.getElementById('btn-demo').addEventListener('click', async () => {
+      await window.VouchraBackend.enterDemo();
       window.location.href = 'dashboard.html';
     });
   </script>
