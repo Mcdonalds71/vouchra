@@ -1096,8 +1096,58 @@ h1, h2, h3, h4 {
 .team-name { font-size: 16px; font-weight: 600; color: var(--ink); display: block; }
 .team-role { font-family: var(--font-mono); font-size: 11px; color: var(--brand); display: block; margin-top: 2px; }
 .team-bio { font-size: 13.5px; color: var(--ink-secondary); line-height: 1.5; margin-top: 6px; }
-.team-link { font-size: 13px; font-weight: 500; color: var(--ink); display: inline-block; margin-top: 6px; border-bottom: 1px solid var(--border-strong); }
-.team-link:hover { border-color: var(--ink); }
+.team-socials {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.team-social-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
+}
+
+.team-social-btn:hover {
+  color: var(--brand);
+  border-color: var(--brand);
+  background: var(--brand-soft);
+  transform: translateY(-1px);
+}
+
+.footer-socials {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-social-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  color: #D4D4D8;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
+}
+
+.footer-social-btn:hover {
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateY(-1px);
+}
 
 /* ==========================================================================
    DRAMATIC EDITORIAL FOOTER

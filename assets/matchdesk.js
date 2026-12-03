@@ -44,15 +44,11 @@ async function initWorkspace() {
 
   if (ctx.mode === 'demo') {
     if (demoBanner) demoBanner.style.display = 'flex';
-    if (dbBadge) { dbBadge.textContent = 'SAMPLE DEMO MODE'; dbBadge.className = 'db-live-pill'; }
+    if (dbBadge) { dbBadge.textContent = 'Sample demo'; dbBadge.className = 'db-live-pill'; }
     if (signOutBtn) signOutBtn.textContent = 'Sign in';
-  } else if (ctx.mode === 'cloud') {
-    if (demoBanner) demoBanner.style.display = 'none';
-    if (dbBadge) { dbBadge.textContent = 'POSTGRES CONNECTED'; dbBadge.className = 'db-live-pill live'; }
-    if (signOutBtn) signOutBtn.textContent = 'Sign out';
   } else {
     if (demoBanner) demoBanner.style.display = 'none';
-    if (dbBadge) { dbBadge.textContent = 'BROWSER WORKSPACE'; dbBadge.className = 'db-live-pill live'; }
+    if (dbBadge) { dbBadge.textContent = 'Workspace active'; dbBadge.className = 'db-live-pill live'; }
     if (signOutBtn) signOutBtn.textContent = 'Sign out';
   }
 
